@@ -81,7 +81,8 @@ Edit `backend\.env`:
 - `GROQ_API_KEY`: the private server-side key used by the shared Telegram and customer voice AI assistant. Do not place it in either frontend.
 - `GROQ_MODEL`: optional; defaults to `openai/gpt-oss-20b`.
 - `CUSTOMER_VOICE_FRONTEND_URL`: the public HTTPS URL opened by `/start` and the customer ordering link. Use the deployed customer voice website for normal use; a temporary public tunnel is suitable only for local live testing.
-- `CORS_ORIGINS`: include the owner and customer frontend origins during development (the example includes `localhost` and `127.0.0.1` on ports 5173/5174); set the exact dashboard and customer website origins when deployed.
+- `CORS_ORIGINS`: comma-separated allowed browser origins. Localhost origins are included by default only when this setting is empty; when deploying, set only the dashboard and customer website origins. Set `INCLUDE_LOCALHOST_CORS=true` only when localhost access is also needed.
+- `INCLUDE_LOCALHOST_CORS`: optional; appends localhost origins to `CORS_ORIGINS`. Defaults to enabled when `CORS_ORIGINS` is unset and disabled when an explicit allowlist is configured.
 
 ### Environment variable reference
 
@@ -100,6 +101,7 @@ Edit `backend\.env`:
 | `GROQ_MODEL` | Backend | Optional Groq model selection; defaults to `openai/gpt-oss-20b`. |
 | `CUSTOMER_VOICE_FRONTEND_URL` | Backend | Public HTTPS customer website linked from Telegram `/start`. |
 | `CORS_ORIGINS` | Backend | Comma-separated browser origins permitted by the API. |
+| `INCLUDE_LOCALHOST_CORS` | Backend | Optional flag to append localhost development origins to `CORS_ORIGINS`. |
 | `VITE_API_BASE_URL` | Both frontends | Public API base URL used by the browser app; never put credentials here. |
 
 Create and activate a virtual environment, then install dependencies:
@@ -155,9 +157,9 @@ npm install
 npm run dev -- --host 127.0.0.1 --port 5174
 ```
 
-Open [http://127.0.0.1:5174](http://127.0.0.1:5174). Vite does not set port 5174 in this project's configuration, so the explicit `--port` argument is needed to run it alongside the owner dashboard. The frontend only needs the public `VITE_API_BASE_URL` backend address. For a deployed website, set `VITE_API_BASE_URL` to the public HTTPS backend base URL at build time; if frontend and backend share an origin, configure the web server to proxy `/api` to the backend. Add the customer website origin to backend `CORS_ORIGINS` when the origins differ. Speech recognition requires browser support and microphone permission; HTTPS is required in production. When speech recognition is unavailable or permission is denied, customers can continue with the text input. Speech synthesis uses the browser.
+Open [http://127.0.0.1:5174](http://127.0.0.1:5174). The Vite configuration sets port `5174` with `strictPort`, so the app starts there by default and fails rather than silently switching ports if it is occupied. Passing `--port 5174` explicitly remains supported. The frontend only needs the public `VITE_API_BASE_URL` backend address. For a deployed website, set `VITE_API_BASE_URL` to the public HTTPS backend base URL at build time; if frontend and backend share an origin, configure the web server to proxy `/api` to the backend. Add the customer website origin to backend `CORS_ORIGINS` when the origins differ. Speech recognition requires browser support and microphone permission; HTTPS is required in production. When speech recognition is unavailable or permission is denied, customers can continue with the text input. Speech synthesis uses the browser.
 
-The AI assistant collects and reads back the order details. The customer must press **Confirm and send order** before the backend validates and stores the order. Customers can open and use this ordering page without owner registration or Telegram mobile-number registration. The Groq API key remains in `backend\.env`; prices stay pending for owner verification because this project has no configured pricing logic. Orders submitted from either customer surface appear in the existing owner dashboard. Telegram registration is a separate, optional step for order-ready messages.
+The AI assistant collects and reads back the order details. The customer must press **Confirm and send order** before the backend validates and stores the order. Customers can open and use this ordering page without owner registration or Telegram mobile-number registration. The Groq API key remains in `backend\.env`. For customized voice orders, `cake-3d-studio/backend/pricing.py` calculates a server-side estimate through `backend/app/services/order_creation.py`; the final `total_price` remains unset until the bakery owner confirms it. Orders submitted from either customer surface appear in the existing owner dashboard. Telegram registration is a separate, optional step for order-ready messages.
 
 ## 4. Vapi configuration
 

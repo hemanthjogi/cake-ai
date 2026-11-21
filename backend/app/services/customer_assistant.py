@@ -137,6 +137,7 @@ def create_voice_conversation(conversations: Collection) -> str:
             "call_id": f"voice-{uuid.uuid4()}",
             "order_fields": blank_order_fields(),
             "messages": [],
+            "message_count": 0,
             "state": "collecting",
             "created_at": now,
             "updated_at": now,
@@ -269,7 +270,8 @@ def advance_conversation(
         )
 
     prior_messages = conversation.get("messages", [])[-12:]
-    if len(conversation.get("messages", [])) >= 40:
+    message_count = conversation.get("message_count", len(conversation.get("messages", [])))
+    if message_count >= 40:
         raise HTTPException(
             status_code=status.HTTP_429_TOO_MANY_REQUESTS,
             detail="This conversation has reached its message limit. Start a new conversation to continue.",
@@ -303,17 +305,38 @@ def advance_conversation(
         {"role": "user", "content": message},
         {"role": "assistant", "content": turn.assistant_text},
     ][-24:]
-    conversations.update_one(
-        {"_id": conversation_id, "state": {"$ne": "ordered"}},
+    message_count_filter = (
+        {"message_count": message_count}
+        if "message_count" in conversation
+        else {"message_count": {"$exists": False}}
+    )
+    updated = conversations.update_one(
+        {
+            "_id": conversation_id,
+            "state": {"$ne": "ordered"},
+            **message_count_filter,
+        },
         {
             "$set": {
                 "messages": history,
+                "message_count": message_count + 2,
                 "order_fields": updated_fields,
                 "state": "ready_to_confirm" if ready_to_confirm else "collecting",
                 "updated_at": now,
             }
         },
     )
+    if updated.modified_count != 1:
+        latest = conversations.find_one({"_id": conversation_id, "channel": expected_channel})
+        if latest and latest.get("message_count", len(latest.get("messages", []))) >= 40:
+            raise HTTPException(
+                status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+                detail="This conversation has reached its message limit. Start a new conversation to continue.",
+            )
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="This conversation changed while the response was being processed. Please try again.",
+        )
     return {
         "assistant_text": turn.assistant_text,
         "order_fields": updated_fields,
@@ -332,6 +355,7 @@ def start_telegram_conversation(conversations: Collection, chat_id: int, *, rest
                 "call_id": f"telegram-{uuid.uuid4()}",
                 "order_fields": blank_order_fields(),
                 "messages": [],
+                "message_count": 0,
                 "state": "collecting",
                 "created_at": now,
                 "updated_at": now,
@@ -348,6 +372,7 @@ def start_telegram_conversation(conversations: Collection, chat_id: int, *, rest
                     "call_id": f"telegram-{uuid.uuid4()}",
                     "order_fields": blank_order_fields(),
                     "messages": [],
+                    "message_count": 0,
                     "state": "collecting",
                     "created_at": now,
                     "updated_at": now,
