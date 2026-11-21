@@ -1,0 +1,313 @@
+.cake3d-studio {
+  grid-column: 1 / -1;
+  margin: 0 0 28px;
+  padding: clamp(18px, 3vw, 32px);
+  border: 1px solid #eee8df;
+  border-radius: 16px;
+  background: #fffefa;
+  box-shadow: 0 12px 35px #72533a08;
+  color: #38291f;
+}
+
+.cake3d-heading,
+.cake3d-price-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.cake3d-heading {
+  margin-bottom: 18px;
+}
+
+.cake3d-heading h2 {
+  margin: 0 0 5px;
+  font: 500 24px/1.2 "Playfair Display", Georgia, serif;
+}
+
+.cake3d-heading p:not(.cake3d-eyebrow) {
+  margin: 0;
+  color: #8c8075;
+  font-size: 12px;
+}
+
+.cake3d-eyebrow {
+  margin: 0 0 7px;
+  color: #a28a73;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.cake3d-tier-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #705846;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.cake3d-tier-toggle input {
+  accent-color: #754c35;
+}
+
+.cake3d-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(230px, .75fr);
+  gap: 24px;
+}
+
+.cake3d-stage {
+  position: relative;
+  min-width: 0;
+  min-height: 340px;
+  overflow: hidden;
+  border: 1px solid #eee7de;
+  border-radius: 12px;
+  background: #fbf8f2;
+}
+
+.cake3d-canvas-host,
+.cake3d-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 340px;
+}
+
+.cake3d-orbit-hint {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  padding: 6px 9px;
+  border-radius: 20px;
+  background: #fffefaD9;
+  color: #8c8075;
+  font-size: 9px;
+  pointer-events: none;
+}
+
+.cake3d-render-error {
+  position: absolute;
+  inset: auto 16px 42px;
+  margin: 0;
+  color: #9e4f37;
+  font-size: 11px;
+  text-align: center;
+}
+
+.cake3d-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+  padding: 4px 0;
+}
+
+.cake3d-control-group h3 {
+  margin: 0 0 9px;
+  color: #594638;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.cake3d-shapes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.cake3d-shapes button {
+  min-height: 68px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid #eae2d8;
+  border-radius: 8px;
+  background: #fffefa;
+  color: #786758;
+  font-size: 10px;
+}
+
+.cake3d-shapes button.selected {
+  border-color: #9d7256;
+  background: #f7f0e8;
+  color: #67482f;
+  box-shadow: 0 0 0 2px #9d72561a;
+}
+
+.shape-icon {
+  width: 20px;
+  height: 20px;
+  display: block;
+  border: 2px solid currentColor;
+}
+
+.shape-round { border-radius: 50%; }
+.shape-square { border-radius: 3px; }
+.shape-heart {
+  width: 17px;
+  height: 17px;
+  border: 0;
+  background: currentColor;
+  transform: rotate(-45deg) scale(.76);
+  position: relative;
+  border-radius: 2px;
+}
+.shape-heart::before,
+.shape-heart::after {
+  content: "";
+  position: absolute;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.shape-heart::before { top: -9px; left: 0; }
+.shape-heart::after { top: 0; left: 9px; }
+
+.cake3d-colors {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+}
+
+.cake3d-colors button:not(.cake3d-auto-color) {
+  width: 28px;
+  height: 28px;
+  border: 2px solid #fffefa;
+  border-radius: 50%;
+  background: var(--swatch-color);
+  box-shadow: 0 0 0 1px #ded4c8;
+}
+
+.cake3d-colors button.selected:not(.cake3d-auto-color) {
+  box-shadow: 0 0 0 2px #754c35;
+}
+
+.cake3d-auto-color {
+  min-height: 26px;
+  padding: 0 9px;
+  border: 1px solid #e6ddd2;
+  border-radius: 20px;
+  background: #fffefa;
+  color: #786758;
+  font-size: 9px;
+}
+
+.cake3d-auto-color.selected {
+  border-color: #9d7256;
+  color: #67482f;
+}
+
+.cake3d-color-note {
+  margin: 9px 0 0;
+  color: #9a8d81;
+  font-size: 9px;
+}
+
+.cake3d-design-note {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #f8f4ee;
+  font-size: 10px;
+}
+
+.cake3d-design-note span {
+  color: #9a8d81;
+}
+
+.cake3d-design-note strong {
+  color: #594638;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.cake3d-price-bar {
+  position: sticky;
+  z-index: 3;
+  bottom: 0;
+  margin: 18px calc(clamp(18px, 3vw, 32px) * -1) calc(clamp(18px, 3vw, 32px) * -1);
+  padding: 14px clamp(18px, 3vw, 32px);
+  border-top: 1px solid #eee4d8;
+  border-radius: 0 0 16px 16px;
+  background: #fffefaF2;
+  backdrop-filter: blur(12px);
+}
+
+.cake3d-price-lines {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+.cake3d-price-lines span,
+.cake3d-price-total {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.cake3d-price-lines span {
+  color: #94877b;
+  font-size: 9px;
+}
+
+.cake3d-price-lines strong {
+  color: #624c3d;
+  font-size: 11px;
+}
+
+.cake3d-price-total {
+  align-items: flex-end;
+  margin-left: auto;
+  text-align: right;
+}
+
+.cake3d-price-total span {
+  color: #826f60;
+  font-size: 9px;
+}
+
+.cake3d-price-total strong {
+  color: #573b28;
+  font: 700 20px/1.1 "Playfair Display", Georgia, serif;
+}
+
+.cake3d-price-total small {
+  color: #a09589;
+  font-size: 8px;
+}
+
+@media (max-width: 720px) {
+  .cake3d-layout {
+    grid-template-columns: 1fr;
+  }
+  .cake3d-stage,
+  .cake3d-canvas-host,
+  .cake3d-canvas {
+    min-height: 290px;
+  }
+}
+
+@media (max-width: 480px) {
+  .cake3d-heading,
+  .cake3d-price-bar {
+    align-items: flex-start;
+  }
+  .cake3d-price-bar {
+    flex-direction: column;
+  }
+  .cake3d-price-total {
+    align-items: flex-start;
+    margin-left: 0;
+    text-align: left;
+  }
+}

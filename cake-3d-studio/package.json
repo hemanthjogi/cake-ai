@@ -1,0 +1,7 @@
+{
+  "name": "cake-3d-studio",
+  "private": true,
+  "scripts": {
+    "build": "npm --prefix ../customer-voice-frontend run build"
+  }
+}

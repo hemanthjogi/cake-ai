@@ -1,0 +1,454 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Cake3DStudio from "../../cake-3d-studio/frontend/Cake3DStudio.jsx";
+import { confirmOrder, createConversation, sendMessage } from "./api.js";
+
+const ORDER_LABELS = [
+  ["customer_name", "Name"],
+  ["customer_phone", "Phone"],
+  ["cake_type", "Cake"],
+  ["cake_flavour", "Flavour"],
+  ["cake_weight", "Weight"],
+  ["cake_design", "Design"],
+  ["cake_message", "Cake message"],
+  ["occasion", "Occasion"],
+  ["pickup_or_delivery", "Pickup or delivery"],
+  ["required_date", "Date"],
+  ["required_time", "Time"],
+  ["delivery_address", "Delivery address"],
+  ["special_instructions", "Special instructions"],
+];
+
+function CakeMark() {
+  return (
+    <svg viewBox="0 0 42 42" aria-hidden="true">
+      <path d="M8 24h26l-3 12H11L8 24Z" />
+      <path d="M11 24c0-3 2-5 5-5 1-5 9-5 10 0 4 0 6 2 6 5" />
+      <path d="M17 11c0-2 2-3 2-5M25 12c0-2 2-3 2-5" />
+    </svg>
+  );
+}
+
+function OrderSummary({ order, onConfirm, busy, customization }) {
+  if (!order) return null;
+  const visibleFields = ORDER_LABELS.filter(([key]) => {
+    if (key === "delivery_address" && order.pickup_or_delivery !== "delivery") return false;
+    return Boolean(order[key]?.trim());
+  });
+
+  return (
+    <section className="summary-card" aria-labelledby="summary-title">
+      <div className="summary-heading">
+        <div>
+          <p className="eyebrow">READY FOR YOUR REVIEW</p>
+          <h2 id="summary-title">Your cake order</h2>
+        </div>
+        <span className="summary-check" aria-hidden="true">✓</span>
+      </div>
+      <dl className="summary-list">
+        {visibleFields.map(([key, label]) => (
+          <div className="summary-row" key={key}>
+            <dt>{label}</dt>
+            <dd>{order[key]}</dd>
+          </div>
+        ))}
+        <div className="summary-row">
+          <dt>3D shape</dt>
+          <dd>{customization.cake_shape}</dd>
+        </div>
+        <div className="summary-row">
+          <dt>Frosting color</dt>
+          <dd>{customization.cake_color}</dd>
+        </div>
+        <div className="summary-row">
+          <dt>Estimated price</dt>
+          <dd className="price-pending">₹{Number(customization.estimated_price || 0).toLocaleString("en-IN")} · bakery to confirm</dd>
+        </div>
+      </dl>
+      <p className="summary-note">Please review the details. Nothing is sent to the bakery until you confirm.</p>
+      <button className="button button-confirm" onClick={onConfirm} disabled={busy}>
+        {busy ? "Sending your order…" : "Confirm and send order"}
+      </button>
+    </section>
+  );
+}
+
+export default function App() {
+  const [conversationId, setConversationId] = useState("");
+  const [active, setActive] = useState(false);
+  const [listening, setListening] = useState(false);
+  const [speaking, setSpeaking] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [confirming, setConfirming] = useState(false);
+  const [muted, setMuted] = useState(false);
+  const [message, setMessage] = useState("");
+  const [transcript, setTranscript] = useState([]);
+  const [order, setOrder] = useState(null);
+  const [cakeCustomization, setCakeCustomization] = useState({
+    cake_shape: "round",
+    cake_color: "#fff5e4",
+    estimated_price: 650,
+    price_breakdown: null,
+  });
+  const [readyToConfirm, setReadyToConfirm] = useState(false);
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
+  const recognitionRef = useRef(null);
+  const shouldListenRef = useRef(false);
+  const busyRef = useRef(false);
+  const mutedRef = useRef(muted);
+  const sendMessageRef = useRef(null);
+  const requestGenerationRef = useRef(0);
+  const cakeStudioRef = useRef(null);
+  const speechSupported = useMemo(
+    () => typeof window !== "undefined" && ("SpeechRecognition" in window || "webkitSpeechRecognition" in window),
+    [],
+  );
+
+  const handleCustomizationChange = useCallback((customization) => {
+    setCakeCustomization(customization);
+  }, []);
+
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    const telegramToken = url.searchParams.get("tg_token");
+    if (!telegramToken) return;
+
+    window.sessionStorage.setItem("cakeai.telegramVoiceToken", telegramToken);
+    url.searchParams.delete("tg_token");
+    window.history.replaceState(window.history.state, "", `${url.pathname}${url.search}${url.hash}`);
+  }, []);
+
+  useEffect(() => {
+    mutedRef.current = muted;
+  }, [muted]);
+
+  const startListening = useCallback(() => {
+    const recognition = recognitionRef.current;
+    if (!recognition || busyRef.current || !shouldListenRef.current) return;
+    try {
+      recognition.start();
+      setListening(true);
+      setError("");
+    } catch (startError) {
+      if (startError.name !== "InvalidStateError") {
+        setError("Microphone could not start. Check browser microphone permission and try again.");
+      }
+      setListening(false);
+    }
+  }, []);
+
+  const speak = useCallback((text) => {
+    if (!window.speechSynthesis || mutedRef.current) {
+      setSpeaking(false);
+      if (shouldListenRef.current) startListening();
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.onstart = () => setSpeaking(true);
+    utterance.onend = () => {
+      setSpeaking(false);
+      if (shouldListenRef.current) startListening();
+    };
+    utterance.onerror = () => {
+      setSpeaking(false);
+      if (shouldListenRef.current) startListening();
+    };
+    window.speechSynthesis.speak(utterance);
+  }, [startListening]);
+
+  const handleSendMessage = useCallback(async (text) => {
+    const cleanText = text.trim();
+    if (!cleanText || busyRef.current) return;
+    const requestGeneration = requestGenerationRef.current;
+    const resumeVoice = shouldListenRef.current;
+    setError("");
+    setSuccess("");
+    setTranscript((items) => [...items, { role: "customer", text: cleanText }]);
+    setMessage("");
+    setBusy(true);
+    busyRef.current = true;
+    shouldListenRef.current = false;
+    try {
+      let currentId = conversationId;
+      if (!currentId) {
+        const created = await createConversation();
+        if (requestGeneration !== requestGenerationRef.current) return;
+        currentId = created.conversation_id;
+        setConversationId(currentId);
+        setActive(true);
+      }
+      const response = await sendMessage(currentId, cleanText);
+      if (requestGeneration !== requestGenerationRef.current) return;
+      setTranscript((items) => [...items, { role: "assistant", text: response.assistant_text }]);
+      setOrder(response.order_fields);
+      setReadyToConfirm(response.ready_to_confirm);
+      if (speechSupported && resumeVoice) {
+        shouldListenRef.current = true;
+      }
+      speak(response.assistant_text);
+    } catch (sendError) {
+      if (requestGeneration !== requestGenerationRef.current) return;
+      setError(sendError.message);
+    } finally {
+      if (requestGeneration === requestGenerationRef.current) {
+        setBusy(false);
+        busyRef.current = false;
+      }
+    }
+  }, [conversationId, speak, speechSupported]);
+
+  sendMessageRef.current = handleSendMessage;
+
+  useEffect(() => {
+    if (!speechSupported) return undefined;
+    const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const recognition = new Recognition();
+    recognition.lang = navigator.language || "en-US";
+    recognition.continuous = false;
+    recognition.interimResults = false;
+    recognition.onresult = (event) => {
+      const result = event.results[event.results.length - 1];
+      if (result?.isFinal) void sendMessageRef.current?.(result[0].transcript);
+    };
+    recognition.onerror = (event) => {
+      setListening(false);
+      if (event.error === "not-allowed" || event.error === "service-not-allowed") {
+        shouldListenRef.current = false;
+        setError("Microphone permission was denied. Allow microphone access in your browser settings or use the text box below.");
+      } else if (event.error !== "no-speech" && event.error !== "aborted") {
+        setError("Speech recognition is unavailable right now. You can continue by typing below.");
+      }
+    };
+    recognition.onend = () => {
+      setListening(false);
+    };
+    recognitionRef.current = recognition;
+    return () => {
+      shouldListenRef.current = false;
+      recognition.abort();
+      recognitionRef.current = null;
+    };
+  }, [speechSupported, startListening]);
+
+  const beginConversation = async () => {
+    setError("");
+    setSuccess("");
+    try {
+      const created = await createConversation();
+      setConversationId(created.conversation_id);
+      setActive(true);
+      setTranscript([]);
+      setOrder(null);
+      setReadyToConfirm(false);
+      if (speechSupported) {
+        shouldListenRef.current = true;
+        startListening();
+      } else {
+        setError("Speech recognition is not supported in this browser. You can still chat using the text box below.");
+      }
+    } catch (startError) {
+      setError(startError.message);
+    }
+  };
+
+  const toggleMicrophone = async () => {
+    if (!active) {
+      await beginConversation();
+      return;
+    }
+    if (!speechSupported) {
+      setError("Speech recognition is not supported in this browser. Please use the text box below.");
+      return;
+    }
+    if (listening) {
+      shouldListenRef.current = false;
+      recognitionRef.current?.stop();
+      setListening(false);
+    } else {
+      shouldListenRef.current = true;
+      startListening();
+    }
+  };
+
+  const endConversation = () => {
+    requestGenerationRef.current += 1;
+    shouldListenRef.current = false;
+    recognitionRef.current?.abort();
+    window.speechSynthesis?.cancel();
+    setListening(false);
+    setSpeaking(false);
+    setActive(false);
+    setBusy(false);
+    setConversationId("");
+    setOrder(null);
+    setReadyToConfirm(false);
+    setTranscript([]);
+    setMessage("");
+    setError("");
+    setSuccess("");
+    busyRef.current = false;
+  };
+
+  const submitText = async (event) => {
+    event.preventDefault();
+    await handleSendMessage(message);
+  };
+
+  const submitOrder = async () => {
+    if (!conversationId || !readyToConfirm || confirming) return;
+    setConfirming(true);
+    setError("");
+    try {
+      let cakePreview = null;
+      try {
+        cakePreview = cakeStudioRef.current?.getSnapshot() || null;
+      } catch {
+        cakePreview = null;
+      }
+      await confirmOrder(conversationId, {
+        cake_shape: cakeCustomization.cake_shape,
+        cake_color: cakeCustomization.cake_color,
+        estimated_price: cakeCustomization.estimated_price,
+        cake_preview_png: cakePreview,
+      });
+      setSuccess("Your order is confirmed and has been sent to the bakery. The bakery will verify the price.");
+      setReadyToConfirm(false);
+      shouldListenRef.current = false;
+      recognitionRef.current?.stop();
+      window.speechSynthesis?.cancel();
+      setSpeaking(false);
+      setListening(false);
+    } catch (confirmError) {
+      setError(confirmError.message);
+    } finally {
+      setConfirming(false);
+    }
+  };
+
+  const toggleMute = () => {
+    setMuted((current) => {
+      if (!current) window.speechSynthesis?.cancel();
+      return !current;
+    });
+  };
+
+  return (
+    <main className="page-shell">
+      <header className="site-header">
+        <a className="brand" href="/" aria-label="CakeAI home">
+          <span className="brand-mark"><CakeMark /></span>
+          <span><strong>CakeAI</strong><small>MADE WITH A LITTLE MAGIC</small></span>
+        </a>
+        <div className="secure-label"><span className="online-dot" /> CUSTOMER ORDERING</div>
+      </header>
+
+      <div className="content-grid">
+        <section className="assistant-panel" aria-labelledby="welcome-title">
+          <div className="panel-copy">
+            <p className="eyebrow">YOUR CAKE, YOUR WAY</p>
+            <h1 id="welcome-title">Welcome to CakeAI Voice Assistant!</h1>
+            <p className="intro">Tell me about the cake you want to order. I’ll help gather the details, then read everything back for your approval.</p>
+          </div>
+
+          <div className={`assistant-orb ${listening ? "is-listening" : ""} ${speaking ? "is-speaking" : ""}`} aria-live="polite">
+            <span className="orb-ring ring-one" />
+            <span className="orb-ring ring-two" />
+            <span className="orb-core"><CakeMark /></span>
+          </div>
+          <p className="voice-status">
+            {listening ? "Listening… speak when you’re ready" : speaking ? "CakeAI is speaking…" : busy ? "Thinking…" : active ? "Ready when you are" : "Start a conversation to begin"}
+          </p>
+
+          <button
+            className={`microphone-button ${listening ? "active" : ""}`}
+            onClick={toggleMicrophone}
+            aria-label={listening ? "Stop microphone" : "Start microphone"}
+            disabled={busy || confirming || Boolean(success)}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="9" y="2.5" width="6" height="12" rx="3" />
+              <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M9 21.5h6" />
+            </svg>
+          </button>
+          <span className="mic-caption">{active ? (listening ? "Tap to pause listening" : "Tap to speak") : "Tap to start"}</span>
+
+          <div className="voice-controls">
+            {!active ? (
+              <button className="button button-primary" onClick={beginConversation} disabled={busy}>
+                Start conversation
+              </button>
+            ) : (
+              <button className="button button-secondary" onClick={endConversation}>
+                End conversation
+              </button>
+            )}
+            <button className="voice-toggle" onClick={toggleMute} aria-pressed={muted}>
+              <span aria-hidden="true">{muted ? "◌" : "♫"}</span>
+              {muted ? "Voice muted" : "Voice on"}
+            </button>
+          </div>
+          {!speechSupported && <p className="support-note">This browser does not support speech recognition. Text chat is available below.</p>}
+        </section>
+
+        <section className="conversation-panel" aria-labelledby="conversation-title">
+          <div className="conversation-heading">
+            <div>
+              <p className="eyebrow">CAKEAI ASSISTANT</p>
+              <h2 id="conversation-title">Your conversation</h2>
+            </div>
+            <span className={`assistant-state ${speaking ? "speaking" : ""}`}>
+              <span className="online-dot" /> {speaking ? "Speaking" : "Here to help"}
+            </span>
+          </div>
+
+          <div className="transcript" aria-live="polite" aria-relevant="additions text">
+            {transcript.length === 0 ? (
+              <div className="conversation-empty">
+                <span className="mini-mark"><CakeMark /></span>
+                <p>Your conversation will appear here when you speak or send a message.</p>
+              </div>
+            ) : transcript.map((item, index) => (
+              <div className={`message-row ${item.role}`} key={`${item.role}-${index}`}>
+                {item.role === "assistant" && <span className="mini-mark"><CakeMark /></span>}
+                <p className="message-bubble">{item.text}</p>
+              </div>
+            ))}
+            {busy && <div className="message-row assistant"><span className="mini-mark"><CakeMark /></span><p className="message-bubble thinking-dots"><i /><i /><i /><span className="sr-only">CakeAI is thinking</span></p></div>}
+          </div>
+
+          <form className="text-entry" onSubmit={submitText}>
+            <label className="sr-only" htmlFor="customer-message">Type your message</label>
+            <input
+              id="customer-message"
+              value={message}
+              onChange={(event) => setMessage(event.target.value)}
+              placeholder="Type your message here…"
+              maxLength={2000}
+              disabled={busy || confirming || Boolean(success)}
+            />
+            <button type="submit" disabled={!message.trim() || busy || confirming || Boolean(success)} aria-label="Send message">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 18-8-7 18-3-7-8-3Z" /><path d="m11 14 5-5" /></svg>
+            </button>
+          </form>
+          <p className="text-hint">You can speak or type at any time. No price is confirmed until the bakery reviews your order.</p>
+
+          {error && <p className="feedback error" role="alert">{error}</p>}
+          {success && <p className="feedback success" role="status">{success}</p>}
+          <OrderSummary
+            order={readyToConfirm ? order : null}
+            onConfirm={submitOrder}
+            busy={confirming}
+            customization={cakeCustomization}
+          />
+        </section>
+      </div>
+      <Cake3DStudio
+        ref={cakeStudioRef}
+        order={order}
+        onCustomizationChange={handleCustomizationChange}
+      />
+      <footer className="site-footer"><span>Thoughtfully baked by your local CakeAI bakery</span><span>No payment details requested</span></footer>
+    </main>
+  );
+}
