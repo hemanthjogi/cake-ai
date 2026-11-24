@@ -5,8 +5,10 @@ import {
   getOrder,
   getOrders,
   getStats,
+  getUpcomingReminders,
   login,
   retryTelegramNotification,
+  sendRemindersDemo,
   updateStatus,
 } from "./api.js";
 
@@ -325,6 +327,10 @@ export default function App() {
   const [pageError, setPageError] = useState("");
   const [toast, setToast] = useState("");
   const [selectedOrder, setSelectedOrder] = useState(null);
+  const [reminders, setReminders] = useState([]);
+  const [remindersBusy, setRemindersBusy] = useState(false);
+  const [sendingReminders, setSendingReminders] = useState(false);
+  const [reminderError, setReminderError] = useState("");
 
   const activeOrders = useMemo(
     () => orders.filter((order) => !["completed", "cancelled"].includes(order.order_status)),
@@ -480,6 +486,32 @@ export default function App() {
     }
   }
 
+  async function runReminderCheck() {
+    setRemindersBusy(true);
+    setReminderError("");
+    try {
+      const result = await getUpcomingReminders(token);
+      setReminders(result.reminders);
+    } catch (error) {
+      setReminderError(error.message);
+    } finally {
+      setRemindersBusy(false);
+    }
+  }
+
+  async function sendReminderDemo() {
+    setSendingReminders(true);
+    setReminderError("");
+    try {
+      const result = await sendRemindersDemo(token);
+      setToast(result.message);
+    } catch (error) {
+      setReminderError(error.message);
+    } finally {
+      setSendingReminders(false);
+    }
+  }
+
   if (!token) return <LoginScreen onLogin={handleLogin} />;
 
   const pageTitle = view === "overview" ? "Good morning" : view === "history" ? "Order history" : "All orders";
@@ -531,6 +563,53 @@ export default function App() {
               <StatCard label="Confirmed" value={stats?.confirmed_orders} note="Customer approved" accent="stat-confirmed" />
               <StatCard label="Ready for pickup" value={stats?.ready_orders} note="Ready to hand over" accent="stat-ready" />
               <StatCard label="Completed" value={stats?.completed_orders} note="Successfully fulfilled" accent="stat-completed" />
+            </section>
+          )}
+
+          {view === "overview" && (
+            <section className="ml-reminders-panel" aria-labelledby="ml-reminders-title">
+              <div className="ml-reminders-heading">
+                <div>
+                  <p className="eyebrow">CUSTOMER RETENTION</p>
+                  <h2 id="ml-reminders-title">Smart Occasion &amp; Re-Order Reminders</h2>
+                  <p>AI checks for customer occasions coming up in the next two days.</p>
+                </div>
+                <div className="ml-reminder-actions">
+                  <button className="button button-primary" onClick={runReminderCheck} disabled={remindersBusy}>
+                    {remindersBusy ? <><span className="spinner" /> Checking…</> : "Run 2-Day Reminder Check"}
+                  </button>
+                  <button className="button button-secondary" onClick={sendReminderDemo} disabled={sendingReminders || reminders.length === 0}>
+                    {sendingReminders ? "Sending…" : "Send Reminders"}
+                  </button>
+                </div>
+              </div>
+              {reminderError && <div className="inline-error" role="alert">{reminderError}</div>}
+              {reminders.length === 0 ? (
+                <div className="ml-reminders-empty">
+                  {remindersBusy ? "Checking order history…" : "Run the check to see upcoming customer reminders."}
+                </div>
+              ) : (
+                <div className="table-scroll ml-reminders-table">
+                  <table>
+                    <thead>
+                      <tr><th>Customer Name</th><th>Past Cake Message</th><th>ML-Detected Occasion</th><th>Re-Order Probability</th><th>Top Recommended Cake</th><th>Auto-Generated Reminder Message</th></tr>
+                    </thead>
+                    <tbody>
+                      {reminders.map((reminder) => (
+                        <tr key={`${reminder.customer_id}-${reminder.order_date}`}>
+                          <td>{reminder.customer_name}<small>{reminder.reminder_date}{reminder.data_source === "demo" ? " · demo" : ""}</small></td>
+                          <td className="ml-message-cell">{reminder.past_cake_message || "—"}</td>
+                          <td>{reminder.predicted_occasion}<small>{Math.round(reminder.occasion_confidence * 100)}% confidence</small></td>
+                          <td><strong>{Math.round(reminder.reorder_probability * 100)}%</strong></td>
+                          <td>{reminder.top_recommended_cake?.cake_name || "No match"}<small>{reminder.top_recommended_cake ? `₹${Number(reminder.top_recommended_cake.price_inr).toLocaleString("en-IN")}` : ""}</small></td>
+                          <td className="ml-message-cell">{reminder.reminder_message}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+              <p className="ml-reminder-note">Demo sending is simulated; no SMS, WhatsApp, or other external message is sent.</p>
             </section>
           )}
 

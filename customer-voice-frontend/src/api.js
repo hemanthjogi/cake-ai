@@ -57,3 +57,10 @@ export function confirmOrder(conversationId, customization = {}) {
     body: JSON.stringify({ customer_confirmed: true, ...customization }),
   });
 }
+
+export function getRecommendations(filters) {
+  return request("/api/ml/recommend", {
+    method: "POST",
+    body: JSON.stringify(filters),
+  });
+}

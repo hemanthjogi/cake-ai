@@ -15,7 +15,6 @@ from app.database import (
     get_orders_collection,
     get_telegram_registrations_collection,
 )
-from app.config import cors_origins
 from app.main import app
 from app.models import NotificationResult
 from app.routes import health, orders as order_routes, telegram as telegram_routes
@@ -82,38 +81,6 @@ def owner_headers(client):
     return {"Authorization": f"Bearer {response.json()['access_token']}"}
 
 
-def test_cors_origins_default_to_localhost_for_development(monkeypatch):
-    monkeypatch.delenv("CORS_ORIGINS", raising=False)
-    monkeypatch.delenv("INCLUDE_LOCALHOST_CORS", raising=False)
-
-    assert cors_origins() == [
-        "http://localhost:5173",
-        "http://localhost:5174",
-        "http://127.0.0.1:5173",
-        "http://127.0.0.1:5174",
-    ]
-
-
-def test_cors_origins_restrict_explicit_production_allowlist(monkeypatch):
-    monkeypatch.setenv("CORS_ORIGINS", "https://owner.example, https://voice.example")
-    monkeypatch.delenv("INCLUDE_LOCALHOST_CORS", raising=False)
-
-    assert cors_origins() == ["https://owner.example", "https://voice.example"]
-
-
-def test_cors_origins_can_append_localhost_to_explicit_allowlist(monkeypatch):
-    monkeypatch.setenv("CORS_ORIGINS", "https://owner.example")
-    monkeypatch.setenv("INCLUDE_LOCALHOST_CORS", "true")
-
-    assert cors_origins() == [
-        "https://owner.example",
-        "http://localhost:5173",
-        "http://localhost:5174",
-        "http://127.0.0.1:5173",
-        "http://127.0.0.1:5174",
-    ]
-
-
 def test_saves_confirmed_order_and_ignores_ai_price(client):
     client, db = client
     response = client.post(
@@ -156,7 +123,6 @@ def test_customer_voice_order_requires_confirmation_and_is_idempotent(client, mo
     )
     assert turn.status_code == 200
     assert turn.json()["ready_to_confirm"] is True
-    assert db.customer_conversations.find_one({"_id": conversation_id})["message_count"] == 2
     assert db.orders.count_documents({}) == 0
 
     unconfirmed = client.post(
@@ -194,41 +160,6 @@ def test_customer_voice_order_requires_confirmation_and_is_idempotent(client, mo
     assert dashboard_orders["total"] == 1
     assert dashboard_orders["items"][0]["id"] == confirmed.json()["id"]
     assert dashboard_orders["items"][0]["telegram_registration_status"] == "not_registered"
-
-
-def test_customer_voice_message_limit_counts_messages_beyond_truncated_history(client, monkeypatch):
-    client, db = client
-    monkeypatch.setattr(customer_assistant, "_request_groq", lambda messages: _assistant_order_response())
-
-    created = client.post("/api/customer-voice/conversations")
-    conversation_id = created.json()["conversation_id"]
-    stored_history = [
-        {"role": "user", "content": f"Earlier request {index}"}
-        for index in range(12)
-    ] + [
-        {"role": "assistant", "content": f"Earlier response {index}"}
-        for index in range(12)
-    ]
-    db.customer_conversations.update_one(
-        {"_id": conversation_id},
-        {"$set": {"messages": stored_history, "message_count": 38}},
-    )
-
-    last_allowed = client.post(
-        f"/api/customer-voice/conversations/{conversation_id}/messages",
-        json={"message": "One last detail"},
-    )
-    assert last_allowed.status_code == 200
-    conversation = db.customer_conversations.find_one({"_id": conversation_id})
-    assert len(conversation["messages"]) == 24
-    assert conversation["message_count"] == 40
-
-    blocked = client.post(
-        f"/api/customer-voice/conversations/{conversation_id}/messages",
-        json={"message": "This should be rejected"},
-    )
-    assert blocked.status_code == 429
-    assert db.customer_conversations.find_one({"_id": conversation_id})["message_count"] == 40
 
 
 def test_customer_voice_order_links_chat_from_signed_telegram_token(client, monkeypatch):

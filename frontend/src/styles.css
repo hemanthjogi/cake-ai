@@ -128,6 +128,19 @@ td small { margin-top: 5px; color: #a3978c; font-size: 9px; }
 .page-footer span:first-child { letter-spacing: 1px; font-weight: 700; }
 
 .info-banner, .error-banner { display: flex; align-items: flex-start; gap: 10px; margin: -8px 0 20px; padding: 11px 13px; border: 1px solid #f0dfbd; border-radius: 8px; background: #fff9eb; color: #846b3d; font-size: 10px; line-height: 1.55; }
+.ml-reminders-panel { margin-bottom: 25px; padding: 19px 21px 13px; border: 1px solid #eee8df; border-radius: 11px; background: #fffefa; }
+.ml-reminders-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 15px; }
+.ml-reminders-heading h2 { margin: 0; color: #49372b; font-family: "Playfair Display", serif; font-size: 18px; font-weight: 600; }
+.ml-reminders-heading p:not(.eyebrow) { margin: 6px 0 0; color: #a0958a; font-size: 10px; }
+.ml-reminder-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.ml-reminder-actions .button { min-height: 36px; padding: 0 12px; font-size: 9px; }
+.ml-reminders-empty { padding: 20px 8px; color: #9a8f84; text-align: center; font-size: 10px; }
+.ml-reminders-table { border: 1px solid #f1ede7; border-radius: 7px; }
+.ml-reminders-table table { min-width: 900px; }
+.ml-reminders-table th, .ml-reminders-table td { white-space: normal; }
+.ml-reminders-table td { max-width: 220px; height: auto; line-height: 1.5; }
+.ml-reminders-table .ml-message-cell { min-width: 150px; color: #75685d; }
+.ml-reminder-note { margin: 10px 0 0; color: #a0958a; font-size: 9px; }
 .banner-simulated { border-color: #e5e5d4; background: #f8f8ef; color: #74714c; }
 .banner-icon { width: 16px; height: 16px; display: grid; place-items: center; flex: 0 0 auto; border: 1px solid currentColor; border-radius: 50%; font-family: Georgia, serif; font-size: 10px; font-weight: 700; }
 .error-banner { justify-content: space-between; align-items: center; border-color: #ebc8c0; background: #fff2ef; color: #9c493b; }
@@ -247,6 +260,9 @@ td small { margin-top: 5px; color: #a3978c; font-size: 9px; }
   .page-heading h1 { font-size: 31px; }
   .heading-status { padding: 7px 10px; font-size: 9px; }
   .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-bottom: 17px; }
+  .ml-reminders-panel { padding: 15px 13px 11px; margin-bottom: 17px; }
+  .ml-reminders-heading { align-items: stretch; flex-direction: column; }
+  .ml-reminder-actions { justify-content: flex-start; }
   .stat-card { min-height: 108px; padding: 14px; }
   .stat-card strong { margin-top: 10px; font-size: 27px; }
   .stat-card small { font-size: 8px; }

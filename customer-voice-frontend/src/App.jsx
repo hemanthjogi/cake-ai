@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Cake3DStudio from "../../cake-3d-studio/frontend/Cake3DStudio.jsx";
-import { confirmOrder, createConversation, sendMessage } from "./api.js";
+import { confirmOrder, createConversation, getRecommendations, sendMessage } from "./api.js";
 
 const ORDER_LABELS = [
   ["customer_name", "Name"],
@@ -92,6 +92,12 @@ export default function App() {
   const [readyToConfirm, setReadyToConfirm] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+  const [recommendationFlavor, setRecommendationFlavor] = useState("");
+  const [recommendationOccasion, setRecommendationOccasion] = useState("");
+  const [recommendationBudget, setRecommendationBudget] = useState("");
+  const [recommendations, setRecommendations] = useState([]);
+  const [recommendationError, setRecommendationError] = useState("");
+  const [recommendationBusy, setRecommendationBusy] = useState(false);
   const recognitionRef = useRef(null);
   const shouldListenRef = useRef(false);
   const busyRef = useRef(false);
@@ -333,6 +339,24 @@ export default function App() {
     });
   };
 
+  const loadRecommendations = async (event) => {
+    event.preventDefault();
+    setRecommendationBusy(true);
+    setRecommendationError("");
+    try {
+      const result = await getRecommendations({
+        flavor: recommendationFlavor || null,
+        occasion: recommendationOccasion || null,
+        max_budget: recommendationBudget ? Number(recommendationBudget) : null,
+      });
+      setRecommendations(result.recommendations);
+    } catch (recommendError) {
+      setRecommendationError(recommendError.message);
+    } finally {
+      setRecommendationBusy(false);
+    }
+  };
+
   return (
     <main className="page-shell">
       <header className="site-header">
@@ -448,6 +472,62 @@ export default function App() {
         order={order}
         onCustomizationChange={handleCustomizationChange}
       />
+      <section className="recommendation-section" aria-labelledby="recommendations-title">
+        <div className="recommendation-heading">
+          <div>
+            <p className="eyebrow">A LITTLE HELP FROM AI</p>
+            <h2 id="recommendations-title">Recommended For You (AI)</h2>
+            <p>Choose a celebration, flavour, or budget to discover your next favorite cake.</p>
+          </div>
+        </div>
+        <form className="recommendation-filters" onSubmit={loadRecommendations}>
+          <label>
+            Occasion
+            <select value={recommendationOccasion} onChange={(event) => setRecommendationOccasion(event.target.value)}>
+              <option value="">Any occasion</option>
+              {["Birthday", "Anniversary", "Wedding", "Graduation", "Congratulations"].map((item) => <option key={item}>{item}</option>)}
+            </select>
+          </label>
+          <label>
+            Flavor
+            <select value={recommendationFlavor} onChange={(event) => setRecommendationFlavor(event.target.value)}>
+              <option value="">Any flavor</option>
+              {["Chocolate", "Red Velvet", "Vanilla", "Butterscotch", "Black Forest", "Strawberry", "Pineapple"].map((item) => <option key={item}>{item}</option>)}
+            </select>
+          </label>
+          <label>
+            Maximum budget
+            <select value={recommendationBudget} onChange={(event) => setRecommendationBudget(event.target.value)}>
+              <option value="">Any budget</option>
+              <option value="800">Up to ₹800</option>
+              <option value="1200">Up to ₹1,200</option>
+              <option value="2000">Up to ₹2,000</option>
+              <option value="3000">Up to ₹3,000</option>
+            </select>
+          </label>
+          <button className="button button-primary" type="submit" disabled={recommendationBusy}>
+            {recommendationBusy ? "Finding cakes…" : "Find my cakes"}
+          </button>
+        </form>
+        {recommendationError && <p className="recommendation-error" role="alert">{recommendationError}</p>}
+        {recommendations.length > 0 && (
+          <div className="recommendation-cards" aria-live="polite">
+            {recommendations.map((cake) => (
+              <article className="recommendation-card" key={cake.cake_id}>
+                <span className="recommendation-icon" aria-hidden="true">✦</span>
+                <p className="eyebrow">{cake.flavor} · {cake.occasion}</p>
+                <h3>{cake.cake_name}</h3>
+                <p>{cake.weight_kg} kg · Rated {cake.rating.toFixed(1)} / 5</p>
+                <strong>₹{Number(cake.price_inr).toLocaleString("en-IN")}</strong>
+                <small>AI match {Math.round(cake.similarity_score * 100)}%</small>
+              </article>
+            ))}
+          </div>
+        )}
+        {recommendations.length === 0 && !recommendationBusy && !recommendationError && (
+          <p className="recommendation-empty">Your AI-picked cakes will appear here.</p>
+        )}
+      </section>
       <footer className="site-footer"><span>Thoughtfully baked by your local CakeAI bakery</span><span>No payment details requested</span></footer>
     </main>
   );

@@ -20,7 +20,7 @@ CakeAI is a college mini project for collecting confirmed cake orders through th
 
 ## Technology stack and layout
 
-- **Backend:** Python, FastAPI, Pydantic, PyMongo, MongoDB, PyJWT, and the Groq SDK. Customer conversations use Groq's `openai/gpt-oss-20b` model by default; `GROQ_MODEL` can override it.
+- **Backend:** Python, FastAPI, Pydantic, PyMongo, MongoDB, PyJWT, scikit-learn, pandas, NumPy, and the Groq SDK. Customer conversations use Groq's `openai/gpt-oss-20b` model by default; `GROQ_MODEL` can override it.
 - **Owner dashboard:** React 18 and Vite; owner sessions use a bearer token held in the browser tab.
 - **Customer voice site:** React 18 and Vite with browser speech recognition/synthesis where supported, plus text input.
 - **Messaging/integrations:** Telegram Bot API webhooks and ready notifications; optional Vapi order submission.
@@ -41,10 +41,26 @@ CakeAI/
 │   └── requirements-dev.txt
 ├── frontend/             # Owner dashboard (Vite port 5173)
 ├── customer-voice-frontend/ # Customer voice/text site (run on port 5174)
+├── ml/                   # Synthetic order data and trained recommendation/classification models
 └── README.md
 ```
 
 The customer voice project has its own README with its local run instructions. `node_modules`, build output, and virtual environments are generated locally and are not source directories.
+
+## Machine-learning features
+
+The customer site includes an AI cake recommender. The owner dashboard can identify occasions coming up in two days, estimate reorder likelihood, and preview a generated reminder. Demo reminder sending is simulated and never contacts customers. Reminder endpoints use the existing owner bearer token; recommendation and message-classification endpoints are available to the customer website.
+
+Generate the synthetic 500-order dataset and train the three serialized artifacts from the project root:
+
+```powershell
+.\backend\.venv\Scripts\python.exe .\ml\generate_data.py
+.\backend\.venv\Scripts\python.exe .\ml\train_models.py
+```
+
+The CSV is written to `ml/data/cake_orders.csv`; the recommender, occasion classifier, and repeat-order predictor are saved under `ml/models/`. Training prints holdout accuracy and macro F1 for both classifiers. The generated dataset includes several anniversary dates exactly 363 days before generation, allowing the two-day reminder preview to be demonstrated immediately. With no live database orders, the owner reminder panel uses these synthetic examples; once MongoDB has orders, it uses that order history instead.
+
+The integrated endpoints are `POST /api/ml/recommend`, `POST /api/ml/predict-occasion`, owner-authenticated `GET /api/ml/upcoming-reminders`, and owner-authenticated demo `POST /api/ml/send-reminders`. Train the artifacts before starting the backend. The backend's existing CORS configuration covers the customer site and dashboard development origins.
 
 ## Requirements
 
@@ -81,8 +97,7 @@ Edit `backend\.env`:
 - `GROQ_API_KEY`: the private server-side key used by the shared Telegram and customer voice AI assistant. Do not place it in either frontend.
 - `GROQ_MODEL`: optional; defaults to `openai/gpt-oss-20b`.
 - `CUSTOMER_VOICE_FRONTEND_URL`: the public HTTPS URL opened by `/start` and the customer ordering link. Use the deployed customer voice website for normal use; a temporary public tunnel is suitable only for local live testing.
-- `CORS_ORIGINS`: comma-separated allowed browser origins. Localhost origins are included by default only when this setting is empty; when deploying, set only the dashboard and customer website origins. Set `INCLUDE_LOCALHOST_CORS=true` only when localhost access is also needed.
-- `INCLUDE_LOCALHOST_CORS`: optional; appends localhost origins to `CORS_ORIGINS`. Defaults to enabled when `CORS_ORIGINS` is unset and disabled when an explicit allowlist is configured.
+- `CORS_ORIGINS`: include the owner and customer frontend origins during development (the example includes `localhost` and `127.0.0.1` on ports 5173/5174); set the exact dashboard and customer website origins when deployed.
 
 ### Environment variable reference
 
@@ -101,7 +116,6 @@ Edit `backend\.env`:
 | `GROQ_MODEL` | Backend | Optional Groq model selection; defaults to `openai/gpt-oss-20b`. |
 | `CUSTOMER_VOICE_FRONTEND_URL` | Backend | Public HTTPS customer website linked from Telegram `/start`. |
 | `CORS_ORIGINS` | Backend | Comma-separated browser origins permitted by the API. |
-| `INCLUDE_LOCALHOST_CORS` | Backend | Optional flag to append localhost development origins to `CORS_ORIGINS`. |
 | `VITE_API_BASE_URL` | Both frontends | Public API base URL used by the browser app; never put credentials here. |
 
 Create and activate a virtual environment, then install dependencies:
@@ -157,9 +171,9 @@ npm install
 npm run dev -- --host 127.0.0.1 --port 5174
 ```
 
-Open [http://127.0.0.1:5174](http://127.0.0.1:5174). The Vite configuration sets port `5174` with `strictPort`, so the app starts there by default and fails rather than silently switching ports if it is occupied. Passing `--port 5174` explicitly remains supported. The frontend only needs the public `VITE_API_BASE_URL` backend address. For a deployed website, set `VITE_API_BASE_URL` to the public HTTPS backend base URL at build time; if frontend and backend share an origin, configure the web server to proxy `/api` to the backend. Add the customer website origin to backend `CORS_ORIGINS` when the origins differ. Speech recognition requires browser support and microphone permission; HTTPS is required in production. When speech recognition is unavailable or permission is denied, customers can continue with the text input. Speech synthesis uses the browser.
+Open [http://127.0.0.1:5174](http://127.0.0.1:5174). Vite does not set port 5174 in this project's configuration, so the explicit `--port` argument is needed to run it alongside the owner dashboard. The frontend only needs the public `VITE_API_BASE_URL` backend address. For a deployed website, set `VITE_API_BASE_URL` to the public HTTPS backend base URL at build time; if frontend and backend share an origin, configure the web server to proxy `/api` to the backend. Add the customer website origin to backend `CORS_ORIGINS` when the origins differ. Speech recognition requires browser support and microphone permission; HTTPS is required in production. When speech recognition is unavailable or permission is denied, customers can continue with the text input. Speech synthesis uses the browser.
 
-The AI assistant collects and reads back the order details. The customer must press **Confirm and send order** before the backend validates and stores the order. Customers can open and use this ordering page without owner registration or Telegram mobile-number registration. The Groq API key remains in `backend\.env`. For customized voice orders, `cake-3d-studio/backend/pricing.py` calculates a server-side estimate through `backend/app/services/order_creation.py`; the final `total_price` remains unset until the bakery owner confirms it. Orders submitted from either customer surface appear in the existing owner dashboard. Telegram registration is a separate, optional step for order-ready messages.
+The AI assistant collects and reads back the order details. The customer must press **Confirm and send order** before the backend validates and stores the order. Customers can open and use this ordering page without owner registration or Telegram mobile-number registration. The Groq API key remains in `backend\.env`; prices stay pending for owner verification because this project has no configured pricing logic. Orders submitted from either customer surface appear in the existing owner dashboard. Telegram registration is a separate, optional step for order-ready messages.
 
 ## 4. Vapi configuration
 
@@ -322,6 +336,10 @@ Owner endpoints require `Authorization: Bearer <owner-session-token>`. Obtain a 
 | `POST` | `/api/orders/{order_id}/telegram-notification/retry` | Owner retries an eligible failed notification |
 | `POST` | `/api/telegram/webhook` | Telegram updates; requires `X-Telegram-Bot-Api-Secret-Token` |
 | `GET` | `/api/stats` | Owner dashboard order counts |
+| `POST` | `/api/ml/recommend` | Recommend up to three cakes using occasion, flavor, budget, and optional customer history |
+| `POST` | `/api/ml/predict-occasion` | Predict an occasion and confidence from a cake message |
+| `GET` | `/api/ml/upcoming-reminders` | Owner-only two-day annual occasion reminder preview |
+| `POST` | `/api/ml/send-reminders` | Owner-only simulated reminder dispatch; sends no external messages |
 
 MongoDB creates a unique index on `call_id`. MongoDB ObjectIds are validated before lookup. Orders store no payment card data, passwords, OTPs, or call recordings. `total_price` remains unset because there is no configured verified menu; the backend never trusts the Vapi-supplied price. Conversation state is stored separately from orders and does not create a duplicate order collection.
 

@@ -82,3 +82,11 @@ export function retryTelegramNotification(token, orderId) {
     token,
   });
 }
+
+export function getUpcomingReminders(token) {
+  return request("/api/ml/upcoming-reminders", { token });
+}
+
+export function sendRemindersDemo(token) {
+  return request("/api/ml/send-reminders", { method: "POST", token });
+}
