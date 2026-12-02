@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440">
+  <rect width="640" height="440" rx="28" fill="#fbf4f1"/>
+  <ellipse cx="320" cy="359" rx="196" ry="24" fill="#d9b6ad" opacity=".35"/>
+  <path d="M170 220h300l-20 112H190z" fill="#f2a9b8"/>
+  <path d="M170 232c25-26 40 14 64-9s40 16 63-8 39 15 62-8 40 15 62-8 37 10 49 23v31H170z" fill="#fff5e4"/>
+  <path d="M214 177h212l-15 58H229z" fill="#f6c2cb"/>
+  <path d="M214 189c19-20 31 10 48-7s31 12 48-6 31 11 48-7 31 12 48-7 22 4 25 10v17H214z" fill="#fff5e4"/>
+  <path d="M135 338h370l-20 25H155z" fill="#d7c3b0"/>
+  <circle cx="264" cy="166" r="13" fill="#d9758d"/><circle cx="283" cy="161" r="12" fill="#ef96a9"/><circle cx="274" cy="178" r="12" fill="#e78198"/>
+  <circle cx="357" cy="165" r="13" fill="#d9758d"/><circle cx="375" cy="173" r="12" fill="#ef96a9"/><circle cx="355" cy="181" r="11" fill="#e78198"/>
+  <path d="M302 142v-39h12v39M350 142v-39h12v39" stroke="#8b604c" stroke-width="8" stroke-linecap="round"/>
+  <path d="M307 98c-12-17 11-22 5-39 22 16 19 29 5 41zM355 98c-12-17 11-22 5-39 22 16 19 29 5 41z" fill="#e9a64a"/>
+</svg>

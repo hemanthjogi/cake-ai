@@ -78,6 +78,7 @@ def confirm_order(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
             detail="The customer must confirm before an order can be saved.",
         )
+    customization = confirmation.cake_customization
     order, duplicate = confirm_conversation_order(
         conversations,
         orders,
@@ -86,8 +87,9 @@ def confirm_order(
         expected_channel="voice",
         telegram_chat_id=telegram_chat_id,
         estimated_price=confirmation.estimated_price,
-        cake_shape=confirmation.cake_shape,
-        cake_color=confirmation.cake_color,
+        cake_shape=confirmation.cake_shape or (customization.cake_shape if customization else None),
+        cake_color=confirmation.cake_color or (customization.cake_color if customization else None),
+        cake_customization=customization,
         cake_preview_requested=confirmation.cake_preview_png is not None,
     )
     if (

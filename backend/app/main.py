@@ -7,7 +7,7 @@ from pymongo.errors import PyMongoError
 
 from app.config import cors_origins
 from app.database import DatabaseConfigurationError
-from app.routes import customer_voice, health, orders, telegram
+from app.routes import customer_voice, health, ml, orders, telegram
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
 
@@ -43,6 +43,7 @@ app.include_router(health.router)
 app.include_router(orders.router)
 app.include_router(telegram.router)
 app.include_router(customer_voice.router)
+app.include_router(ml.router)
 
 
 async def database_error_handler(request, exc: Exception) -> JSONResponse:

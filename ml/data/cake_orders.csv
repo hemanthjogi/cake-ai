@@ -1,0 +1,501 @@
+order_id,customer_id,customer_name,phone_or_email,cake_id,cake_name,flavor,weight_kg,price_inr,occasion,cake_message,order_date,rating,past_orders_count,days_since_last_order,will_reorder
+ORD-0001,CUST-001,Pooja,customer001@example.test,CAKE-05-04,Black Forest Gateau,Black Forest,2.0,1650,Birthday,"Many happy returns, Pooja!",2025-11-25,4,5,7,1
+ORD-0002,CUST-002,Mira,customer002@example.test,CAKE-06-05,Strawberry Delight,Strawberry,3.0,2270,Anniversary,"Wishing you both a lifetime of love, Mira & Neha",2025-11-25,2,4,5,0
+ORD-0003,CUST-003,Anika,customer003@example.test,CAKE-06-04,Strawberry Delight,Strawberry,2.0,1480,Birthday,"Many happy returns, Anika!",2025-11-25,4,1,48,0
+ORD-0004,CUST-001,Pooja,customer001@example.test,CAKE-07-04,Pineapple Fresh Cream,Pineapple,2.0,1310,Anniversary,"Wishing you both a lifetime of love, Pooja & Sara",2025-11-25,4,6,1,1
+ORD-0005,CUST-002,Mira,customer002@example.test,CAKE-03-02,Vanilla Berry,Vanilla,1.0,650,Birthday,Happy 45th Birthday Mira,2025-11-25,4,5,1,1
+ORD-0006,CUST-003,Anika,customer003@example.test,CAKE-06-02,Strawberry Delight,Strawberry,1.0,700,Anniversary,"Wishing you both a lifetime of love, Anika & Nikhil",2025-11-25,5,2,1,0
+ORD-0007,CUST-044,Kavya,customer044@example.test,CAKE-06-04,Strawberry Delight,Strawberry,2.0,1480,Birthday,Happy 11th Birthday Kavya,2026-02-26,5,2,80,0
+ORD-0008,CUST-019,Aditya,customer019@example.test,CAKE-07-05,Pineapple Fresh Cream,Pineapple,3.0,2010,Wedding,Congratulations Aditya & Diya!,2026-06-06,4,4,28,0
+ORD-0009,CUST-014,Rohan,customer014@example.test,CAKE-01-04,Chocolate Truffle,Chocolate,2.0,1530,Congratulations,Congratulations Rohan - you did it!,2026-08-01,4,4,147,1
+ORD-0010,CUST-004,Sara,customer004@example.test,CAKE-01-04,Chocolate Truffle,Chocolate,2.0,1530,Wedding,Best Wishes on Your Wedding,2026-03-31,5,3,33,1
+ORD-0011,CUST-058,Aditi,customer058@example.test,CAKE-03-03,Vanilla Berry,Vanilla,1.5,1010,Graduation,Congratulations on your graduation Aditi,2025-10-19,5,0,166,1
+ORD-0012,CUST-022,Sara,customer022@example.test,CAKE-02-03,Classic Red Velvet,Red Velvet,1.5,1280,Wedding,"A lifetime of love and happiness, Sara & Arjun",2026-04-04,4,3,56,1
+ORD-0013,CUST-038,Aanya,customer038@example.test,CAKE-05-01,Black Forest Gateau,Black Forest,0.5,390,Congratulations,"Cheers to your wonderful achievement, Aanya",2026-10-06,5,14,1,1
+ORD-0014,CUST-021,Saanvi,customer021@example.test,CAKE-01-03,Chocolate Truffle,Chocolate,1.5,1120,Anniversary,"Wishing you both a lifetime of love, Saanvi & Aditi",2026-08-19,5,3,2,1
+ORD-0015,CUST-021,Saanvi,customer021@example.test,CAKE-02-01,Classic Red Velvet,Red Velvet,0.5,410,Birthday,Happy Birthday Saanvi - have a sweet day!,2026-08-17,5,2,108,1
+ORD-0016,CUST-006,Diya,customer006@example.test,CAKE-02-04,Classic Red Velvet,Red Velvet,2.0,1740,Wedding,"A lifetime of love and happiness, Diya & Kiran",2026-01-15,5,1,106,1
+ORD-0017,CUST-008,Tara,customer008@example.test,CAKE-07-04,Pineapple Fresh Cream,Pineapple,2.0,1310,Graduation,"Congrats Graduate, Tara!",2025-12-26,5,1,89,0
+ORD-0018,CUST-050,Mira,customer050@example.test,CAKE-05-05,Black Forest Gateau,Black Forest,3.0,2530,Graduation,"Congrats Graduate, Mira!",2026-09-15,5,5,9,1
+ORD-0019,CUST-029,Neha,customer029@example.test,CAKE-07-02,Pineapple Fresh Cream,Pineapple,1.0,620,Congratulations,"So proud of you, Neha!",2026-01-04,5,1,28,1
+ORD-0020,CUST-017,Aarav,customer017@example.test,CAKE-03-02,Vanilla Berry,Vanilla,1.0,650,Wedding,"A lifetime of love and happiness, Aarav & Rohan",2026-06-11,5,7,11,1
+ORD-0021,CUST-026,Dev,customer026@example.test,CAKE-02-01,Classic Red Velvet,Red Velvet,0.5,410,Wedding,Best Wishes on Your Wedding,2026-07-11,5,6,48,0
+ORD-0022,CUST-056,Saanvi,customer056@example.test,CAKE-01-02,Chocolate Truffle,Chocolate,1.0,720,Anniversary,Happy Anniversary to Saanvi and Ira!,2026-09-05,3,7,2,1
+ORD-0023,CUST-007,Diya,customer007@example.test,CAKE-07-05,Pineapple Fresh Cream,Pineapple,3.0,2010,Anniversary,"Wishing you both a lifetime of love, Diya & Sara",2026-08-05,3,6,11,1
+ORD-0024,CUST-046,Tara,customer046@example.test,CAKE-07-01,Pineapple Fresh Cream,Pineapple,0.5,310,Birthday,"Many happy returns, Tara!",2026-03-14,4,0,290,0
+ORD-0025,CUST-036,Pooja,customer036@example.test,CAKE-01-01,Chocolate Truffle,Chocolate,0.5,360,Wedding,Best Wishes on Your Wedding,2026-01-20,5,0,127,1
+ORD-0026,CUST-047,Anika,customer047@example.test,CAKE-06-04,Strawberry Delight,Strawberry,2.0,1480,Graduation,"The future is yours, Anika!",2026-09-13,4,5,23,1
+ORD-0027,CUST-052,Nikhil,customer052@example.test,CAKE-04-01,Butterscotch Crunch,Butterscotch,0.5,340,Birthday,Happy Birthday Nikhil - have a sweet day!,2025-11-02,4,1,27,0
+ORD-0028,CUST-025,Ananya,customer025@example.test,CAKE-06-04,Strawberry Delight,Strawberry,2.0,1480,Anniversary,Happy Anniversary to Ananya and Rahul!,2025-12-01,4,4,1,1
+ORD-0029,CUST-059,Rahul,customer059@example.test,CAKE-05-03,Black Forest Gateau,Black Forest,1.5,1220,Congratulations,"Cheers to your wonderful achievement, Rahul",2026-03-16,5,2,46,1
+ORD-0030,CUST-056,Saanvi,customer056@example.test,CAKE-01-02,Chocolate Truffle,Chocolate,1.0,720,Graduation,"Congrats Graduate, Saanvi!",2026-11-07,5,11,41,1
+ORD-0031,CUST-019,Aditya,customer019@example.test,CAKE-01-01,Chocolate Truffle,Chocolate,0.5,360,Birthday,Happy Birthday Aditya - have a sweet day!,2026-05-09,3,3,69,1
+ORD-0032,CUST-002,Mira,customer002@example.test,CAKE-07-02,Pineapple Fresh Cream,Pineapple,1.0,620,Graduation,"The future is yours, Mira!",2025-10-09,4,0,195,1
+ORD-0033,CUST-040,Tara,customer040@example.test,CAKE-03-02,Vanilla Berry,Vanilla,1.0,650,Graduation,Congratulations on your graduation Tara,2025-10-20,5,1,23,1
+ORD-0034,CUST-016,Diya,customer016@example.test,CAKE-05-01,Black Forest Gateau,Black Forest,0.5,390,Congratulations,"Cheers to your wonderful achievement, Diya",2026-01-23,5,1,67,0
+ORD-0035,CUST-054,Priya,customer054@example.test,CAKE-05-02,Black Forest Gateau,Black Forest,1.0,780,Wedding,Best Wishes on Your Wedding,2025-10-30,4,0,154,1
+ORD-0036,CUST-020,Ananya,customer020@example.test,CAKE-07-02,Pineapple Fresh Cream,Pineapple,1.0,620,Wedding,Best Wishes on Your Wedding,2026-11-14,4,5,66,1
+ORD-0037,CUST-049,Zara,customer049@example.test,CAKE-01-05,Chocolate Truffle,Chocolate,3.0,2330,Graduation,"Congrats Graduate, Zara!",2026-11-23,4,11,26,1
+ORD-0038,CUST-025,Ananya,customer025@example.test,CAKE-02-04,Classic Red Velvet,Red Velvet,2.0,1740,Anniversary,"Wishing you both a lifetime of love, Ananya & Tara",2026-11-03,5,10,46,1
+ORD-0039,CUST-017,Aarav,customer017@example.test,CAKE-07-03,Pineapple Fresh Cream,Pineapple,1.5,970,Anniversary,Happy 4th Anniversary Aarav & Mira,2026-02-27,4,3,75,0
+ORD-0040,CUST-035,Aanya,customer035@example.test,CAKE-07-02,Pineapple Fresh Cream,Pineapple,1.0,620,Birthday,Happy 38th Birthday Aanya,2026-02-13,5,2,78,1
+ORD-0041,CUST-054,Priya,customer054@example.test,CAKE-03-01,Vanilla Berry,Vanilla,0.5,320,Congratulations,Congratulations Priya - you did it!,2026-11-16,5,9,12,1
+ORD-0042,CUST-002,Mira,customer002@example.test,CAKE-06-05,Strawberry Delight,Strawberry,3.0,2270,Graduation,"The future is yours, Mira!",2025-12-13,4,6,18,0
+ORD-0043,CUST-011,Kabir,customer011@example.test,CAKE-05-02,Black Forest Gateau,Black Forest,1.0,780,Graduation,"The future is yours, Kabir!",2026-10-07,4,7,19,1
+ORD-0044,CUST-026,Dev,customer026@example.test,CAKE-05-01,Black Forest Gateau,Black Forest,0.5,390,Wedding,Congratulations Dev & Meera!,2026-07-17,4,7,6,1
+ORD-0045,CUST-059,Rahul,customer059@example.test,CAKE-05-02,Black Forest Gateau,Black Forest,1.0,780,Anniversary,"Wishing you both a lifetime of love, Rahul & Saanvi",2026-06-14,5,4,30,1
+ORD-0046,CUST-048,Nikhil,customer048@example.test,CAKE-01-02,Chocolate Truffle,Chocolate,1.0,720,Birthday,Happy 43rd Birthday Nikhil,2026-10-10,4,10,15,1
+ORD-0047,CUST-002,Mira,customer002@example.test,CAKE-02-03,Classic Red Velvet,Red Velvet,1.5,1280,Birthday,Happy Birthday Mira - have a sweet day!,2025-11-20,5,3,19,1
+ORD-0048,CUST-016,Diya,customer016@example.test,CAKE-02-02,Classic Red Velvet,Red Velvet,1.0,820,Anniversary,Happy Anniversary to Diya and Ananya!,2026-04-29,5,3,57,1
+ORD-0049,CUST-007,Diya,customer007@example.test,CAKE-04-05,Butterscotch Crunch,Butterscotch,3.0,2200,Anniversary,Happy 20th Anniversary Diya & Ishaan,2025-12-03,5,3,16,1
+ORD-0050,CUST-057,Rohan,customer057@example.test,CAKE-04-01,Butterscotch Crunch,Butterscotch,0.5,340,Congratulations,"So proud of you, Rohan!",2026-10-17,4,7,75,1
+ORD-0051,CUST-027,Sameer,customer027@example.test,CAKE-04-01,Butterscotch Crunch,Butterscotch,0.5,340,Wedding,Best Wishes on Your Wedding,2026-03-02,4,2,39,1
+ORD-0052,CUST-001,Pooja,customer001@example.test,CAKE-06-04,Strawberry Delight,Strawberry,2.0,1480,Congratulations,"So proud of you, Pooja!",2025-09-24,5,0,306,1
+ORD-0053,CUST-047,Anika,customer047@example.test,CAKE-04-02,Butterscotch Crunch,Butterscotch,1.0,680,Birthday,Happy Birthday Anika - have a sweet day!,2025-10-13,4,0,330,1
+ORD-0054,CUST-038,Aanya,customer038@example.test,CAKE-01-01,Chocolate Truffle,Chocolate,0.5,360,Graduation,"The future is yours, Aanya!",2025-11-27,3,2,21,1
+ORD-0055,CUST-038,Aanya,customer038@example.test,CAKE-01-02,Chocolate Truffle,Chocolate,1.0,720,Anniversary,Happy 18th Anniversary Aanya & Aanya,2026-11-09,4,16,1,1
+ORD-0056,CUST-048,Nikhil,customer048@example.test,CAKE-06-02,Strawberry Delight,Strawberry,1.0,700,Birthday,Happy Birthday Nikhil - have a sweet day!,2025-11-01,2,1,12,1
+ORD-0057,CUST-036,Pooja,customer036@example.test,CAKE-01-03,Chocolate Truffle,Chocolate,1.5,1120,Graduation,"The future is yours, Pooja!",2026-10-08,5,9,15,1
+ORD-0058,CUST-005,Zara,customer005@example.test,CAKE-01-01,Chocolate Truffle,Chocolate,0.5,360,Wedding,Congratulations Zara & Saanvi!,2026-04-26,5,2,161,1
+ORD-0059,CUST-051,Ananya,customer051@example.test,CAKE-04-01,Butterscotch Crunch,Butterscotch,0.5,340,Wedding,Congratulations Ananya & Neha!,2026-07-04,5,3,74,1
+ORD-0060,CUST-042,Pooja,customer042@example.test,CAKE-06-01,Strawberry Delight,Strawberry,0.5,350,Wedding,Congratulations Pooja & Kavya!,2026-04-10,5,1,26,1
+ORD-0061,CUST-001,Pooja,customer001@example.test,CAKE-03-04,Vanilla Berry,Vanilla,2.0,1380,Anniversary,"Wishing you both a lifetime of love, Pooja & Meera",2025-12-20,5,7,25,1
+ORD-0062,CUST-057,Rohan,customer057@example.test,CAKE-07-05,Pineapple Fresh Cream,Pineapple,3.0,2010,Wedding,"A lifetime of love and happiness, Rohan & Neha",2026-06-08,4,5,26,1
+ORD-0063,CUST-059,Rahul,customer059@example.test,CAKE-03-05,Vanilla Berry,Vanilla,3.0,2110,Congratulations,Congratulations Rahul - you did it!,2026-01-29,3,1,41,1
+ORD-0064,CUST-043,Mira,customer043@example.test,CAKE-06-01,Strawberry Delight,Strawberry,0.5,350,Anniversary,Happy 23rd Anniversary Mira & Ira,2026-02-06,5,4,32,0
+ORD-0065,CUST-012,Yash,customer012@example.test,CAKE-03-04,Vanilla Berry,Vanilla,2.0,1380,Birthday,Happy 12th Birthday Yash,2026-03-25,5,2,80,1
+ORD-0066,CUST-051,Ananya,customer051@example.test,CAKE-07-05,Pineapple Fresh Cream,Pineapple,3.0,2010,Wedding,"A lifetime of love and happiness, Ananya & Arjun",2026-03-01,4,0,244,0
+ORD-0067,CUST-048,Nikhil,customer048@example.test,CAKE-02-01,Classic Red Velvet,Red Velvet,0.5,410,Wedding,Best Wishes on Your Wedding,2026-09-06,5,8,96,1
+ORD-0068,CUST-004,Sara,customer004@example.test,CAKE-01-02,Chocolate Truffle,Chocolate,1.0,720,Birthday,Happy Birthday Sara - have a sweet day!,2026-06-29,4,5,46,1
+ORD-0069,CUST-010,Aditya,customer010@example.test,CAKE-07-03,Pineapple Fresh Cream,Pineapple,1.5,970,Anniversary,"Wishing you both a lifetime of love, Aditya & Kavya",2026-05-10,4,4,2,1
+ORD-0070,CUST-010,Aditya,customer010@example.test,CAKE-05-05,Black Forest Gateau,Black Forest,3.0,2530,Anniversary,Happy 18th Anniversary Aditya & Ira,2026-05-08,4,3,11,0
+ORD-0071,CUST-059,Rahul,customer059@example.test,CAKE-07-04,Pineapple Fresh Cream,Pineapple,2.0,1310,Wedding,Best Wishes on Your Wedding,2025-12-19,5,0,285,0
+ORD-0072,CUST-045,Ishaan,customer045@example.test,CAKE-05-05,Black Forest Gateau,Black Forest,3.0,2530,Anniversary,"Wishing you both a lifetime of love, Ishaan & Yash",2026-06-24,5,7,3,1
+ORD-0073,CUST-011,Kabir,customer011@example.test,CAKE-06-05,Strawberry Delight,Strawberry,3.0,2270,Graduation,"The future is yours, Kabir!",2026-10-15,4,9,1,1
+ORD-0074,CUST-054,Priya,customer054@example.test,CAKE-06-02,Strawberry Delight,Strawberry,1.0,700,Graduation,"Congrats Graduate, Priya!",2026-07-30,4,5,67,1
+ORD-0075,CUST-017,Aarav,customer017@example.test,CAKE-01-02,Chocolate Truffle,Chocolate,1.0,720,Congratulations,"So proud of you, Aarav!",2026-04-18,5,4,50,1
+ORD-0076,CUST-001,Pooja,customer001@example.test,CAKE-01-01,Chocolate Truffle,Chocolate,0.5,360,Congratulations,Congratulations Pooja - you did it!,2025-10-22,4,2,7,1
+ORD-0077,CUST-017,Aarav,customer017@example.test,CAKE-01-05,Chocolate Truffle,Chocolate,3.0,2330,Anniversary,Happy Anniversary to Aarav and Ananya!,2026-10-09,4,11,100,1
+ORD-0078,CUST-031,Vihaan,customer031@example.test,CAKE-06-03,Strawberry Delight,Strawberry,1.5,1090,Anniversary,"Wishing you both a lifetime of love, Vihaan & Aditya",2026-08-01,5,6,17,1
+ORD-0079,CUST-008,Tara,customer008@example.test,CAKE-05-02,Black Forest Gateau,Black Forest,1.0,780,Wedding,"A lifetime of love and happiness, Tara & Aditi",2026-05-06,4,4,69,1
+ORD-0080,CUST-001,Pooja,customer001@example.test,CAKE-01-04,Chocolate Truffle,Chocolate,2.0,1530,Anniversary,Happy Anniversary to Pooja and Sameer!,2026-02-21,4,9,35,1
+ORD-0081,CUST-027,Sameer,customer027@example.test,CAKE-03-05,Vanilla Berry,Vanilla,3.0,2110,Wedding,Congratulations Sameer & Diya!,2026-04-10,4,3,39,1
+ORD-0082,CUST-047,Anika,customer047@example.test,CAKE-03-02,Vanilla Berry,Vanilla,1.0,650,Birthday,Happy 3rd Birthday Anika,2026-08-21,3,4,80,1
+ORD-0083,CUST-048,Nikhil,customer048@example.test,CAKE-01-02,Chocolate Truffle,Chocolate,1.0,720,Birthday,"Many happy returns, Nikhil!",2025-10-20,5,0,203,1
+ORD-0084,CUST-003,Anika,customer003@example.test,CAKE-07-02,Pineapple Fresh Cream,Pineapple,1.0,620,Graduation,Congratulations on your graduation Anika,2026-06-17,5,8,57,1
+ORD-0085,CUST-059,Rahul,customer059@example.test,CAKE-03-04,Vanilla Berry,Vanilla,2.0,1380,Wedding,"A lifetime of love and happiness, Rahul & Mira",2026-05-15,5,3,60,1
+ORD-0086,CUST-014,Rohan,customer014@example.test,CAKE-06-03,Strawberry Delight,Strawberry,1.5,1090,Wedding,Best Wishes on Your Wedding,2025-12-22,4,2,29,0
+ORD-0087,CUST-042,Pooja,customer042@example.test,CAKE-04-04,Butterscotch Crunch,Butterscotch,2.0,1440,Anniversary,"Wishing you both a lifetime of love, Pooja & Aditya",2026-08-31,5,8,38,1
+ORD-0088,CUST-010,Aditya,customer010@example.test,CAKE-05-05,Black Forest Gateau,Black Forest,3.0,2530,Graduation,Congratulations on your graduation Aditya,2026-08-07,5,8,27,1
+ORD-0089,CUST-049,Zara,customer049@example.test,CAKE-05-03,Black Forest Gateau,Black Forest,1.5,1220,Congratulations,"Cheers to your wonderful achievement, Zara",2026-02-01,5,4,54,1
+ORD-0090,CUST-049,Zara,customer049@example.test,CAKE-04-02,Butterscotch Crunch,Butterscotch,1.0,680,Anniversary,"Wishing you both a lifetime of love, Zara & Mira",2026-09-20,5,9,40,1
+ORD-0091,CUST-030,Priya,customer030@example.test,CAKE-01-03,Chocolate Truffle,Chocolate,1.5,1120,Congratulations,"So proud of you, Priya!",2025-12-12,4,1,69,1
+ORD-0092,CUST-048,Nikhil,customer048@example.test,CAKE-03-01,Vanilla Berry,Vanilla,0.5,320,Graduation,Congratulations on your graduation Nikhil,2026-06-02,5,7,44,1
+ORD-0093,CUST-052,Nikhil,customer052@example.test,CAKE-07-02,Pineapple Fresh Cream,Pineapple,1.0,620,Anniversary,"Wishing you both a lifetime of love, Nikhil & Ira",2025-10-06,5,0,318,1
+ORD-0094,CUST-026,Dev,customer026@example.test,CAKE-05-05,Black Forest Gateau,Black Forest,3.0,2530,Congratulations,"So proud of you, Dev!",2025-12-04,4,3,13,1
+ORD-0095,CUST-003,Anika,customer003@example.test,CAKE-01-01,Chocolate Truffle,Chocolate,0.5,360,Birthday,Happy 50th Birthday Anika,2026-01-22,5,4,8,1
+ORD-0096,CUST-022,Sara,customer022@example.test,CAKE-07-01,Pineapple Fresh Cream,Pineapple,0.5,310,Congratulations,"So proud of you, Sara!",2026-10-05,5,5,147,0
+ORD-0097,CUST-023,Meera,customer023@example.test,CAKE-02-05,Classic Red Velvet,Red Velvet,3.0,2660,Wedding,Congratulations Meera & Diya!,2026-06-09,5,5,24,1
+ORD-0098,CUST-017,Aarav,customer017@example.test,CAKE-07-03,Pineapple Fresh Cream,Pineapple,1.5,970,Anniversary,"Wishing you both a lifetime of love, Aarav & Aditya",2025-11-25,5,1,43,1
+ORD-0099,CUST-009,Kabir,customer009@example.test,CAKE-07-05,Pineapple Fresh Cream,Pineapple,3.0,2010,Wedding,Best Wishes on Your Wedding,2026-06-24,5,2,39,1
+ORD-0100,CUST-047,Anika,customer047@example.test,CAKE-04-05,Butterscotch Crunch,Butterscotch,3.0,2200,Graduation,Congratulations on your graduation Anika,2026-01-29,5,1,108,0
+ORD-0101,CUST-052,Nikhil,customer052@example.test,CAKE-03-05,Vanilla Berry,Vanilla,3.0,2110,Anniversary,"Wishing you both a lifetime of love, Nikhil & Sameer",2026-06-01,4,8,18,0
+ORD-0102,CUST-052,Nikhil,customer052@example.test,CAKE-03-01,Vanilla Berry,Vanilla,0.5,320,Birthday,"Many happy returns, Nikhil!",2026-05-14,4,6,33,1
+ORD-0103,CUST-007,Diya,customer007@example.test,CAKE-06-01,Strawberry Delight,Strawberry,0.5,350,Anniversary,Happy Anniversary to Diya and Meera!,2025-11-08,5,1,35,0
+ORD-0104,CUST-011,Kabir,customer011@example.test,CAKE-02-01,Classic Red Velvet,Red Velvet,0.5,410,Wedding,Best Wishes on Your Wedding,2026-10-14,5,8,7,1
+ORD-0105,CUST-034,Aanya,customer034@example.test,CAKE-05-02,Black Forest Gateau,Black Forest,1.0,780,Anniversary,Happy 23rd Anniversary Aanya & Dev,2025-12-29,4,3,31,1
+ORD-0106,CUST-036,Pooja,customer036@example.test,CAKE-03-05,Vanilla Berry,Vanilla,3.0,2110,Graduation,Congratulations on your graduation Pooja,2026-09-22,4,7,10,0
+ORD-0107,CUST-050,Mira,customer050@example.test,CAKE-04-05,Butterscotch Crunch,Butterscotch,3.0,2200,Birthday,Happy Birthday Mira - have a sweet day!,2026-10-14,4,6,29,0
+ORD-0108,CUST-036,Pooja,customer036@example.test,CAKE-05-04,Black Forest Gateau,Black Forest,2.0,1650,Wedding,Best Wishes on Your Wedding,2026-03-13,5,1,52,0
+ORD-0109,CUST-038,Aanya,customer038@example.test,CAKE-05-01,Black Forest Gateau,Black Forest,0.5,390,Congratulations,Congratulations Aanya - you did it!,2026-08-10,5,11,8,1
+ORD-0110,CUST-057,Rohan,customer057@example.test,CAKE-01-04,Chocolate Truffle,Chocolate,2.0,1530,Anniversary,"Wishing you both a lifetime of love, Rohan & Ishaan",2025-10-03,2,0,271,0
+ORD-0111,CUST-007,Diya,customer007@example.test,CAKE-07-02,Pineapple Fresh Cream,Pineapple,1.0,620,Anniversary,"Wishing you both a lifetime of love, Diya & Pooja",2026-10-21,4,7,77,1
+ORD-0112,CUST-006,Diya,customer006@example.test,CAKE-02-05,Classic Red Velvet,Red Velvet,3.0,2660,Wedding,"A lifetime of love and happiness, Diya & Ira",2026-11-16,5,6,1,1
+ORD-0113,CUST-013,Rohan,customer013@example.test,CAKE-04-02,Butterscotch Crunch,Butterscotch,1.0,680,Graduation,"The future is yours, Rohan!",2026-03-20,5,5,46,1
+ORD-0114,CUST-041,Yash,customer041@example.test,CAKE-06-04,Strawberry Delight,Strawberry,2.0,1480,Birthday,Happy 8th Birthday Yash,2026-02-19,4,3,22,0
+ORD-0115,CUST-011,Kabir,customer011@example.test,CAKE-07-03,Pineapple Fresh Cream,Pineapple,1.5,970,Anniversary,"Wishing you both a lifetime of love, Kabir & Ira",2026-09-18,5,6,135,1
+ORD-0116,CUST-045,Ishaan,customer045@example.test,CAKE-05-05,Black Forest Gateau,Black Forest,3.0,2530,Wedding,Congratulations Ishaan & Kavya!,2026-06-21,3,6,62,1
+ORD-0117,CUST-019,Aditya,customer019@example.test,CAKE-03-04,Vanilla Berry,Vanilla,2.0,1380,Birthday,Happy Birthday Aditya - have a sweet day!,2025-12-09,5,1,55,0
+ORD-0118,CUST-053,Sara,customer053@example.test,CAKE-02-03,Classic Red Velvet,Red Velvet,1.5,1280,Congratulations,Congratulations Sara - you did it!,2026-01-05,5,2,18,1
+ORD-0119,CUST-001,Pooja,customer001@example.test,CAKE-05-01,Black Forest Gateau,Black Forest,0.5,390,Graduation,"Congrats Graduate, Pooja!",2025-11-18,3,4,7,1
+ORD-0120,CUST-008,Tara,customer008@example.test,CAKE-07-01,Pineapple Fresh Cream,Pineapple,0.5,310,Anniversary,Happy Anniversary to Tara and Rahul!,2026-02-26,4,3,4,0
+ORD-0121,CUST-001,Pooja,customer001@example.test,CAKE-04-02,Butterscotch Crunch,Butterscotch,1.0,680,Birthday,Happy 31st Birthday Pooja,2026-03-31,5,12,11,1
+ORD-0122,CUST-039,Zara,customer039@example.test,CAKE-03-02,Vanilla Berry,Vanilla,1.0,650,Birthday,"Many happy returns, Zara!",2026-02-07,5,1,96,0
+ORD-0123,CUST-050,Mira,customer050@example.test,CAKE-01-03,Chocolate Truffle,Chocolate,1.5,1120,Congratulations,"So proud of you, Mira!",2026-04-24,5,2,23,1
+ORD-0124,CUST-060,Anika,customer060@example.test,CAKE-06-05,Strawberry Delight,Strawberry,3.0,2270,Anniversary,Happy Anniversary to Anika and Sara!,2026-07-27,5,3,133,1
+ORD-0125,CUST-030,Priya,customer030@example.test,CAKE-07-02,Pineapple Fresh Cream,Pineapple,1.0,620,Anniversary,Happy Anniversary to Priya and Sara!,2026-11-06,4,3,40,1
+ORD-0126,CUST-023,Meera,customer023@example.test,CAKE-04-03,Butterscotch Crunch,Butterscotch,1.5,1060,Anniversary,Happy Anniversary to Meera and Ira!,2026-05-16,5,4,1,0
+ORD-0127,CUST-004,Sara,customer004@example.test,CAKE-01-04,Chocolate Truffle,Chocolate,2.0,1530,Wedding,"A lifetime of love and happiness, Sara & Sameer",2025-12-17,3,1,35,1
+ORD-0128,CUST-030,Priya,customer030@example.test,CAKE-01-04,Chocolate Truffle,Chocolate,2.0,1530,Wedding,Congratulations Priya & Zara!,2026-09-27,5,2,289,1
+ORD-0129,CUST-059,Rahul,customer059@example.test,CAKE-02-01,Classic Red Velvet,Red Velvet,0.5,410,Anniversary,"Wishing you both a lifetime of love, Rahul & Zara",2026-08-04,5,6,33,1
+ORD-0130,CUST-041,Yash,customer041@example.test,CAKE-05-05,Black Forest Gateau,Black Forest,3.0,2530,Anniversary,"Wishing you both a lifetime of love, Yash & Aditya",2026-02-24,5,4,5,1
+ORD-0131,CUST-035,Aanya,customer035@example.test,CAKE-06-05,Strawberry Delight,Strawberry,3.0,2270,Anniversary,"Wishing you both a lifetime of love, Aanya & Priya",2026-08-06,4,5,84,1
+ORD-0132,CUST-015,Nikhil,customer015@example.test,CAKE-04-03,Butterscotch Crunch,Butterscotch,1.5,1060,Congratulations,"Cheers to your wonderful achievement, Nikhil",2025-10-03,5,0,212,0
+ORD-0133,CUST-001,Pooja,customer001@example.test,CAKE-04-01,Butterscotch Crunch,Butterscotch,0.5,340,Anniversary,"Wishing you both a lifetime of love, Pooja & Aanya",2026-04-14,4,13,14,1
+ORD-0134,CUST-042,Pooja,customer042@example.test,CAKE-02-04,Classic Red Velvet,Red Velvet,2.0,1740,Graduation,"The future is yours, Pooja!",2026-05-20,4,2,40,1
+ORD-0135,CUST-018,Sara,customer018@example.test,CAKE-06-05,Strawberry Delight,Strawberry,3.0,2270,Congratulations,"Cheers to your wonderful achievement, Sara",2025-10-04,5,0,406,0
+ORD-0136,CUST-023,Meera,customer023@example.test,CAKE-07-01,Pineapple Fresh Cream,Pineapple,0.5,310,Graduation,Congratulations on your graduation Meera,2026-05-03,4,2,135,0
+ORD-0137,CUST-053,Sara,customer053@example.test,CAKE-07-05,Pineapple Fresh Cream,Pineapple,3.0,2010,Congratulations,"Cheers to your wonderful achievement, Sara",2025-12-18,5,1,43,0
+ORD-0138,CUST-052,Nikhil,customer052@example.test,CAKE-02-02,Classic Red Velvet,Red Velvet,1.0,820,Birthday,Happy Birthday Nikhil - have a sweet day!,2026-03-30,4,4,107,1
+ORD-0139,CUST-038,Aanya,customer038@example.test,CAKE-05-05,Black Forest Gateau,Black Forest,3.0,2530,Wedding,"A lifetime of love and happiness, Aanya & Arjun",2026-01-29,5,5,4,1
+ORD-0140,CUST-033,Priya,customer033@example.test,CAKE-05-02,Black Forest Gateau,Black Forest,1.0,780,Birthday,"Many happy returns, Priya!",2026-08-28,2,3,90,1
+ORD-0141,CUST-024,Nikhil,customer024@example.test,CAKE-03-01,Vanilla Berry,Vanilla,0.5,320,Graduation,Congratulations on your graduation Nikhil,2025-10-29,3,1,7,0
+ORD-0142,CUST-006,Diya,customer006@example.test,CAKE-07-01,Pineapple Fresh Cream,Pineapple,0.5,310,Birthday,Happy 16th Birthday Diya,2026-06-11,5,3,63,1
+ORD-0143,CUST-026,Dev,customer026@example.test,CAKE-07-01,Pineapple Fresh Cream,Pineapple,0.5,310,Graduation,Congratulations on your graduation Dev,2025-09-25,5,0,406,1
+ORD-0144,CUST-052,Nikhil,customer052@example.test,CAKE-03-02,Vanilla Berry,Vanilla,1.0,650,Wedding,Best Wishes on Your Wedding,2025-12-13,3,3,35,1
+ORD-0145,CUST-033,Priya,customer033@example.test,CAKE-06-01,Strawberry Delight,Strawberry,0.5,350,Congratulations,"So proud of you, Priya!",2026-01-26,5,1,117,1
+ORD-0146,CUST-034,Aanya,customer034@example.test,CAKE-02-05,Classic Red Velvet,Red Velvet,3.0,2660,Anniversary,"Wishing you both a lifetime of love, Aanya & Aditi",2025-11-28,4,2,27,1
+ORD-0147,CUST-049,Zara,customer049@example.test,CAKE-05-03,Black Forest Gateau,Black Forest,1.5,1220,Wedding,"A lifetime of love and happiness, Zara & Meera",2026-10-28,5,10,38,1
+ORD-0148,CUST-058,Aditi,customer058@example.test,CAKE-04-04,Butterscotch Crunch,Butterscotch,2.0,1440,Congratulations,"So proud of you, Aditi!",2026-05-23,5,5,34,1
+ORD-0149,CUST-051,Ananya,customer051@example.test,CAKE-03-05,Vanilla Berry,Vanilla,3.0,2110,Birthday,"Many happy returns, Ananya!",2026-04-21,4,2,17,1
+ORD-0150,CUST-040,Tara,customer040@example.test,CAKE-01-05,Chocolate Truffle,Chocolate,3.0,2330,Wedding,Best Wishes on Your Wedding,2025-12-09,4,2,50,1
+ORD-0151,CUST-058,Aditi,customer058@example.test,CAKE-03-01,Vanilla Berry,Vanilla,0.5,320,Birthday,Happy Birthday Aditi - have a sweet day!,2026-10-31,2,8,29,1
+ORD-0152,CUST-006,Diya,customer006@example.test,CAKE-06-01,Strawberry Delight,Strawberry,0.5,350,Anniversary,Happy 16th Anniversary Diya & Zara,2026-11-15,5,5,12,1
+ORD-0153,CUST-054,Priya,customer054@example.test,CAKE-03-01,Vanilla Berry,Vanilla,0.5,320,Graduation,"Congrats Graduate, Priya!",2026-03-10,4,2,66,0
+ORD-0154,CUST-058,Aditi,customer058@example.test,CAKE-07-04,Pineapple Fresh Cream,Pineapple,2.0,1310,Anniversary,Happy Anniversary to Aditi and Neha!,2026-10-02,4,7,43,1
+ORD-0155,CUST-034,Aanya,customer034@example.test,CAKE-02-05,Classic Red Velvet,Red Velvet,3.0,2660,Congratulations,"So proud of you, Aanya!",2026-06-30,4,7,31,1
+ORD-0156,CUST-056,Saanvi,customer056@example.test,CAKE-07-03,Pineapple Fresh Cream,Pineapple,1.5,970,Anniversary,Happy 12th Anniversary Saanvi & Mira,2025-12-08,5,1,19,0
+ORD-0157,CUST-009,Kabir,customer009@example.test,CAKE-02-05,Classic Red Velvet,Red Velvet,3.0,2660,Wedding,Congratulations Kabir & Diya!,2026-10-04,3,3,102,1
+ORD-0158,CUST-055,Sameer,customer055@example.test,CAKE-07-05,Pineapple Fresh Cream,Pineapple,3.0,2010,Graduation,"The future is yours, Sameer!",2026-07-20,4,9,23,1
+ORD-0159,CUST-001,Pooja,customer001@example.test,CAKE-04-02,Butterscotch Crunch,Butterscotch,1.0,680,Anniversary,Happy Anniversary to Pooja and Kavya!,2026-08-06,5,14,114,1
+ORD-0160,CUST-032,Dev,customer032@example.test,CAKE-06-04,Strawberry Delight,Strawberry,2.0,1480,Graduation,"Congrats Graduate, Dev!",2025-10-13,4,1,11,1
+ORD-0161,CUST-056,Saanvi,customer056@example.test,CAKE-03-05,Vanilla Berry,Vanilla,3.0,2110,Wedding,Best Wishes on Your Wedding,2026-09-03,5,6,73,1
+ORD-0162,CUST-016,Diya,customer016@example.test,CAKE-01-04,Chocolate Truffle,Chocolate,2.0,1530,Wedding,Best Wishes on Your Wedding,2026-05-11,5,4,12,1
+ORD-0163,CUST-003,Anika,customer003@example.test,CAKE-07-05,Pineapple Fresh Cream,Pineapple,3.0,2010,Congratulations,"Cheers to your wonderful achievement, Anika",2026-04-21,4,7,12,1
+ORD-0164,CUST-052,Nikhil,customer052@example.test,CAKE-04-04,Butterscotch Crunch,Butterscotch,2.0,1440,Graduation,"The future is yours, Nikhil!",2026-06-04,4,9,3,1
+ORD-0165,CUST-055,Sameer,customer055@example.test,CAKE-05-03,Black Forest Gateau,Black Forest,1.5,1220,Birthday,Happy Birthday Sameer - have a sweet day!,2026-01-21,3,1,11,0
+ORD-0166,CUST-026,Dev,customer026@example.test,CAKE-04-02,Butterscotch Crunch,Butterscotch,1.0,680,Birthday,Happy Birthday Dev - have a sweet day!,2025-11-21,5,2,40,0
+ORD-0167,CUST-005,Zara,customer005@example.test,CAKE-01-03,Chocolate Truffle,Chocolate,1.5,1120,Anniversary,"Wishing you both a lifetime of love, Zara & Neha",2025-11-07,4,0,153,0
+ORD-0168,CUST-001,Pooja,customer001@example.test,CAKE-03-03,Vanilla Berry,Vanilla,1.5,1010,Graduation,"Congrats Graduate, Pooja!",2026-03-14,3,10,21,1
+ORD-0169,CUST-029,Neha,customer029@example.test,CAKE-01-01,Chocolate Truffle,Chocolate,0.5,360,Graduation,"The future is yours, Neha!",2025-12-07,4,0,418,0
+ORD-0170,CUST-002,Mira,customer002@example.test,CAKE-03-02,Vanilla Berry,Vanilla,1.0,650,Graduation,"The future is yours, Mira!",2026-11-17,3,8,256,1
+ORD-0171,CUST-058,Aditi,customer058@example.test,CAKE-02-03,Classic Red Velvet,Red Velvet,1.5,1280,Graduation,Congratulations on your graduation Aditi,2026-03-15,5,1,147,1
+ORD-0172,CUST-027,Sameer,customer027@example.test,CAKE-02-01,Classic Red Velvet,Red Velvet,0.5,410,Anniversary,Happy Anniversary to Sameer and Aarav!,2026-01-22,5,1,100,1
+ORD-0173,CUST-015,Nikhil,customer015@example.test,CAKE-07-03,Pineapple Fresh Cream,Pineapple,1.5,970,Wedding,"A lifetime of love and happiness, Nikhil & Aanya",2026-03-22,5,2,2,0
+ORD-0174,CUST-059,Rahul,customer059@example.test,CAKE-01-04,Chocolate Truffle,Chocolate,2.0,1530,Birthday,Happy Birthday Rahul - have a sweet day!,2026-07-02,4,5,18,1
+ORD-0175,CUST-024,Nikhil,customer024@example.test,CAKE-02-05,Classic Red Velvet,Red Velvet,3.0,2660,Congratulations,Congratulations Nikhil - you did it!,2026-08-23,5,4,32,1
+ORD-0176,CUST-049,Zara,customer049@example.test,CAKE-07-01,Pineapple Fresh Cream,Pineapple,0.5,310,Graduation,Congratulations on your graduation Zara,2025-11-05,3,1,3,0
+ORD-0177,CUST-026,Dev,customer026@example.test,CAKE-05-05,Black Forest Gateau,Black Forest,3.0,2530,Anniversary,"Wishing you both a lifetime of love, Dev & Ira",2026-10-25,5,10,37,1
+ORD-0178,CUST-021,Saanvi,customer021@example.test,CAKE-07-02,Pineapple Fresh Cream,Pineapple,1.0,620,Congratulations,"Cheers to your wonderful achievement, Saanvi",2026-05-01,4,1,71,1
+ORD-0179,CUST-035,Aanya,customer035@example.test,CAKE-03-02,Vanilla Berry,Vanilla,1.0,650,Congratulations,"Cheers to your wonderful achievement, Aanya",2026-11-13,5,8,6,1
+ORD-0180,CUST-035,Aanya,customer035@example.test,CAKE-07-04,Pineapple Fresh Cream,Pineapple,2.0,1310,Graduation,Congratulations on your graduation Aanya,2026-10-17,3,6,72,1
+ORD-0181,CUST-041,Yash,customer041@example.test,CAKE-07-01,Pineapple Fresh Cream,Pineapple,0.5,310,Wedding,Best Wishes on Your Wedding,2026-07-15,4,6,79,0
+ORD-0182,CUST-049,Zara,customer049@example.test,CAKE-07-03,Pineapple Fresh Cream,Pineapple,1.5,970,Wedding,Congratulations Zara & Dev!,2026-08-11,4,8,1,1
+ORD-0183,CUST-023,Meera,customer023@example.test,CAKE-05-04,Black Forest Gateau,Black Forest,2.0,1650,Wedding,Congratulations Meera & Dev!,2025-10-11,5,0,264,0
+ORD-0184,CUST-038,Aanya,customer038@example.test,CAKE-01-01,Chocolate Truffle,Chocolate,0.5,360,Birthday,"Many happy returns, Aanya!",2025-12-04,5,3,7,1
+ORD-0185,CUST-031,Vihaan,customer031@example.test,CAKE-01-01,Chocolate Truffle,Chocolate,0.5,360,Graduation,"The future is yours, Vihaan!",2026-08-05,5,7,4,1
+ORD-0186,CUST-042,Pooja,customer042@example.test,CAKE-02-05,Classic Red Velvet,Red Velvet,3.0,2660,Congratulations,"Cheers to your wonderful achievement, Pooja",2026-07-23,4,6,2,1
+ORD-0187,CUST-012,Yash,customer012@example.test,CAKE-06-01,Strawberry Delight,Strawberry,0.5,350,Wedding,"A lifetime of love and happiness, Yash & Vihaan",2026-11-17,4,5,20,1
+ORD-0188,CUST-058,Aditi,customer058@example.test,CAKE-07-05,Pineapple Fresh Cream,Pineapple,3.0,2010,Anniversary,Happy 19th Anniversary Aditi & Yash,2026-08-20,4,6,89,1
+ORD-0189,CUST-003,Anika,customer003@example.test,CAKE-04-01,Butterscotch Crunch,Butterscotch,0.5,340,Congratulations,"So proud of you, Anika!",2025-10-08,5,0,213,0
+ORD-0190,CUST-031,Vihaan,customer031@example.test,CAKE-02-01,Classic Red Velvet,Red Velvet,0.5,410,Anniversary,Happy Anniversary to Vihaan and Arjun!,2025-11-08,5,1,44,1
+ORD-0191,CUST-054,Priya,customer054@example.test,CAKE-01-02,Chocolate Truffle,Chocolate,1.0,720,Birthday,"Many happy returns, Priya!",2026-01-03,5,1,65,1
+ORD-0192,CUST-042,Pooja,customer042@example.test,CAKE-04-01,Butterscotch Crunch,Butterscotch,0.5,340,Birthday,Happy Birthday Pooja - have a sweet day!,2026-06-07,3,3,18,1
+ORD-0193,CUST-014,Rohan,customer014@example.test,CAKE-04-04,Butterscotch Crunch,Butterscotch,2.0,1440,Graduation,"The future is yours, Rohan!",2026-03-07,4,3,75,1
+ORD-0194,CUST-014,Rohan,customer014@example.test,CAKE-06-02,Strawberry Delight,Strawberry,1.0,700,Anniversary,Happy 15th Anniversary Rohan & Dev,2025-09-26,5,0,271,0
+ORD-0195,CUST-040,Tara,customer040@example.test,CAKE-06-03,Strawberry Delight,Strawberry,1.5,1090,Anniversary,Happy Anniversary to Tara and Vihaan!,2026-03-10,4,4,69,1
+ORD-0196,CUST-039,Zara,customer039@example.test,CAKE-04-05,Butterscotch Crunch,Butterscotch,3.0,2200,Birthday,Happy Birthday Zara - have a sweet day!,2025-11-03,5,0,189,0
+ORD-0197,CUST-014,Rohan,customer014@example.test,CAKE-03-02,Vanilla Berry,Vanilla,1.0,650,Anniversary,Happy 8th Anniversary Rohan & Sameer,2026-10-25,4,6,75,1
+ORD-0198,CUST-004,Sara,customer004@example.test,CAKE-04-04,Butterscotch Crunch,Butterscotch,2.0,1440,Wedding,"A lifetime of love and happiness, Sara & Aditi",2026-08-08,5,6,40,1
+ORD-0199,CUST-032,Dev,customer032@example.test,CAKE-05-05,Black Forest Gateau,Black Forest,3.0,2530,Anniversary,"Wishing you both a lifetime of love, Dev & Zara",2026-10-30,1,8,41,1
+ORD-0200,CUST-033,Priya,customer033@example.test,CAKE-07-03,Pineapple Fresh Cream,Pineapple,1.5,970,Congratulations,"So proud of you, Priya!",2026-05-30,4,2,124,1
+ORD-0201,CUST-039,Zara,customer039@example.test,CAKE-01-02,Chocolate Truffle,Chocolate,1.0,720,Wedding,"A lifetime of love and happiness, Zara & Rahul",2026-11-21,4,5,88,1
+ORD-0202,CUST-017,Aarav,customer017@example.test,CAKE-02-03,Classic Red Velvet,Red Velvet,1.5,1280,Birthday,Happy 40th Birthday Aarav,2026-07-01,4,10,19,1
+ORD-0203,CUST-012,Yash,customer012@example.test,CAKE-02-01,Classic Red Velvet,Red Velvet,0.5,410,Wedding,Congratulations Yash & Zara!,2025-12-30,4,0,131,1
+ORD-0204,CUST-035,Aanya,customer035@example.test,CAKE-03-01,Vanilla Berry,Vanilla,0.5,320,Birthday,Happy 37th Birthday Aanya,2026-11-07,4,7,21,1
+ORD-0205,CUST-025,Ananya,customer025@example.test,CAKE-07-05,Pineapple Fresh Cream,Pineapple,3.0,2010,Anniversary,Happy Anniversary to Ananya and Aanya!,2026-01-25,5,5,55,1
+ORD-0206,CUST-060,Anika,customer060@example.test,CAKE-06-03,Strawberry Delight,Strawberry,1.5,1090,Birthday,Happy 15th Birthday Anika,2026-08-26,4,4,30,1
+ORD-0207,CUST-013,Rohan,customer013@example.test,CAKE-06-05,Strawberry Delight,Strawberry,3.0,2270,Congratulations,"So proud of you, Rohan!",2025-11-06,5,0,414,0
+ORD-0208,CUST-060,Anika,customer060@example.test,CAKE-01-05,Chocolate Truffle,Chocolate,3.0,2330,Birthday,Happy Birthday Anika - have a sweet day!,2026-11-06,5,5,72,0
+ORD-0209,CUST-005,Zara,customer005@example.test,CAKE-04-03,Butterscotch Crunch,Butterscotch,1.5,1060,Anniversary,Happy Anniversary to Zara and Aditi!,2026-05-30,5,3,34,1
+ORD-0210,CUST-005,Zara,customer005@example.test,CAKE-06-04,Strawberry Delight,Strawberry,2.0,1480,Anniversary,"Wishing you both a lifetime of love, Zara & Kiran",2026-06-06,3,4,7,1
+ORD-0211,CUST-042,Pooja,customer042@example.test,CAKE-02-03,Classic Red Velvet,Red Velvet,1.5,1280,Congratulations,"Cheers to your wonderful achievement, Pooja",2026-11-06,5,10,60,1
+ORD-0212,CUST-046,Tara,customer046@example.test,CAKE-05-02,Black Forest Gateau,Black Forest,1.0,780,Wedding,Best Wishes on Your Wedding,2026-08-04,5,1,143,1
+ORD-0213,CUST-055,Sameer,customer055@example.test,CAKE-06-05,Strawberry Delight,Strawberry,3.0,2270,Anniversary,Happy 9th Anniversary Sameer & Vihaan,2026-06-27,5,8,25,1
+ORD-0214,CUST-009,Kabir,customer009@example.test,CAKE-03-03,Vanilla Berry,Vanilla,1.5,1010,Anniversary,Happy 23rd Anniversary Kabir & Aditya,2026-11-16,4,4,43,1
+ORD-0215,CUST-003,Anika,customer003@example.test,CAKE-07-03,Pineapple Fresh Cream,Pineapple,1.5,970,Graduation,"The future is yours, Anika!",2026-03-26,3,5,63,1
+ORD-0216,CUST-034,Aanya,customer034@example.test,CAKE-01-04,Chocolate Truffle,Chocolate,2.0,1530,Graduation,Congratulations on your graduation Aanya,2026-08-14,5,8,45,1
+ORD-0217,CUST-036,Pooja,customer036@example.test,CAKE-07-02,Pineapple Fresh Cream,Pineapple,1.0,620,Graduation,Congratulations on your graduation Pooja,2026-09-23,5,8,1,1
+ORD-0218,CUST-025,Ananya,customer025@example.test,CAKE-01-01,Chocolate Truffle,Chocolate,0.5,360,Congratulations,Congratulations Ananya - you did it!,2025-11-30,3,3,12,1
+ORD-0219,CUST-045,Ishaan,customer045@example.test,CAKE-06-02,Strawberry Delight,Strawberry,1.0,700,Anniversary,"Wishing you both a lifetime of love, Ishaan & Reyansh",2026-10-07,3,8,105,1
+ORD-0220,CUST-024,Nikhil,customer024@example.test,CAKE-01-04,Chocolate Truffle,Chocolate,2.0,1530,Wedding,Best Wishes on Your Wedding,2025-10-22,5,0,160,1
+ORD-0221,CUST-031,Vihaan,customer031@example.test,CAKE-03-05,Vanilla Berry,Vanilla,3.0,2110,Wedding,"A lifetime of love and happiness, Vihaan & Dev",2026-04-21,4,2,164,0
+ORD-0222,CUST-031,Vihaan,customer031@example.test,CAKE-02-02,Classic Red Velvet,Red Velvet,1.0,820,Anniversary,"Wishing you both a lifetime of love, Vihaan & Ishaan",2026-05-31,4,3,40,1
+ORD-0223,CUST-017,Aarav,customer017@example.test,CAKE-07-01,Pineapple Fresh Cream,Pineapple,0.5,310,Graduation,Congratulations on your graduation Aarav,2026-05-31,4,6,42,1
+ORD-0224,CUST-057,Rohan,customer057@example.test,CAKE-01-05,Chocolate Truffle,Chocolate,3.0,2330,Graduation,Congratulations on your graduation Rohan,2025-11-08,5,2,4,1
+ORD-0225,CUST-031,Vihaan,customer031@example.test,CAKE-02-04,Classic Red Velvet,Red Velvet,2.0,1740,Birthday,Happy Birthday Vihaan - have a sweet day!,2026-06-06,5,4,6,1
+ORD-0226,CUST-022,Sara,customer022@example.test,CAKE-03-04,Vanilla Berry,Vanilla,2.0,1380,Birthday,Happy 22nd Birthday Sara,2026-11-01,5,6,27,0
+ORD-0227,CUST-011,Kabir,customer011@example.test,CAKE-07-01,Pineapple Fresh Cream,Pineapple,0.5,310,Birthday,"Many happy returns, Kabir!",2026-03-30,5,4,59,1
+ORD-0228,CUST-041,Yash,customer041@example.test,CAKE-04-02,Butterscotch Crunch,Butterscotch,1.0,680,Congratulations,Congratulations Yash - you did it!,2026-10-30,3,8,13,1
+ORD-0229,CUST-028,Aanya,customer028@example.test,CAKE-02-05,Classic Red Velvet,Red Velvet,3.0,2660,Congratulations,"Cheers to your wonderful achievement, Aanya",2026-07-06,4,5,12,1
+ORD-0230,CUST-048,Nikhil,customer048@example.test,CAKE-04-04,Butterscotch Crunch,Butterscotch,2.0,1440,Birthday,Happy Birthday Nikhil - have a sweet day!,2026-04-02,4,5,31,1
+ORD-0231,CUST-058,Aditi,customer058@example.test,CAKE-07-01,Pineapple Fresh Cream,Pineapple,0.5,310,Wedding,"A lifetime of love and happiness, Aditi & Zara",2026-03-22,4,3,2,1
+ORD-0232,CUST-057,Rohan,customer057@example.test,CAKE-02-03,Classic Red Velvet,Red Velvet,1.5,1280,Birthday,Happy Birthday Rohan - have a sweet day!,2026-08-03,4,6,56,1
+ORD-0233,CUST-024,Nikhil,customer024@example.test,CAKE-04-02,Butterscotch Crunch,Butterscotch,1.0,680,Wedding,Best Wishes on Your Wedding,2026-01-16,4,2,79,1
+ORD-0234,CUST-050,Mira,customer050@example.test,CAKE-06-03,Strawberry Delight,Strawberry,1.5,1090,Graduation,Congratulations on your graduation Mira,2025-11-29,4,0,324,0
+ORD-0235,CUST-016,Diya,customer016@example.test,CAKE-03-04,Vanilla Berry,Vanilla,2.0,1380,Congratulations,"Cheers to your wonderful achievement, Diya",2026-11-13,4,10,104,1
+ORD-0236,CUST-016,Diya,customer016@example.test,CAKE-07-05,Pineapple Fresh Cream,Pineapple,3.0,2010,Graduation,"Congrats Graduate, Diya!",2026-08-01,5,9,5,1
+ORD-0237,CUST-051,Ananya,customer051@example.test,CAKE-04-02,Butterscotch Crunch,Butterscotch,1.0,680,Birthday,"Many happy returns, Ananya!",2026-08-01,4,4,28,1
+ORD-0238,CUST-006,Diya,customer006@example.test,CAKE-03-02,Vanilla Berry,Vanilla,1.0,650,Wedding,Congratulations Diya & Sara!,2026-04-09,2,2,84,0
+ORD-0239,CUST-040,Tara,customer040@example.test,CAKE-04-01,Butterscotch Crunch,Butterscotch,0.5,340,Birthday,Happy Birthday Tara - have a sweet day!,2026-03-24,5,5,14,1
+ORD-0240,CUST-038,Aanya,customer038@example.test,CAKE-03-04,Vanilla Berry,Vanilla,2.0,1380,Birthday,Happy 44th Birthday Aanya,2025-10-30,1,0,260,0
+ORD-0241,CUST-025,Ananya,customer025@example.test,CAKE-04-05,Butterscotch Crunch,Butterscotch,3.0,2200,Anniversary,"Wishing you both a lifetime of love, Ananya & Zara",2025-10-19,4,1,6,1
+ORD-0242,CUST-050,Mira,customer050@example.test,CAKE-02-04,Classic Red Velvet,Red Velvet,2.0,1740,Anniversary,"Wishing you both a lifetime of love, Mira & Meera",2026-09-06,5,4,10,1
+ORD-0243,CUST-023,Meera,customer023@example.test,CAKE-03-02,Vanilla Berry,Vanilla,1.0,650,Graduation,"The future is yours, Meera!",2026-06-23,5,6,14,1
+ORD-0244,CUST-044,Kavya,customer044@example.test,CAKE-06-05,Strawberry Delight,Strawberry,3.0,2270,Graduation,"The future is yours, Kavya!",2025-10-10,4,0,123,0
+ORD-0245,CUST-042,Pooja,customer042@example.test,CAKE-03-05,Vanilla Berry,Vanilla,3.0,2110,Graduation,"Congrats Graduate, Pooja!",2026-07-21,3,5,44,1
+ORD-0246,CUST-047,Anika,customer047@example.test,CAKE-04-04,Butterscotch Crunch,Butterscotch,2.0,1440,Birthday,Happy 27th Birthday Anika,2026-10-14,5,6,31,1
+ORD-0247,CUST-001,Pooja,customer001@example.test,CAKE-05-04,Black Forest Gateau,Black Forest,2.0,1650,Congratulations,Congratulations Pooja - you did it!,2025-11-11,4,3,20,1
+ORD-0248,CUST-048,Nikhil,customer048@example.test,CAKE-01-04,Chocolate Truffle,Chocolate,2.0,1530,Congratulations,"Cheers to your wonderful achievement, Nikhil",2026-04-19,5,6,17,1
+ORD-0249,CUST-019,Aditya,customer019@example.test,CAKE-06-04,Strawberry Delight,Strawberry,2.0,1480,Congratulations,"So proud of you, Aditya!",2025-10-15,5,0,202,0
+ORD-0250,CUST-025,Ananya,customer025@example.test,CAKE-04-02,Butterscotch Crunch,Butterscotch,1.0,680,Birthday,Happy 12th Birthday Ananya,2026-08-30,5,8,33,1
+ORD-0251,CUST-018,Sara,customer018@example.test,CAKE-03-03,Vanilla Berry,Vanilla,1.5,1010,Birthday,Happy 38th Birthday Sara,2026-03-30,4,4,60,1
+ORD-0252,CUST-044,Kavya,customer044@example.test,CAKE-04-02,Butterscotch Crunch,Butterscotch,1.0,680,Graduation,"Congrats Graduate, Kavya!",2026-03-12,4,3,14,1
+ORD-0253,CUST-008,Tara,customer008@example.test,CAKE-02-04,Classic Red Velvet,Red Velvet,2.0,1740,Birthday,Happy 12th Birthday Tara,2026-02-22,5,2,58,1
+ORD-0254,CUST-048,Nikhil,customer048@example.test,CAKE-07-01,Pineapple Fresh Cream,Pineapple,0.5,310,Anniversary,Happy Anniversary to Nikhil and Kiran!,2026-03-02,5,4,13,0
+ORD-0255,CUST-019,Aditya,customer019@example.test,CAKE-07-01,Pineapple Fresh Cream,Pineapple,0.5,310,Congratulations,"Cheers to your wonderful achievement, Aditya",2026-03-01,5,2,82,0
+ORD-0256,CUST-039,Zara,customer039@example.test,CAKE-02-05,Classic Red Velvet,Red Velvet,3.0,2660,Congratulations,Congratulations Zara - you did it!,2026-04-02,2,2,54,1
+ORD-0257,CUST-022,Sara,customer022@example.test,CAKE-07-02,Pineapple Fresh Cream,Pineapple,1.0,620,Graduation,"Congrats Graduate, Sara!",2026-05-11,4,4,37,1
+ORD-0258,CUST-037,Meera,customer037@example.test,CAKE-04-03,Butterscotch Crunch,Butterscotch,1.5,1060,Birthday,"Many happy returns, Meera!",2026-11-04,3,3,98,1
+ORD-0259,CUST-051,Ananya,customer051@example.test,CAKE-07-02,Pineapple Fresh Cream,Pineapple,1.0,620,Graduation,"The future is yours, Ananya!",2026-08-24,4,5,23,1
+ORD-0260,CUST-026,Dev,customer026@example.test,CAKE-05-04,Black Forest Gateau,Black Forest,2.0,1650,Graduation,Congratulations on your graduation Dev,2026-08-13,4,8,27,1
+ORD-0261,CUST-044,Kavya,customer044@example.test,CAKE-02-02,Classic Red Velvet,Red Velvet,1.0,820,Wedding,"A lifetime of love and happiness, Kavya & Ishaan",2026-11-11,3,7,2,1
+ORD-0262,CUST-035,Aanya,customer035@example.test,CAKE-04-04,Butterscotch Crunch,Butterscotch,2.0,1440,Anniversary,Happy Anniversary to Aanya and Vihaan!,2025-11-27,4,1,28,1
+ORD-0263,CUST-049,Zara,customer049@example.test,CAKE-02-03,Classic Red Velvet,Red Velvet,1.5,1280,Anniversary,Happy 17th Anniversary Zara & Neha,2026-07-16,5,5,165,1
+ORD-0264,CUST-043,Mira,customer043@example.test,CAKE-07-05,Pineapple Fresh Cream,Pineapple,3.0,2010,Birthday,Happy Birthday Mira - have a sweet day!,2025-11-05,2,0,314,0
+ORD-0265,CUST-022,Sara,customer022@example.test,CAKE-06-01,Strawberry Delight,Strawberry,0.5,350,Anniversary,"Wishing you both a lifetime of love, Sara & Kabir",2025-12-07,3,0,276,1
+ORD-0266,CUST-016,Diya,customer016@example.test,CAKE-04-02,Butterscotch Crunch,Butterscotch,1.0,680,Birthday,Happy 16th Birthday Diya,2026-07-27,5,8,14,1
+ORD-0267,CUST-042,Pooja,customer042@example.test,CAKE-05-03,Black Forest Gateau,Black Forest,1.5,1220,Wedding,Congratulations Pooja & Aanya!,2026-03-15,3,0,390,0
+ORD-0268,CUST-026,Dev,customer026@example.test,CAKE-02-03,Classic Red Velvet,Red Velvet,1.5,1280,Graduation,Congratulations on your graduation Dev,2025-10-12,5,1,17,1
+ORD-0269,CUST-027,Sameer,customer027@example.test,CAKE-03-04,Vanilla Berry,Vanilla,2.0,1380,Graduation,"Congrats Graduate, Sameer!",2026-08-07,5,5,68,0
+ORD-0270,CUST-028,Aanya,customer028@example.test,CAKE-07-01,Pineapple Fresh Cream,Pineapple,0.5,310,Birthday,Happy 33rd Birthday Aanya,2026-10-09,3,7,90,1
+ORD-0271,CUST-038,Aanya,customer038@example.test,CAKE-02-02,Classic Red Velvet,Red Velvet,1.0,820,Congratulations,"So proud of you, Aanya!",2026-02-15,3,6,17,1
+ORD-0272,CUST-044,Kavya,customer044@example.test,CAKE-07-03,Pineapple Fresh Cream,Pineapple,1.5,970,Anniversary,Happy Anniversary to Kavya and Aanya!,2026-09-17,5,5,87,1
+ORD-0273,CUST-022,Sara,customer022@example.test,CAKE-01-01,Chocolate Truffle,Chocolate,0.5,360,Birthday,Happy 24th Birthday Sara,2026-02-07,3,2,52,0
+ORD-0274,CUST-010,Aditya,customer010@example.test,CAKE-07-01,Pineapple Fresh Cream,Pineapple,0.5,310,Birthday,Happy Birthday Aditya - have a sweet day!,2026-06-26,4,5,47,0
+ORD-0275,CUST-013,Rohan,customer013@example.test,CAKE-03-01,Vanilla Berry,Vanilla,0.5,320,Anniversary,Happy Anniversary to Rohan and Rahul!,2026-01-01,5,1,56,1
+ORD-0276,CUST-055,Sameer,customer055@example.test,CAKE-04-02,Butterscotch Crunch,Butterscotch,1.0,680,Wedding,Best Wishes on Your Wedding,2026-02-23,5,3,28,1
+ORD-0277,CUST-035,Aanya,customer035@example.test,CAKE-04-01,Butterscotch Crunch,Butterscotch,0.5,340,Birthday,Happy Birthday Aanya - have a sweet day!,2026-03-21,5,3,36,1
+ORD-0278,CUST-017,Aarav,customer017@example.test,CAKE-05-03,Black Forest Gateau,Black Forest,1.5,1220,Wedding,Best Wishes on Your Wedding,2025-10-13,5,0,357,1
+ORD-0279,CUST-034,Aanya,customer034@example.test,CAKE-02-04,Classic Red Velvet,Red Velvet,2.0,1740,Anniversary,"Wishing you both a lifetime of love, Aanya & Aditya",2026-03-02,3,4,63,1
+ORD-0280,CUST-049,Zara,customer049@example.test,CAKE-05-02,Black Forest Gateau,Black Forest,1.0,780,Graduation,"Congrats Graduate, Zara!",2025-11-02,4,0,282,0
+ORD-0281,CUST-028,Aanya,customer028@example.test,CAKE-02-02,Classic Red Velvet,Red Velvet,1.0,820,Birthday,"Many happy returns, Aanya!",2025-12-21,4,1,18,1
+ORD-0282,CUST-029,Neha,customer029@example.test,CAKE-07-01,Pineapple Fresh Cream,Pineapple,0.5,310,Graduation,Congratulations on your graduation Neha,2026-10-03,3,6,20,1
+ORD-0283,CUST-042,Pooja,customer042@example.test,CAKE-06-01,Strawberry Delight,Strawberry,0.5,350,Birthday,Happy Birthday Pooja - have a sweet day!,2026-06-07,5,4,1,1
+ORD-0284,CUST-013,Rohan,customer013@example.test,CAKE-07-01,Pineapple Fresh Cream,Pineapple,0.5,310,Birthday,"Many happy returns, Rohan!",2026-01-01,4,2,1,1
+ORD-0285,CUST-032,Dev,customer032@example.test,CAKE-05-02,Black Forest Gateau,Black Forest,1.0,780,Wedding,Congratulations Dev & Vihaan!,2026-06-22,5,5,9,1
+ORD-0286,CUST-039,Zara,customer039@example.test,CAKE-06-01,Strawberry Delight,Strawberry,0.5,350,Wedding,Best Wishes on Your Wedding,2026-05-20,3,3,48,1
+ORD-0287,CUST-003,Anika,customer003@example.test,CAKE-01-01,Chocolate Truffle,Chocolate,0.5,360,Birthday,"Many happy returns, Anika!",2026-04-09,3,6,14,1
+ORD-0288,CUST-006,Diya,customer006@example.test,CAKE-06-04,Strawberry Delight,Strawberry,2.0,1480,Wedding,"A lifetime of love and happiness, Diya & Vihaan",2025-10-01,4,0,363,0
+ORD-0289,CUST-029,Neha,customer029@example.test,CAKE-04-04,Butterscotch Crunch,Butterscotch,2.0,1440,Birthday,Happy 9th Birthday Neha,2026-09-02,5,3,14,1
+ORD-0290,CUST-044,Kavya,customer044@example.test,CAKE-05-02,Black Forest Gateau,Black Forest,1.0,780,Wedding,"A lifetime of love and happiness, Kavya & Neha",2026-06-22,4,4,102,1
+ORD-0291,CUST-057,Rohan,customer057@example.test,CAKE-06-04,Strawberry Delight,Strawberry,2.0,1480,Congratulations,"Cheers to your wonderful achievement, Rohan",2026-05-13,2,4,65,1
+ORD-0292,CUST-043,Mira,customer043@example.test,CAKE-07-03,Pineapple Fresh Cream,Pineapple,1.5,970,Birthday,Happy Birthday Mira - have a sweet day!,2026-09-23,5,7,1,1
+ORD-0293,CUST-025,Ananya,customer025@example.test,CAKE-02-05,Classic Red Velvet,Red Velvet,3.0,2660,Anniversary,"Wishing you both a lifetime of love, Ananya & Saanvi",2026-09-18,4,9,19,1
+ORD-0294,CUST-031,Vihaan,customer031@example.test,CAKE-01-03,Chocolate Truffle,Chocolate,1.5,1120,Birthday,Happy 46th Birthday Vihaan,2025-09-25,3,0,260,0
+ORD-0295,CUST-049,Zara,customer049@example.test,CAKE-03-05,Vanilla Berry,Vanilla,3.0,2110,Anniversary,"Wishing you both a lifetime of love, Zara & Aditya",2026-08-10,4,7,2,1
+ORD-0296,CUST-010,Aditya,customer010@example.test,CAKE-03-01,Vanilla Berry,Vanilla,0.5,320,Graduation,"Congrats Graduate, Aditya!",2026-10-22,3,9,76,1
+ORD-0297,CUST-035,Aanya,customer035@example.test,CAKE-01-03,Chocolate Truffle,Chocolate,1.5,1120,Graduation,"The future is yours, Aanya!",2025-10-30,5,0,295,0
+ORD-0298,CUST-023,Meera,customer023@example.test,CAKE-01-05,Chocolate Truffle,Chocolate,3.0,2330,Graduation,Congratulations on your graduation Meera,2025-12-19,4,1,69,1
+ORD-0299,CUST-047,Anika,customer047@example.test,CAKE-07-01,Pineapple Fresh Cream,Pineapple,0.5,310,Congratulations,"So proud of you, Anika!",2026-06-02,5,3,91,1
+ORD-0300,CUST-019,Aditya,customer019@example.test,CAKE-03-02,Vanilla Berry,Vanilla,1.0,650,Graduation,"The future is yours, Aditya!",2026-08-01,5,6,11,1
+ORD-0301,CUST-043,Mira,customer043@example.test,CAKE-02-01,Classic Red Velvet,Red Velvet,0.5,410,Congratulations,Congratulations Mira - you did it!,2025-11-24,4,1,19,0
+ORD-0302,CUST-046,Tara,customer046@example.test,CAKE-02-03,Classic Red Velvet,Red Velvet,1.5,1280,Congratulations,Congratulations Tara - you did it!,2026-10-12,4,2,69,1
+ORD-0303,CUST-049,Zara,customer049@example.test,CAKE-05-03,Black Forest Gateau,Black Forest,1.5,1220,Congratulations,"Cheers to your wonderful achievement, Zara",2025-12-09,5,2,34,0
+ORD-0304,CUST-019,Aditya,customer019@example.test,CAKE-06-03,Strawberry Delight,Strawberry,1.5,1090,Birthday,Happy Birthday Aditya - have a sweet day!,2026-07-21,4,5,45,1
+ORD-0305,CUST-055,Sameer,customer055@example.test,CAKE-03-05,Vanilla Berry,Vanilla,3.0,2110,Congratulations,"So proud of you, Sameer!",2026-01-10,5,0,360,0
+ORD-0306,CUST-007,Diya,customer007@example.test,CAKE-04-02,Butterscotch Crunch,Butterscotch,1.0,680,Graduation,Congratulations on your graduation Diya,2026-07-25,5,5,46,1
+ORD-0307,CUST-049,Zara,customer049@example.test,CAKE-03-02,Vanilla Berry,Vanilla,1.0,650,Birthday,"Many happy returns, Zara!",2026-08-08,4,6,23,1
+ORD-0308,CUST-045,Ishaan,customer045@example.test,CAKE-02-04,Classic Red Velvet,Red Velvet,2.0,1740,Graduation,Congratulations on your graduation Ishaan,2025-09-26,5,0,153,0
+ORD-0309,CUST-007,Diya,customer007@example.test,CAKE-02-01,Classic Red Velvet,Red Velvet,0.5,410,Graduation,"Congrats Graduate, Diya!",2025-11-17,4,2,9,1
+ORD-0310,CUST-032,Dev,customer032@example.test,CAKE-06-03,Strawberry Delight,Strawberry,1.5,1090,Wedding,Congratulations Dev & Vihaan!,2026-09-19,4,7,81,1
+ORD-0311,CUST-002,Mira,customer002@example.test,CAKE-06-02,Strawberry Delight,Strawberry,1.0,700,Congratulations,"So proud of you, Mira!",2026-03-06,4,7,83,1
+ORD-0312,CUST-043,Mira,customer043@example.test,CAKE-04-02,Butterscotch Crunch,Butterscotch,1.0,680,Congratulations,Congratulations Mira - you did it!,2026-09-22,4,6,182,1
+ORD-0313,CUST-055,Sameer,customer055@example.test,CAKE-07-01,Pineapple Fresh Cream,Pineapple,0.5,310,Wedding,"A lifetime of love and happiness, Sameer & Priya",2026-05-12,5,5,66,1
+ORD-0314,CUST-056,Saanvi,customer056@example.test,CAKE-01-05,Chocolate Truffle,Chocolate,3.0,2330,Wedding,"A lifetime of love and happiness, Saanvi & Priya",2026-09-05,5,8,1,1
+ORD-0315,CUST-016,Diya,customer016@example.test,CAKE-04-04,Butterscotch Crunch,Butterscotch,2.0,1440,Anniversary,"Wishing you both a lifetime of love, Diya & Aditi",2025-11-17,5,0,283,1
+ORD-0316,CUST-056,Saanvi,customer056@example.test,CAKE-06-04,Strawberry Delight,Strawberry,2.0,1480,Graduation,"Congrats Graduate, Saanvi!",2026-09-24,4,9,19,1
+ORD-0317,CUST-020,Ananya,customer020@example.test,CAKE-02-04,Classic Red Velvet,Red Velvet,2.0,1740,Anniversary,Happy Anniversary to Ananya and Ira!,2025-10-20,4,0,307,0
+ORD-0318,CUST-028,Aanya,customer028@example.test,CAKE-06-03,Strawberry Delight,Strawberry,1.5,1090,Birthday,"Many happy returns, Aanya!",2026-06-24,5,4,125,1
+ORD-0319,CUST-038,Aanya,customer038@example.test,CAKE-07-05,Pineapple Fresh Cream,Pineapple,3.0,2010,Congratulations,"Cheers to your wonderful achievement, Aanya",2026-07-19,5,9,29,1
+ORD-0320,CUST-029,Neha,customer029@example.test,CAKE-01-05,Chocolate Truffle,Chocolate,3.0,2330,Graduation,"The future is yours, Neha!",2026-10-16,5,7,13,1
+ORD-0321,CUST-023,Meera,customer023@example.test,CAKE-04-03,Butterscotch Crunch,Butterscotch,1.5,1060,Birthday,Happy Birthday Meera - have a sweet day!,2026-06-28,4,7,5,1
+ORD-0322,CUST-043,Mira,customer043@example.test,CAKE-02-05,Classic Red Velvet,Red Velvet,3.0,2660,Birthday,Happy 28th Birthday Mira,2025-12-12,5,2,18,1
+ORD-0323,CUST-058,Aditi,customer058@example.test,CAKE-03-01,Vanilla Berry,Vanilla,0.5,320,Birthday,Happy 22nd Birthday Aditi,2026-04-19,4,4,28,1
+ORD-0324,CUST-024,Nikhil,customer024@example.test,CAKE-05-02,Black Forest Gateau,Black Forest,1.0,780,Wedding,"A lifetime of love and happiness, Nikhil & Ira",2026-07-22,3,3,187,1
+ORD-0325,CUST-052,Nikhil,customer052@example.test,CAKE-04-04,Butterscotch Crunch,Butterscotch,2.0,1440,Wedding,Best Wishes on Your Wedding,2025-11-08,4,2,6,1
+ORD-0326,CUST-043,Mira,customer043@example.test,CAKE-05-05,Black Forest Gateau,Black Forest,3.0,2530,Birthday,Happy Birthday Mira - have a sweet day!,2026-03-24,4,5,46,1
+ORD-0327,CUST-017,Aarav,customer017@example.test,CAKE-03-03,Vanilla Berry,Vanilla,1.5,1010,Wedding,"A lifetime of love and happiness, Aarav & Aanya",2025-12-14,5,2,19,1
+ORD-0328,CUST-023,Meera,customer023@example.test,CAKE-04-04,Butterscotch Crunch,Butterscotch,2.0,1440,Birthday,Happy 34th Birthday Meera,2026-05-15,4,3,12,1
+ORD-0329,CUST-016,Diya,customer016@example.test,CAKE-03-01,Vanilla Berry,Vanilla,0.5,320,Congratulations,"Cheers to your wonderful achievement, Diya",2026-03-03,4,2,39,1
+ORD-0330,CUST-027,Sameer,customer027@example.test,CAKE-02-05,Classic Red Velvet,Red Velvet,3.0,2660,Anniversary,Happy Anniversary to Sameer and Rahul!,2026-08-21,4,6,14,1
+ORD-0331,CUST-040,Tara,customer040@example.test,CAKE-06-01,Strawberry Delight,Strawberry,0.5,350,Graduation,"Congrats Graduate, Tara!",2025-09-27,4,0,204,0
+ORD-0332,CUST-054,Priya,customer054@example.test,CAKE-04-02,Butterscotch Crunch,Butterscotch,1.0,680,Anniversary,Happy 23rd Anniversary Priya & Sameer,2026-05-24,5,4,74,1
+ORD-0333,CUST-053,Sara,customer053@example.test,CAKE-06-01,Strawberry Delight,Strawberry,0.5,350,Congratulations,"Cheers to your wonderful achievement, Sara",2026-04-06,4,3,91,0
+ORD-0334,CUST-020,Ananya,customer020@example.test,CAKE-05-01,Black Forest Gateau,Black Forest,0.5,390,Congratulations,"Cheers to your wonderful achievement, Ananya",2025-11-25,2,1,36,1
+ORD-0335,CUST-017,Aarav,customer017@example.test,CAKE-07-03,Pineapple Fresh Cream,Pineapple,1.5,970,Wedding,Best Wishes on Your Wedding,2026-04-19,5,5,1,1
+ORD-0336,CUST-059,Rahul,customer059@example.test,CAKE-05-03,Black Forest Gateau,Black Forest,1.5,1220,Wedding,Best Wishes on Your Wedding,2026-08-18,4,8,12,1
+ORD-0337,CUST-028,Aanya,customer028@example.test,CAKE-07-04,Pineapple Fresh Cream,Pineapple,2.0,1310,Anniversary,Happy Anniversary to Aanya and Rohan!,2026-02-19,4,3,18,1
+ORD-0338,CUST-048,Nikhil,customer048@example.test,CAKE-06-02,Strawberry Delight,Strawberry,1.0,700,Birthday,Happy Birthday Nikhil - have a sweet day!,2026-09-25,3,9,19,1
+ORD-0339,CUST-011,Kabir,customer011@example.test,CAKE-01-04,Chocolate Truffle,Chocolate,2.0,1530,Anniversary,"Wishing you both a lifetime of love, Kabir & Sameer",2025-12-13,3,1,61,1
+ORD-0340,CUST-042,Pooja,customer042@example.test,CAKE-01-02,Chocolate Truffle,Chocolate,1.0,720,Birthday,Happy Birthday Pooja - have a sweet day!,2026-07-24,4,7,1,1
+ORD-0341,CUST-002,Mira,customer002@example.test,CAKE-03-01,Vanilla Berry,Vanilla,0.5,320,Congratulations,"So proud of you, Mira!",2025-10-25,4,1,16,1
+ORD-0342,CUST-027,Sameer,customer027@example.test,CAKE-02-02,Classic Red Velvet,Red Velvet,1.0,820,Wedding,"A lifetime of love and happiness, Sameer & Aditi",2026-05-31,4,4,51,1
+ORD-0343,CUST-025,Ananya,customer025@example.test,CAKE-01-05,Chocolate Truffle,Chocolate,3.0,2330,Congratulations,"Cheers to your wonderful achievement, Ananya",2026-07-28,5,7,60,1
+ORD-0344,CUST-032,Dev,customer032@example.test,CAKE-02-05,Classic Red Velvet,Red Velvet,3.0,2660,Wedding,Best Wishes on Your Wedding,2026-06-30,3,6,8,1
+ORD-0345,CUST-011,Kabir,customer011@example.test,CAKE-03-01,Vanilla Berry,Vanilla,0.5,320,Birthday,Happy 37th Birthday Kabir,2026-01-30,5,3,37,1
+ORD-0346,CUST-015,Nikhil,customer015@example.test,CAKE-03-05,Vanilla Berry,Vanilla,3.0,2110,Birthday,Happy 25th Birthday Nikhil,2026-09-06,4,4,68,1
+ORD-0347,CUST-026,Dev,customer026@example.test,CAKE-07-05,Pineapple Fresh Cream,Pineapple,3.0,2010,Anniversary,Happy Anniversary to Dev and Tara!,2026-03-27,5,4,113,0
+ORD-0348,CUST-008,Tara,customer008@example.test,CAKE-04-05,Butterscotch Crunch,Butterscotch,3.0,2200,Anniversary,Happy Anniversary to Tara and Yash!,2025-09-28,3,0,395,0
+ORD-0349,CUST-060,Anika,customer060@example.test,CAKE-03-01,Vanilla Berry,Vanilla,0.5,320,Anniversary,Happy Anniversary to Anika and Kavya!,2026-01-12,5,1,31,1
+ORD-0350,CUST-054,Priya,customer054@example.test,CAKE-03-02,Vanilla Berry,Vanilla,1.0,650,Graduation,Congratulations on your graduation Priya,2026-03-11,3,3,1,1
+ORD-0351,CUST-054,Priya,customer054@example.test,CAKE-02-05,Classic Red Velvet,Red Velvet,3.0,2660,Anniversary,Happy Anniversary to Priya and Neha!,2026-10-11,5,7,2,1
+ORD-0352,CUST-014,Rohan,customer014@example.test,CAKE-04-02,Butterscotch Crunch,Butterscotch,1.0,680,Congratulations,"So proud of you, Rohan!",2026-08-11,3,5,10,1
+ORD-0353,CUST-016,Diya,customer016@example.test,CAKE-03-04,Vanilla Berry,Vanilla,2.0,1380,Wedding,"A lifetime of love and happiness, Diya & Anika",2026-05-29,4,5,18,1
+ORD-0354,CUST-027,Sameer,customer027@example.test,CAKE-04-02,Butterscotch Crunch,Butterscotch,1.0,680,Birthday,Happy Birthday Sameer - have a sweet day!,2025-10-14,2,0,256,0
+ORD-0355,CUST-054,Priya,customer054@example.test,CAKE-03-04,Vanilla Berry,Vanilla,2.0,1380,Congratulations,Congratulations Priya - you did it!,2026-11-04,4,8,24,1
+ORD-0356,CUST-038,Aanya,customer038@example.test,CAKE-06-05,Strawberry Delight,Strawberry,3.0,2270,Anniversary,Happy 5th Anniversary Aanya & Aanya,2026-01-25,5,4,52,1
+ORD-0357,CUST-032,Dev,customer032@example.test,CAKE-02-01,Classic Red Velvet,Red Velvet,0.5,410,Anniversary,Happy Anniversary to Dev and Meera!,2026-05-04,5,3,107,1
+ORD-0358,CUST-057,Rohan,customer057@example.test,CAKE-04-03,Butterscotch Crunch,Butterscotch,1.5,1060,Congratulations,"So proud of you, Rohan!",2026-03-09,4,3,121,1
+ORD-0359,CUST-038,Aanya,customer038@example.test,CAKE-02-05,Classic Red Velvet,Red Velvet,3.0,2660,Anniversary,Happy 24th Anniversary Aanya & Aanya,2026-10-05,4,13,47,1
+ORD-0360,CUST-033,Priya,customer033@example.test,CAKE-03-05,Vanilla Berry,Vanilla,3.0,2110,Birthday,Happy 37th Birthday Priya,2025-10-01,5,0,407,0
+ORD-0361,CUST-045,Ishaan,customer045@example.test,CAKE-01-01,Chocolate Truffle,Chocolate,0.5,360,Wedding,Congratulations Ishaan & Sameer!,2025-12-10,4,3,41,1
+ORD-0362,CUST-046,Tara,customer046@example.test,CAKE-07-05,Pineapple Fresh Cream,Pineapple,3.0,2010,Congratulations,"So proud of you, Tara!",2026-10-12,3,3,1,0
+ORD-0363,CUST-010,Aditya,customer010@example.test,CAKE-01-01,Chocolate Truffle,Chocolate,0.5,360,Anniversary,"Wishing you both a lifetime of love, Aditya & Neha",2026-07-11,5,7,10,1
+ORD-0364,CUST-056,Saanvi,customer056@example.test,CAKE-05-04,Black Forest Gateau,Black Forest,2.0,1650,Anniversary,Happy 6th Anniversary Saanvi & Kabir,2025-12-22,4,2,14,1
+ORD-0365,CUST-036,Pooja,customer036@example.test,CAKE-07-05,Pineapple Fresh Cream,Pineapple,3.0,2010,Anniversary,Happy 18th Anniversary Pooja & Reyansh,2026-09-12,4,6,91,1
+ORD-0366,CUST-031,Vihaan,customer031@example.test,CAKE-07-03,Pineapple Fresh Cream,Pineapple,1.5,970,Birthday,Happy Birthday Vihaan - have a sweet day!,2026-11-15,2,9,44,1
+ORD-0367,CUST-032,Dev,customer032@example.test,CAKE-01-04,Chocolate Truffle,Chocolate,2.0,1530,Graduation,"Congrats Graduate, Dev!",2026-01-17,4,2,96,0
+ORD-0368,CUST-032,Dev,customer032@example.test,CAKE-06-02,Strawberry Delight,Strawberry,1.0,700,Anniversary,Happy Anniversary to Dev and Rahul!,2026-06-13,4,4,40,1
+ORD-0369,CUST-055,Sameer,customer055@example.test,CAKE-02-04,Classic Red Velvet,Red Velvet,2.0,1740,Congratulations,Congratulations Sameer - you did it!,2026-01-26,4,2,5,1
+ORD-0370,CUST-026,Dev,customer026@example.test,CAKE-07-05,Pineapple Fresh Cream,Pineapple,3.0,2010,Congratulations,"So proud of you, Dev!",2026-05-24,5,5,58,1
+ORD-0371,CUST-007,Diya,customer007@example.test,CAKE-07-05,Pineapple Fresh Cream,Pineapple,3.0,2010,Birthday,Happy 19th Birthday Diya,2026-06-09,4,4,188,1
+ORD-0372,CUST-004,Sara,customer004@example.test,CAKE-04-02,Butterscotch Crunch,Butterscotch,1.0,680,Anniversary,Happy 3rd Anniversary Sara & Neha,2026-05-14,3,4,44,0
+ORD-0373,CUST-041,Yash,customer041@example.test,CAKE-03-05,Vanilla Berry,Vanilla,3.0,2110,Graduation,Congratulations on your graduation Yash,2026-01-25,5,1,45,1
+ORD-0374,CUST-010,Aditya,customer010@example.test,CAKE-02-02,Classic Red Velvet,Red Velvet,1.0,820,Congratulations,"Cheers to your wonderful achievement, Aditya",2026-04-27,3,2,54,1
+ORD-0375,CUST-029,Neha,customer029@example.test,CAKE-01-02,Chocolate Truffle,Chocolate,1.0,720,Birthday,Happy Birthday Neha - have a sweet day!,2026-09-07,5,4,5,1
+ORD-0376,CUST-024,Nikhil,customer024@example.test,CAKE-07-04,Pineapple Fresh Cream,Pineapple,2.0,1310,Anniversary,"Wishing you both a lifetime of love, Nikhil & Aditya",2026-09-15,5,5,23,1
+ORD-0377,CUST-022,Sara,customer022@example.test,CAKE-02-02,Classic Red Velvet,Red Velvet,1.0,820,Wedding,Congratulations Sara & Nikhil!,2025-12-17,4,1,10,1
+ORD-0378,CUST-053,Sara,customer053@example.test,CAKE-03-02,Vanilla Berry,Vanilla,1.0,650,Graduation,Congratulations on your graduation Sara,2025-11-05,5,0,393,1
+ORD-0379,CUST-012,Yash,customer012@example.test,CAKE-01-03,Chocolate Truffle,Chocolate,1.5,1120,Graduation,"The future is yours, Yash!",2026-10-28,4,4,15,1
+ORD-0380,CUST-003,Anika,customer003@example.test,CAKE-05-02,Black Forest Gateau,Black Forest,1.0,780,Congratulations,"So proud of you, Anika!",2026-01-14,4,3,50,1
+ORD-0381,CUST-053,Sara,customer053@example.test,CAKE-06-01,Strawberry Delight,Strawberry,0.5,350,Birthday,Happy 18th Birthday Sara,2026-06-30,3,4,85,1
+ORD-0382,CUST-013,Rohan,customer013@example.test,CAKE-04-04,Butterscotch Crunch,Butterscotch,2.0,1440,Wedding,"A lifetime of love and happiness, Rohan & Aanya",2026-01-27,5,3,26,1
+ORD-0383,CUST-007,Diya,customer007@example.test,CAKE-07-04,Pineapple Fresh Cream,Pineapple,2.0,1310,Graduation,"The future is yours, Diya!",2025-10-04,3,0,305,0
+ORD-0384,CUST-043,Mira,customer043@example.test,CAKE-06-03,Strawberry Delight,Strawberry,1.5,1090,Anniversary,Happy Anniversary to Mira and Reyansh!,2026-01-05,5,3,24,1
+ORD-0385,CUST-048,Nikhil,customer048@example.test,CAKE-07-01,Pineapple Fresh Cream,Pineapple,0.5,310,Graduation,Congratulations on your graduation Nikhil,2026-02-17,4,3,84,1
+ORD-0386,CUST-018,Sara,customer018@example.test,CAKE-02-05,Classic Red Velvet,Red Velvet,3.0,2660,Congratulations,"So proud of you, Sara!",2026-01-21,5,2,53,1
+ORD-0387,CUST-041,Yash,customer041@example.test,CAKE-03-05,Vanilla Berry,Vanilla,3.0,2110,Wedding,Best Wishes on Your Wedding,2026-10-17,5,7,94,1
+ORD-0388,CUST-016,Diya,customer016@example.test,CAKE-03-05,Vanilla Berry,Vanilla,3.0,2110,Congratulations,"So proud of you, Diya!",2026-07-13,5,7,3,1
+ORD-0389,CUST-019,Aditya,customer019@example.test,CAKE-07-05,Pineapple Fresh Cream,Pineapple,3.0,2010,Wedding,Congratulations Aditya & Tara!,2026-10-27,5,7,87,1
+ORD-0390,CUST-060,Anika,customer060@example.test,CAKE-06-04,Strawberry Delight,Strawberry,2.0,1480,Birthday,Happy 4th Birthday Anika,2025-12-12,5,0,220,0
+ORD-0391,CUST-036,Pooja,customer036@example.test,CAKE-07-03,Pineapple Fresh Cream,Pineapple,1.5,970,Congratulations,"So proud of you, Pooja!",2026-06-13,3,5,20,1
+ORD-0392,CUST-011,Kabir,customer011@example.test,CAKE-02-01,Classic Red Velvet,Red Velvet,0.5,410,Wedding,"A lifetime of love and happiness, Kabir & Kabir",2025-10-13,5,0,164,0
+ORD-0393,CUST-053,Sara,customer053@example.test,CAKE-01-03,Chocolate Truffle,Chocolate,1.5,1120,Anniversary,Happy 9th Anniversary Sara & Anika,2026-06-30,5,5,1,1
+ORD-0394,CUST-038,Aanya,customer038@example.test,CAKE-07-01,Pineapple Fresh Cream,Pineapple,0.5,310,Anniversary,"Wishing you both a lifetime of love, Aanya & Aanya",2026-06-20,5,8,20,1
+ORD-0395,CUST-034,Aanya,customer034@example.test,CAKE-07-03,Pineapple Fresh Cream,Pineapple,1.5,970,Anniversary,"Wishing you both a lifetime of love, Aanya & Aanya",2026-04-24,5,5,53,0
+ORD-0396,CUST-011,Kabir,customer011@example.test,CAKE-07-02,Pineapple Fresh Cream,Pineapple,1.0,620,Congratulations,"So proud of you, Kabir!",2026-05-06,4,5,37,0
+ORD-0397,CUST-019,Aditya,customer019@example.test,CAKE-06-04,Strawberry Delight,Strawberry,2.0,1480,Graduation,"The future is yours, Aditya!",2026-11-14,5,8,18,1
+ORD-0398,CUST-009,Kabir,customer009@example.test,CAKE-03-03,Vanilla Berry,Vanilla,1.5,1010,Graduation,"Congrats Graduate, Kabir!",2026-05-16,4,1,97,1
+ORD-0399,CUST-029,Neha,customer029@example.test,CAKE-01-02,Chocolate Truffle,Chocolate,1.0,720,Birthday,Happy 15th Birthday Neha,2026-10-19,5,8,3,1
+ORD-0400,CUST-032,Dev,customer032@example.test,CAKE-06-03,Strawberry Delight,Strawberry,1.5,1090,Birthday,"Many happy returns, Dev!",2026-11-09,3,9,10,1
+ORD-0401,CUST-029,Neha,customer029@example.test,CAKE-05-04,Black Forest Gateau,Black Forest,2.0,1650,Graduation,"The future is yours, Neha!",2026-09-13,3,5,6,1
+ORD-0402,CUST-052,Nikhil,customer052@example.test,CAKE-01-01,Chocolate Truffle,Chocolate,0.5,360,Graduation,"Congrats Graduate, Nikhil!",2026-06-06,5,10,2,1
+ORD-0403,CUST-057,Rohan,customer057@example.test,CAKE-07-05,Pineapple Fresh Cream,Pineapple,3.0,2010,Congratulations,Congratulations Rohan - you did it!,2025-11-04,3,1,32,0
+ORD-0404,CUST-012,Yash,customer012@example.test,CAKE-05-03,Black Forest Gateau,Black Forest,1.5,1220,Graduation,"Congrats Graduate, Yash!",2026-01-04,4,1,5,1
+ORD-0405,CUST-008,Tara,customer008@example.test,CAKE-03-02,Vanilla Berry,Vanilla,1.0,650,Anniversary,Happy Anniversary to Tara and Kiran!,2026-07-28,5,5,83,1
+ORD-0406,CUST-052,Nikhil,customer052@example.test,CAKE-01-02,Chocolate Truffle,Chocolate,1.0,720,Wedding,"A lifetime of love and happiness, Nikhil & Rohan",2026-04-11,4,5,12,1
+ORD-0407,CUST-028,Aanya,customer028@example.test,CAKE-06-04,Strawberry Delight,Strawberry,2.0,1480,Anniversary,Happy Anniversary to Aanya and Sameer!,2025-12-03,4,0,354,0
+ORD-0408,CUST-034,Aanya,customer034@example.test,CAKE-06-03,Strawberry Delight,Strawberry,1.5,1090,Wedding,Best Wishes on Your Wedding,2025-10-09,5,0,213,1
+ORD-0409,CUST-028,Aanya,customer028@example.test,CAKE-06-03,Strawberry Delight,Strawberry,1.5,1090,Anniversary,Happy Anniversary to Aanya and Tara!,2026-07-11,5,6,5,1
+ORD-0410,CUST-058,Aditi,customer058@example.test,CAKE-01-02,Chocolate Truffle,Chocolate,1.0,720,Birthday,"Many happy returns, Aditi!",2026-03-20,4,2,5,1
+ORD-0411,CUST-044,Kavya,customer044@example.test,CAKE-05-04,Black Forest Gateau,Black Forest,2.0,1650,Congratulations,"So proud of you, Kavya!",2025-12-08,2,1,59,0
+ORD-0412,CUST-038,Aanya,customer038@example.test,CAKE-01-01,Chocolate Truffle,Chocolate,0.5,360,Wedding,"A lifetime of love and happiness, Aanya & Kiran",2025-11-06,5,1,7,1
+ORD-0413,CUST-036,Pooja,customer036@example.test,CAKE-06-01,Strawberry Delight,Strawberry,0.5,350,Graduation,"The future is yours, Pooja!",2026-04-01,5,2,19,0
+ORD-0414,CUST-048,Nikhil,customer048@example.test,CAKE-05-04,Black Forest Gateau,Black Forest,2.0,1650,Graduation,Congratulations on your graduation Nikhil,2025-11-25,5,2,24,1
+ORD-0415,CUST-034,Aanya,customer034@example.test,CAKE-05-05,Black Forest Gateau,Black Forest,3.0,2530,Graduation,Congratulations on your graduation Aanya,2026-05-30,5,6,36,1
+ORD-0416,CUST-055,Sameer,customer055@example.test,CAKE-07-05,Pineapple Fresh Cream,Pineapple,3.0,2010,Birthday,Happy 6th Birthday Sameer,2026-03-07,3,4,12,1
+ORD-0417,CUST-038,Aanya,customer038@example.test,CAKE-01-01,Chocolate Truffle,Chocolate,0.5,360,Anniversary,Happy 3rd Anniversary Aanya & Kiran,2026-11-08,5,15,33,1
+ORD-0418,CUST-050,Mira,customer050@example.test,CAKE-06-02,Strawberry Delight,Strawberry,1.0,700,Anniversary,"Wishing you both a lifetime of love, Mira & Sara",2026-04-01,4,1,123,1
+ORD-0419,CUST-009,Kabir,customer009@example.test,CAKE-02-03,Classic Red Velvet,Red Velvet,1.5,1280,Wedding,"A lifetime of love and happiness, Kabir & Zara",2026-02-08,5,0,318,0
+ORD-0420,CUST-001,Pooja,customer001@example.test,CAKE-03-05,Vanilla Berry,Vanilla,3.0,2110,Wedding,"A lifetime of love and happiness, Pooja & Priya",2026-11-15,5,16,90,1
+ORD-0421,CUST-054,Priya,customer054@example.test,CAKE-06-03,Strawberry Delight,Strawberry,1.5,1090,Wedding,Congratulations Priya & Zara!,2026-10-09,1,6,71,1
+ORD-0422,CUST-041,Yash,customer041@example.test,CAKE-07-02,Pineapple Fresh Cream,Pineapple,1.0,620,Wedding,"A lifetime of love and happiness, Yash & Dev",2026-01-28,4,2,3,1
+ORD-0423,CUST-036,Pooja,customer036@example.test,CAKE-05-05,Black Forest Gateau,Black Forest,3.0,2530,Anniversary,Happy Anniversary to Pooja and Arjun!,2026-05-24,5,4,6,1
+ORD-0424,CUST-031,Vihaan,customer031@example.test,CAKE-06-04,Strawberry Delight,Strawberry,2.0,1480,Graduation,"The future is yours, Vihaan!",2026-10-02,5,8,58,1
+ORD-0425,CUST-029,Neha,customer029@example.test,CAKE-04-01,Butterscotch Crunch,Butterscotch,0.5,340,Birthday,"Many happy returns, Neha!",2026-08-19,5,2,227,1
+ORD-0426,CUST-049,Zara,customer049@example.test,CAKE-03-05,Vanilla Berry,Vanilla,3.0,2110,Graduation,Congratulations on your graduation Zara,2025-12-09,4,3,1,1
+ORD-0427,CUST-001,Pooja,customer001@example.test,CAKE-02-05,Classic Red Velvet,Red Velvet,3.0,2660,Graduation,"The future is yours, Pooja!",2026-03-20,4,11,6,1
+ORD-0428,CUST-056,Saanvi,customer056@example.test,CAKE-02-02,Classic Red Velvet,Red Velvet,1.0,820,Anniversary,"Wishing you both a lifetime of love, Saanvi & Rahul",2026-02-09,3,3,49,0
+ORD-0429,CUST-040,Tara,customer040@example.test,CAKE-03-05,Vanilla Berry,Vanilla,3.0,2110,Birthday,Happy 48th Birthday Tara,2025-12-31,5,3,22,0
+ORD-0430,CUST-051,Ananya,customer051@example.test,CAKE-04-05,Butterscotch Crunch,Butterscotch,3.0,2200,Graduation,Congratulations on your graduation Ananya,2026-04-04,5,1,34,0
+ORD-0431,CUST-028,Aanya,customer028@example.test,CAKE-07-05,Pineapple Fresh Cream,Pineapple,3.0,2010,Graduation,"The future is yours, Aanya!",2026-02-01,5,2,42,1
+ORD-0432,CUST-026,Dev,customer026@example.test,CAKE-07-05,Pineapple Fresh Cream,Pineapple,3.0,2010,Wedding,Congratulations Dev & Ishaan!,2026-11-03,3,11,9,1
+ORD-0433,CUST-035,Aanya,customer035@example.test,CAKE-03-03,Vanilla Berry,Vanilla,1.5,1010,Anniversary,Happy 1st Anniversary Aanya & Aditya,2026-05-14,2,4,54,0
+ORD-0434,CUST-025,Ananya,customer025@example.test,CAKE-03-05,Vanilla Berry,Vanilla,3.0,2110,Graduation,"The future is yours, Ananya!",2025-10-13,5,0,346,0
+ORD-0435,CUST-020,Ananya,customer020@example.test,CAKE-07-05,Pineapple Fresh Cream,Pineapple,3.0,2010,Congratulations,"So proud of you, Ananya!",2026-09-09,5,4,65,1
+ORD-0436,CUST-018,Sara,customer018@example.test,CAKE-07-03,Pineapple Fresh Cream,Pineapple,1.5,970,Wedding,Best Wishes on Your Wedding,2025-11-29,5,1,56,1
+ORD-0437,CUST-037,Meera,customer037@example.test,CAKE-02-05,Classic Red Velvet,Red Velvet,3.0,2660,Birthday,Happy 48th Birthday Meera,2026-07-29,3,2,215,0
+ORD-0438,CUST-017,Aarav,customer017@example.test,CAKE-03-03,Vanilla Berry,Vanilla,1.5,1010,Anniversary,Happy Anniversary to Aarav and Ishaan!,2026-06-12,5,8,1,1
+ORD-0439,CUST-050,Mira,customer050@example.test,CAKE-05-02,Black Forest Gateau,Black Forest,1.0,780,Graduation,Congratulations on your graduation Mira,2026-08-27,3,3,125,1
+ORD-0440,CUST-037,Meera,customer037@example.test,CAKE-07-04,Pineapple Fresh Cream,Pineapple,2.0,1310,Anniversary,Happy Anniversary to Meera and Kiran!,2025-12-18,2,0,231,0
+ORD-0441,CUST-020,Ananya,customer020@example.test,CAKE-06-02,Strawberry Delight,Strawberry,1.0,700,Wedding,Congratulations Ananya & Rahul!,2026-07-03,3,2,220,0
+ORD-0442,CUST-013,Rohan,customer013@example.test,CAKE-04-05,Butterscotch Crunch,Butterscotch,3.0,2200,Wedding,Congratulations Rohan & Aditya!,2026-09-20,4,7,109,1
+ORD-0443,CUST-013,Rohan,customer013@example.test,CAKE-01-05,Chocolate Truffle,Chocolate,3.0,2330,Anniversary,Happy 17th Anniversary Rohan & Tara,2026-02-02,2,4,6,0
+ORD-0444,CUST-005,Zara,customer005@example.test,CAKE-05-03,Black Forest Gateau,Black Forest,1.5,1220,Birthday,Happy Birthday Zara - have a sweet day!,2025-11-16,5,1,9,1
+ORD-0445,CUST-031,Vihaan,customer031@example.test,CAKE-03-01,Vanilla Berry,Vanilla,0.5,320,Birthday,Happy Birthday Vihaan - have a sweet day!,2026-07-15,5,5,39,1
+ORD-0446,CUST-038,Aanya,customer038@example.test,CAKE-06-05,Strawberry Delight,Strawberry,3.0,2270,Birthday,Happy Birthday Aanya - have a sweet day!,2026-05-31,4,7,105,1
+ORD-0447,CUST-056,Saanvi,customer056@example.test,CAKE-02-03,Classic Red Velvet,Red Velvet,1.5,1280,Anniversary,Happy 17th Anniversary Saanvi & Sara,2026-09-27,5,10,3,1
+ORD-0448,CUST-010,Aditya,customer010@example.test,CAKE-03-04,Vanilla Berry,Vanilla,2.0,1380,Wedding,"A lifetime of love and happiness, Aditya & Sara",2026-02-13,5,0,384,0
+ORD-0449,CUST-025,Ananya,customer025@example.test,CAKE-05-02,Black Forest Gateau,Black Forest,1.0,780,Birthday,"Many happy returns, Ananya!",2026-05-29,3,6,124,1
+ORD-0450,CUST-034,Aanya,customer034@example.test,CAKE-02-02,Classic Red Velvet,Red Velvet,1.0,820,Graduation,"The future is yours, Aanya!",2025-11-01,5,1,23,0
+ORD-0451,CUST-006,Diya,customer006@example.test,CAKE-04-05,Butterscotch Crunch,Butterscotch,3.0,2200,Birthday,Happy 19th Birthday Diya,2026-11-03,4,4,145,1
+ORD-0452,CUST-041,Yash,customer041@example.test,CAKE-05-02,Black Forest Gateau,Black Forest,1.0,780,Congratulations,"So proud of you, Yash!",2026-04-27,4,5,62,1
+ORD-0453,CUST-020,Ananya,customer020@example.test,CAKE-07-04,Pineapple Fresh Cream,Pineapple,2.0,1310,Congratulations,"So proud of you, Ananya!",2026-07-06,3,3,3,1
+ORD-0454,CUST-001,Pooja,customer001@example.test,CAKE-01-03,Chocolate Truffle,Chocolate,1.5,1120,Congratulations,"So proud of you, Pooja!",2026-08-17,3,15,11,1
+ORD-0455,CUST-021,Saanvi,customer021@example.test,CAKE-02-01,Classic Red Velvet,Red Velvet,0.5,410,Anniversary,Happy 6th Anniversary Saanvi & Reyansh,2026-02-19,5,0,131,1
+ORD-0456,CUST-045,Ishaan,customer045@example.test,CAKE-02-01,Classic Red Velvet,Red Velvet,0.5,410,Graduation,"Congrats Graduate, Ishaan!",2025-10-29,4,1,33,1
+ORD-0457,CUST-010,Aditya,customer010@example.test,CAKE-06-04,Strawberry Delight,Strawberry,2.0,1480,Graduation,"Congrats Graduate, Aditya!",2026-07-01,5,6,5,0
+ORD-0458,CUST-030,Priya,customer030@example.test,CAKE-06-05,Strawberry Delight,Strawberry,3.0,2270,Wedding,Congratulations Priya & Diya!,2025-10-04,5,0,199,0
+ORD-0459,CUST-059,Rahul,customer059@example.test,CAKE-03-02,Vanilla Berry,Vanilla,1.0,650,Congratulations,"Cheers to your wonderful achievement, Rahul",2026-08-23,5,9,5,1
+ORD-0460,CUST-038,Aanya,customer038@example.test,CAKE-05-01,Black Forest Gateau,Black Forest,0.5,390,Congratulations,Congratulations Aanya - you did it!,2026-08-19,3,12,9,1
+ORD-0461,CUST-026,Dev,customer026@example.test,CAKE-01-03,Chocolate Truffle,Chocolate,1.5,1120,Wedding,Best Wishes on Your Wedding,2026-09-18,5,9,36,1
+ORD-0462,CUST-003,Anika,customer003@example.test,CAKE-07-01,Pineapple Fresh Cream,Pineapple,0.5,310,Graduation,Congratulations on your graduation Anika,2026-08-12,5,9,56,1
+ORD-0463,CUST-032,Dev,customer032@example.test,CAKE-04-05,Butterscotch Crunch,Butterscotch,3.0,2200,Anniversary,Happy Anniversary to Dev and Kiran!,2025-10-02,5,0,133,0
+ORD-0464,CUST-055,Sameer,customer055@example.test,CAKE-02-02,Classic Red Velvet,Red Velvet,1.0,820,Graduation,"Congrats Graduate, Sameer!",2026-06-02,3,6,21,1
+ORD-0465,CUST-012,Yash,customer012@example.test,CAKE-06-03,Strawberry Delight,Strawberry,1.5,1090,Graduation,"The future is yours, Yash!",2026-10-13,4,3,202,1
+ORD-0466,CUST-004,Sara,customer004@example.test,CAKE-06-05,Strawberry Delight,Strawberry,3.0,2270,Anniversary,Happy Anniversary to Sara and Dev!,2025-11-12,4,0,140,0
+ORD-0467,CUST-060,Anika,customer060@example.test,CAKE-07-04,Pineapple Fresh Cream,Pineapple,2.0,1310,Congratulations,"So proud of you, Anika!",2026-03-16,5,2,63,1
+ORD-0468,CUST-059,Rahul,customer059@example.test,CAKE-04-03,Butterscotch Crunch,Butterscotch,1.5,1060,Birthday,Happy 31st Birthday Rahul,2026-08-06,4,7,2,1
+ORD-0469,CUST-011,Kabir,customer011@example.test,CAKE-06-04,Strawberry Delight,Strawberry,2.0,1480,Wedding,Congratulations Kabir & Pooja!,2025-12-24,5,2,11,1
+ORD-0470,CUST-039,Zara,customer039@example.test,CAKE-06-01,Strawberry Delight,Strawberry,0.5,350,Anniversary,"Wishing you both a lifetime of love, Zara & Ishaan",2026-08-25,5,4,97,1
+ORD-0471,CUST-010,Aditya,customer010@example.test,CAKE-01-03,Chocolate Truffle,Chocolate,1.5,1120,Graduation,"The future is yours, Aditya!",2026-03-04,5,1,19,1
+ORD-0472,CUST-038,Aanya,customer038@example.test,CAKE-03-04,Vanilla Berry,Vanilla,2.0,1380,Congratulations,"Cheers to your wonderful achievement, Aanya",2026-08-02,4,10,14,1
+ORD-0473,CUST-004,Sara,customer004@example.test,CAKE-01-01,Chocolate Truffle,Chocolate,0.5,360,Birthday,"Many happy returns, Sara!",2026-02-26,5,2,71,1
+ORD-0474,CUST-052,Nikhil,customer052@example.test,CAKE-03-03,Vanilla Berry,Vanilla,1.5,1010,Anniversary,Happy Anniversary to Nikhil and Mira!,2026-05-14,4,7,1,1
+ORD-0475,CUST-015,Nikhil,customer015@example.test,CAKE-05-02,Black Forest Gateau,Black Forest,1.0,780,Anniversary,Happy 23rd Anniversary Nikhil & Aanya,2026-06-30,5,3,100,1
+ORD-0476,CUST-045,Ishaan,customer045@example.test,CAKE-03-05,Vanilla Berry,Vanilla,3.0,2110,Birthday,Happy Birthday Ishaan - have a sweet day!,2026-04-20,5,5,96,1
+ORD-0477,CUST-037,Meera,customer037@example.test,CAKE-01-04,Chocolate Truffle,Chocolate,2.0,1530,Congratulations,"Cheers to your wonderful achievement, Meera",2025-12-26,4,1,8,0
+ORD-0478,CUST-056,Saanvi,customer056@example.test,CAKE-06-02,Strawberry Delight,Strawberry,1.0,700,Wedding,Congratulations Saanvi & Aditi!,2025-11-19,5,0,328,0
+ORD-0479,CUST-015,Nikhil,customer015@example.test,CAKE-02-03,Classic Red Velvet,Red Velvet,1.5,1280,Congratulations,"So proud of you, Nikhil!",2026-03-20,5,1,168,1
+ORD-0480,CUST-042,Pooja,customer042@example.test,CAKE-06-02,Strawberry Delight,Strawberry,1.0,700,Wedding,Congratulations Pooja & Kavya!,2026-09-07,5,9,7,1
+ORD-0481,CUST-060,Anika,customer060@example.test,CAKE-04-05,Butterscotch Crunch,Butterscotch,3.0,2200,Graduation,"The future is yours, Anika!",2026-11-19,4,6,13,1
+ORD-0482,CUST-056,Saanvi,customer056@example.test,CAKE-06-04,Strawberry Delight,Strawberry,2.0,1480,Wedding,Congratulations Saanvi & Meera!,2026-05-11,2,4,91,0
+ORD-0483,CUST-056,Saanvi,customer056@example.test,CAKE-04-01,Butterscotch Crunch,Butterscotch,0.5,340,Wedding,Congratulations Saanvi & Ira!,2026-06-22,3,5,42,1
+ORD-0484,CUST-055,Sameer,customer055@example.test,CAKE-02-05,Classic Red Velvet,Red Velvet,3.0,2660,Congratulations,Congratulations Sameer - you did it!,2026-06-02,5,7,1,1
+ORD-0485,CUST-045,Ishaan,customer045@example.test,CAKE-07-02,Pineapple Fresh Cream,Pineapple,1.0,620,Congratulations,"So proud of you, Ishaan!",2025-10-30,5,2,1,1
+ORD-0486,CUST-001,Pooja,customer001@example.test,CAKE-01-02,Chocolate Truffle,Chocolate,1.0,720,Graduation,"Congrats Graduate, Pooja!",2026-01-17,5,8,28,1
+ORD-0487,CUST-036,Pooja,customer036@example.test,CAKE-04-03,Butterscotch Crunch,Butterscotch,1.5,1060,Birthday,"Many happy returns, Pooja!",2026-05-18,3,3,47,1
+ORD-0488,CUST-014,Rohan,customer014@example.test,CAKE-03-02,Vanilla Berry,Vanilla,1.0,650,Wedding,Best Wishes on Your Wedding,2025-11-23,5,1,58,1
+ORD-0489,CUST-044,Kavya,customer044@example.test,CAKE-05-01,Black Forest Gateau,Black Forest,0.5,390,Birthday,Happy 5th Birthday Kavya,2026-11-09,5,6,53,1
+ORD-0490,CUST-047,Anika,customer047@example.test,CAKE-02-03,Classic Red Velvet,Red Velvet,1.5,1280,Anniversary,Happy 5th Anniversary Anika & Aanya,2026-03-03,4,2,33,1
+ORD-0491,CUST-018,Sara,customer018@example.test,CAKE-01-02,Chocolate Truffle,Chocolate,1.0,720,Anniversary,Happy Anniversary to Sara and Kavya!,2026-01-29,5,3,8,1
+ORD-0492,CUST-041,Yash,customer041@example.test,CAKE-03-03,Vanilla Berry,Vanilla,1.5,1010,Graduation,Congratulations on your graduation Yash,2025-12-11,4,0,210,0
+ORD-0493,CUST-025,Ananya,customer025@example.test,CAKE-05-02,Black Forest Gateau,Black Forest,1.0,780,Congratulations,Congratulations Ananya - you did it!,2025-11-18,3,2,30,1
+ORD-0494,CUST-045,Ishaan,customer045@example.test,CAKE-01-04,Chocolate Truffle,Chocolate,2.0,1530,Birthday,Happy 38th Birthday Ishaan,2026-01-14,4,4,35,1
+ORD-0495,CUST-002,Mira,customer002@example.test,CAKE-06-03,Strawberry Delight,Strawberry,1.5,1090,Wedding,Best Wishes on Your Wedding,2025-11-01,5,2,7,1
+ORD-0496,CUST-017,Aarav,customer017@example.test,CAKE-06-03,Strawberry Delight,Strawberry,1.5,1090,Congratulations,Congratulations Aarav - you did it!,2026-06-12,4,9,1,1
+ORD-0497,CUST-013,Rohan,customer013@example.test,CAKE-02-03,Classic Red Velvet,Red Velvet,1.5,1280,Anniversary,Happy Anniversary to Rohan and Ira!,2026-06-03,5,6,75,1
+ORD-0498,CUST-051,Ananya,customer051@example.test,CAKE-07-04,Pineapple Fresh Cream,Pineapple,2.0,1310,Wedding,Congratulations Ananya & Aditya!,2026-08-29,4,6,5,1
+ORD-0499,CUST-001,Pooja,customer001@example.test,CAKE-02-05,Classic Red Velvet,Red Velvet,3.0,2660,Birthday,Happy Birthday Pooja - have a sweet day!,2025-10-15,3,1,21,0
+ORD-0500,CUST-016,Diya,customer016@example.test,CAKE-05-01,Black Forest Gateau,Black Forest,0.5,390,Graduation,Congratulations on your graduation Diya,2026-07-10,4,6,42,1

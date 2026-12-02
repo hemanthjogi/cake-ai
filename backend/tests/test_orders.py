@@ -153,6 +153,7 @@ def test_customer_voice_order_requires_confirmation_and_is_idempotent(client, mo
     assert saved_order["customer_phone"] == ORDER_BODY["customer_phone"]
     assert saved_order["cake_flavour"] == ORDER_BODY["cake_flavour"]
     assert saved_order["cake_weight"] == ORDER_BODY["cake_weight"]
+    assert "cake_customization" not in saved_order
     assert saved_order["required_date"] == ORDER_BODY["required_date"]
     assert saved_order["required_time"] == "15:30:00"
     assert saved_order["pickup_or_delivery"] == ORDER_BODY["pickup_or_delivery"]
@@ -160,6 +161,116 @@ def test_customer_voice_order_requires_confirmation_and_is_idempotent(client, mo
     assert dashboard_orders["total"] == 1
     assert dashboard_orders["items"][0]["id"] == confirmed.json()["id"]
     assert dashboard_orders["items"][0]["telegram_registration_status"] == "not_registered"
+
+
+def test_customer_voice_customization_is_validated_persisted_and_returned(client, monkeypatch):
+    client, db = client
+    monkeypatch.setattr(customer_assistant, "_request_groq", lambda messages: _assistant_order_response())
+
+    created = client.post("/api/customer-voice/conversations")
+    conversation_id = created.json()["conversation_id"]
+    turn = client.post(
+        f"/api/customer-voice/conversations/{conversation_id}/messages",
+        json={"message": "I want a cake for my birthday"},
+    )
+    assert created.status_code == 201
+    assert turn.status_code == 200
+
+    customization = {
+        "cake_template_id": "kids-unicorn-dream",
+        "cake_template_name": "Unicorn Dream",
+        "cake_shape": "round",
+        "cake_layers": 2,
+        "cake_weight": "1.5 kg",
+        "cake_flavour": "Strawberry",
+        "cake_cream": "Whipped cream",
+        "cake_color": "#f4a6b8",
+        "cake_filling": "Strawberry",
+        "cake_toppings": ["Sprinkles"],
+        "cake_decorations": ["Stars", "Kids' themed decorations"],
+        "cake_candles": "None",
+        "cake_topper": "Custom text topper",
+        "cake_topper_text": "Asha",
+        "cake_inscription": "Happy birthday!",
+        "cake_piping_style": "Shell border",
+    }
+    confirmation = client.post(
+        f"/api/customer-voice/conversations/{conversation_id}/confirm",
+        json={
+            "customer_confirmed": True,
+            "cake_customization": customization,
+        },
+    )
+    assert confirmation.status_code == 200
+
+    order_id = confirmation.json()["id"]
+    saved_order = db.orders.find_one({"_id": ObjectId(order_id)})
+    assert saved_order["cake_customization"] == customization
+    assert saved_order["cake_shape"] == customization["cake_shape"]
+    assert saved_order["cake_color"] == customization["cake_color"]
+
+    headers = owner_headers(client)
+    retrieved = client.get(f"/api/orders/{order_id}", headers=headers)
+    assert retrieved.status_code == 200
+    assert retrieved.json()["cake_customization"] == customization
+
+    listed = client.get("/api/orders", headers=headers)
+    assert listed.status_code == 200
+    assert listed.json()["items"][0]["cake_customization"] == customization
+
+
+def test_customer_voice_rejects_invalid_customization_without_saving(client, monkeypatch):
+    client, db = client
+    monkeypatch.setattr(customer_assistant, "_request_groq", lambda messages: _assistant_order_response())
+
+    created = client.post("/api/customer-voice/conversations")
+    conversation_id = created.json()["conversation_id"]
+    client.post(
+        f"/api/customer-voice/conversations/{conversation_id}/messages",
+        json={"message": "I want a cake for my birthday"},
+    )
+
+    response = client.post(
+        f"/api/customer-voice/conversations/{conversation_id}/confirm",
+        json={
+            "customer_confirmed": True,
+            "cake_customization": {
+                "cake_shape": "triangle",
+                "cake_layers": 4,
+                "cake_color": "pink",
+            },
+        },
+    )
+
+    assert response.status_code == 422
+    assert db.orders.count_documents({}) == 0
+
+
+def test_customer_voice_persists_candle_selection_separately(client, monkeypatch):
+    client, db = client
+    monkeypatch.setattr(customer_assistant, "_request_groq", lambda messages: _assistant_order_response())
+
+    created = client.post("/api/customer-voice/conversations")
+    conversation_id = created.json()["conversation_id"]
+    client.post(
+        f"/api/customer-voice/conversations/{conversation_id}/messages",
+        json={"message": "I want a cake for my birthday"},
+    )
+    confirmed = client.post(
+        f"/api/customer-voice/conversations/{conversation_id}/confirm",
+        json={
+            "customer_confirmed": True,
+            "cake_customization": {
+                "cake_candles": "Birthday candles",
+                "cake_topper": "None",
+            },
+        },
+    )
+
+    assert confirmed.status_code == 200
+    saved = db.orders.find_one({"_id": ObjectId(confirmed.json()["id"])})
+    assert saved["cake_customization"]["cake_candles"] == "Birthday candles"
+    assert saved["cake_customization"]["cake_topper"] == "None"
 
 
 def test_customer_voice_order_links_chat_from_signed_telegram_token(client, monkeypatch):

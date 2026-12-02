@@ -13,7 +13,7 @@ from pydantic import ValidationError
 from pymongo.collection import Collection
 
 from app.config import setting
-from app.models import AssistantTurn, OrderCreate
+from app.models import AssistantTurn, CakeCustomization, OrderCreate
 from app.services.order_creation import create_order_record
 
 logger = logging.getLogger(__name__)
@@ -378,6 +378,7 @@ def confirm_conversation_order(
     estimated_price: int | None = None,
     cake_shape: str | None = None,
     cake_color: str | None = None,
+    cake_customization: CakeCustomization | None = None,
     cake_preview_requested: bool = False,
 ) -> tuple[dict, bool]:
     conversation = conversations.find_one({"_id": conversation_id, "channel": expected_channel})
@@ -429,6 +430,7 @@ def confirm_conversation_order(
         estimated_price=estimated_price,
         cake_shape=cake_shape,
         cake_color=cake_color,
+        cake_customization=cake_customization,
         cake_preview_requested=cake_preview_requested,
     )
     conversations.update_one(

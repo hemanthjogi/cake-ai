@@ -14,13 +14,14 @@ CakeAI is a college mini project for collecting confirmed cake orders through th
 - FastAPI backend with validated order APIs, Swagger UI, MongoDB/PyMongo persistence, owner login, and Vapi webhook authentication.
 - A React/Vite owner dashboard with overview statistics, searchable orders, history, order details, and status actions.
 - A separate React/Vite customer voice website using browser speech APIs and a text fallback. The voice site and Telegram assistant share a server-side AI conversation service and the existing MongoDB `orders` collection.
+- An interactive Three.js cake studio with ten template-specific starting designs, rounded layered cake forms, buttercream and ganache finishes, selectable piping, toppings, decorations, and toppers. Customers can orbit and zoom the model; confirmed customer orders store the customization for owner review, without changing pricing rules.
 - Call-ID idempotency: a repeated submission for the same Vapi call is rejected with HTTP 409 instead of creating another order.
 - Telegram Bot API notifications with secure, order-specific customer registration links. Tests mock all Telegram calls.
 - `.env.example` files with placeholders only.
 
 ## Technology stack and layout
 
-- **Backend:** Python, FastAPI, Pydantic, PyMongo, MongoDB, PyJWT, and the Groq SDK. Customer conversations use Groq's `openai/gpt-oss-20b` model by default; `GROQ_MODEL` can override it.
+- **Backend:** Python, FastAPI, Pydantic, PyMongo, MongoDB, PyJWT, scikit-learn, pandas, NumPy, and the Groq SDK. Customer conversations use Groq's `openai/gpt-oss-20b` model by default; `GROQ_MODEL` can override it.
 - **Owner dashboard:** React 18 and Vite; owner sessions use a bearer token held in the browser tab.
 - **Customer voice site:** React 18 and Vite with browser speech recognition/synthesis where supported, plus text input.
 - **Messaging/integrations:** Telegram Bot API webhooks and ready notifications; optional Vapi order submission.
@@ -41,10 +42,26 @@ CakeAI/
 │   └── requirements-dev.txt
 ├── frontend/             # Owner dashboard (Vite port 5173)
 ├── customer-voice-frontend/ # Customer voice/text site (run on port 5174)
+├── ml/                   # Synthetic order data and trained recommendation/classification models
 └── README.md
 ```
 
 The customer voice project has its own README with its local run instructions. `node_modules`, build output, and virtual environments are generated locally and are not source directories.
+
+## Machine-learning features
+
+The customer site includes an AI cake recommender. The owner dashboard can identify occasions coming up in two days, estimate reorder likelihood, and preview a generated reminder. Demo reminder sending is simulated and never contacts customers. Reminder endpoints use the existing owner bearer token; recommendation and message-classification endpoints are available to the customer website.
+
+Generate the synthetic 500-order dataset and train the three serialized artifacts from the project root:
+
+```powershell
+.\backend\.venv\Scripts\python.exe .\ml\generate_data.py
+.\backend\.venv\Scripts\python.exe .\ml\train_models.py
+```
+
+The CSV is written to `ml/data/cake_orders.csv`; the recommender, occasion classifier, and repeat-order predictor are saved under `ml/models/`. Training prints holdout accuracy and macro F1 for both classifiers. The generated dataset includes several anniversary dates exactly 363 days before generation, allowing the two-day reminder preview to be demonstrated immediately. With no live database orders, the owner reminder panel uses these synthetic examples; once MongoDB has orders, it uses that order history instead.
+
+The integrated endpoints are `POST /api/ml/recommend`, `POST /api/ml/predict-occasion`, owner-authenticated `GET /api/ml/upcoming-reminders`, and owner-authenticated demo `POST /api/ml/send-reminders`. Train the artifacts before starting the backend. The backend's existing CORS configuration covers the customer site and dashboard development origins.
 
 ## Requirements
 
@@ -320,6 +337,10 @@ Owner endpoints require `Authorization: Bearer <owner-session-token>`. Obtain a 
 | `POST` | `/api/orders/{order_id}/telegram-notification/retry` | Owner retries an eligible failed notification |
 | `POST` | `/api/telegram/webhook` | Telegram updates; requires `X-Telegram-Bot-Api-Secret-Token` |
 | `GET` | `/api/stats` | Owner dashboard order counts |
+| `POST` | `/api/ml/recommend` | Recommend up to three cakes using occasion, flavor, budget, and optional customer history |
+| `POST` | `/api/ml/predict-occasion` | Predict an occasion and confidence from a cake message |
+| `GET` | `/api/ml/upcoming-reminders` | Owner-only two-day annual occasion reminder preview |
+| `POST` | `/api/ml/send-reminders` | Owner-only simulated reminder dispatch; sends no external messages |
 
 MongoDB creates a unique index on `call_id`. MongoDB ObjectIds are validated before lookup. Orders store no payment card data, passwords, OTPs, or call recordings. `total_price` remains unset because there is no configured verified menu; the backend never trusts the Vapi-supplied price. Conversation state is stored separately from orders and does not create a duplicate order collection.
 

@@ -150,6 +150,52 @@ class CakeOrderDraft(BaseModel):
     special_instructions: Annotated[str | None, Field(max_length=1000)] = None
 
 
+class CakeCustomization(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    cake_template_id: Annotated[str | None, Field(max_length=100)] = None
+    cake_template_name: Annotated[str | None, Field(max_length=100)] = None
+    cake_shape: Literal["round", "square", "heart"] | None = None
+    cake_layers: Annotated[int | None, Field(ge=1, le=3)] = None
+    cake_weight: Annotated[str | None, Field(max_length=40)] = None
+    cake_flavour: Annotated[str | None, Field(max_length=100)] = None
+    cake_cream: Annotated[str | None, Field(max_length=80)] = None
+    cake_color: Annotated[str | None, Field(pattern=r"^#[0-9A-Fa-f]{6}$")] = None
+    cake_filling: Annotated[str | None, Field(max_length=80)] = None
+    cake_toppings: list[Annotated[str, Field(min_length=1, max_length=80)]] = Field(default_factory=list, max_length=24)
+    cake_decorations: list[Annotated[str, Field(min_length=1, max_length=80)]] = Field(default_factory=list, max_length=24)
+    cake_candles: Annotated[str | None, Field(max_length=100)] = None
+    cake_topper: Annotated[str | None, Field(max_length=100)] = None
+    cake_topper_text: Annotated[str | None, Field(max_length=24)] = None
+    cake_inscription: Annotated[str | None, Field(max_length=200)] = None
+    cake_piping_style: Annotated[str | None, Field(max_length=40)] = None
+
+    @field_validator(
+        "cake_template_id",
+        "cake_template_name",
+        "cake_weight",
+        "cake_flavour",
+        "cake_cream",
+        "cake_filling",
+        "cake_candles",
+        "cake_topper",
+        "cake_topper_text",
+        "cake_inscription",
+        "cake_piping_style",
+    )
+    @classmethod
+    def trim_customization_text(cls, value: str | None) -> str | None:
+        return value.strip() if value is not None else None
+
+    @field_validator("cake_toppings", "cake_decorations")
+    @classmethod
+    def trim_customization_items(cls, values: list[str]) -> list[str]:
+        trimmed = [value.strip() for value in values]
+        if any(not value for value in trimmed):
+            raise ValueError("Customization list items cannot be blank.")
+        return trimmed
+
+
 class AssistantTurn(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -174,6 +220,7 @@ class CustomerOrderConfirmation(BaseModel):
     cake_shape: Literal["round", "square", "heart"] | None = None
     cake_color: Annotated[str | None, Field(pattern=r"^#[0-9A-Fa-f]{6}$")] = None
     cake_preview_png: Annotated[str | None, Field(max_length=5_600_000)] = None
+    cake_customization: CakeCustomization | None = None
 
     @model_validator(mode="after")
     def require_confirmation(self) -> "CustomerOrderConfirmation":

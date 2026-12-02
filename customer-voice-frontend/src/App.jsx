@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Cake3DStudio from "../../cake-3d-studio/frontend/Cake3DStudio.jsx";
-import { confirmOrder, createConversation, sendMessage } from "./api.js";
+import CakeTemplateGallery from "./CakeTemplateGallery.jsx";
+import { confirmOrder, createConversation, getRecommendations, sendMessage } from "./api.js";
+import { buildCakeCustomizationPayload, formatCakeCustomizationMessage } from "./cakeCustomization.js";
 
 const ORDER_LABELS = [
   ["customer_name", "Name"],
@@ -86,12 +88,30 @@ export default function App() {
   const [cakeCustomization, setCakeCustomization] = useState({
     cake_shape: "round",
     cake_color: "#fff5e4",
+    cake_weight: "1 kg",
+    cake_flavour: "",
+    cake_layers: 1,
+    cake_cream: "Buttercream",
+    cake_filling: "None",
+    cake_toppings: [],
+    cake_decorations: [],
+    cake_topper: "None",
+    cake_topper_text: "",
     estimated_price: 650,
     price_breakdown: null,
   });
+  const [activeLibraryOption, setActiveLibraryOption] = useState("Layers");
   const [readyToConfirm, setReadyToConfirm] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+  const [recommendationFlavor, setRecommendationFlavor] = useState("");
+  const [recommendationOccasion, setRecommendationOccasion] = useState("");
+  const [recommendationBudget, setRecommendationBudget] = useState("");
+  const [recommendations, setRecommendations] = useState([]);
+  const [recommendationError, setRecommendationError] = useState("");
+  const [recommendationBusy, setRecommendationBusy] = useState(false);
+  const [selectedTemplate, setSelectedTemplate] = useState(null);
+  const [customerView, setCustomerView] = useState("home");
   const recognitionRef = useRef(null);
   const shouldListenRef = useRef(false);
   const busyRef = useRef(false);
@@ -99,6 +119,7 @@ export default function App() {
   const sendMessageRef = useRef(null);
   const requestGenerationRef = useRef(0);
   const cakeStudioRef = useRef(null);
+  const cakeStudioSectionRef = useRef(null);
   const speechSupported = useMemo(
     () => typeof window !== "undefined" && ("SpeechRecognition" in window || "webkitSpeechRecognition" in window),
     [],
@@ -107,6 +128,28 @@ export default function App() {
   const handleCustomizationChange = useCallback((customization) => {
     setCakeCustomization(customization);
   }, []);
+
+  const handleCustomizeTemplate = (template) => {
+    setSelectedTemplate(template);
+    setCustomerView("designer");
+  };
+
+  const openGallery = () => {
+    setCustomerView("gallery");
+  };
+
+  const openAssistant = () => {
+    setCustomerView("assistant");
+  };
+
+  const returnHome = () => {
+    setCustomerView("home");
+  };
+
+  useEffect(() => {
+    if (customerView !== "designer" || !selectedTemplate || !cakeStudioSectionRef.current) return;
+    cakeStudioSectionRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [customerView, selectedTemplate]);
 
   useEffect(() => {
     const url = new URL(window.location.href);
@@ -295,6 +338,11 @@ export default function App() {
     await handleSendMessage(message);
   };
 
+  const continueOrdering = () => {
+    setCustomerView("assistant");
+    void handleSendMessage(formatCakeCustomizationMessage(cakeCustomization));
+  };
+
   const submitOrder = async () => {
     if (!conversationId || !readyToConfirm || confirming) return;
     setConfirming(true);
@@ -311,6 +359,7 @@ export default function App() {
         cake_color: cakeCustomization.cake_color,
         estimated_price: cakeCustomization.estimated_price,
         cake_preview_png: cakePreview,
+        cake_customization: buildCakeCustomizationPayload(cakeCustomization, order),
       });
       setSuccess("Your order is confirmed and has been sent to the bakery. The bakery will verify the price.");
       setReadyToConfirm(false);
@@ -333,16 +382,88 @@ export default function App() {
     });
   };
 
+  const loadRecommendations = async (event) => {
+    event.preventDefault();
+    setRecommendationBusy(true);
+    setRecommendationError("");
+    try {
+      const result = await getRecommendations({
+        flavor: recommendationFlavor || null,
+        occasion: recommendationOccasion || null,
+        max_budget: recommendationBudget ? Number(recommendationBudget) : null,
+      });
+      setRecommendations(result.recommendations);
+    } catch (recommendError) {
+      setRecommendationError(recommendError.message);
+    } finally {
+      setRecommendationBusy(false);
+    }
+  };
+
+  const studioOrder = selectedTemplate
+    ? {
+      ...(order || {}),
+      cake_type: selectedTemplate.cakeName,
+      cake_flavour: selectedTemplate.defaultFlavour,
+      cake_weight: selectedTemplate.defaultWeight,
+      cake_design: Object.values(selectedTemplate.defaultDecorationSettings).join(", "),
+    }
+    : order;
+
   return (
     <main className="page-shell">
       <header className="site-header">
-        <a className="brand" href="/" aria-label="CakeAI home">
+        <button className="brand brand-button" onClick={returnHome} aria-label="CakeAI – Cake Atelier home" type="button">
           <span className="brand-mark"><CakeMark /></span>
-          <span><strong>CakeAI</strong><small>MADE WITH A LITTLE MAGIC</small></span>
-        </a>
-        <div className="secure-label"><span className="online-dot" /> CUSTOMER ORDERING</div>
+          <span><strong>CakeAI</strong><small>CAKE ATELIER</small></span>
+        </button>
+        <nav className="atelier-nav" aria-label="Primary customer navigation">
+          {customerView !== "home" && <button type="button" onClick={returnHome}>Home</button>}
+          <button type="button" onClick={openAssistant}>AI Assistant</button>
+          <button type="button" onClick={openGallery}>Cake Designs</button>
+        </nav>
+        <div className="secure-label"><span className="online-dot" /> BOUTIQUE ORDERING</div>
       </header>
 
+      {customerView === "home" && (
+        <section className="atelier-home" aria-labelledby="atelier-title">
+          <div className="atelier-hero">
+            <img src="/atelier/hero.jpg" alt="Elegant celebration cake in a premium bakery setting" />
+            <div className="atelier-hero-overlay" />
+            <div className="atelier-hero-copy">
+              <p className="eyebrow">CAKEAI – CAKE ATELIER</p>
+              <h1 id="atelier-title">Imagine it.<br />Design it.<br /><em>Taste the magic.</em></h1>
+              <p>Commission a celebration cake, explore signature designs, or let our AI assistant guide your order.</p>
+            </div>
+            <div className="atelier-home-actions">
+              <button className="atelier-primary-action" type="button" onClick={openAssistant}>
+                <span>AI Cake Assistant</span>
+                <small>Text, voice &amp; recommendations</small>
+              </button>
+              <button className="atelier-secondary-action" type="button" onClick={openGallery}>
+                <span>Choose a Cake Design</span>
+                <small>Explore the signature collection</small>
+              </button>
+            </div>
+          </div>
+          <div className="atelier-home-notes">
+            <span>Made for your moment</span>
+            <span>Three-dimensional preview</span>
+            <span>Bakery-confirmed pricing</span>
+          </div>
+        </section>
+      )}
+
+      {customerView === "gallery" && (
+        <CakeTemplateGallery
+          onCustomize={handleCustomizeTemplate}
+          onBack={returnHome}
+          onOpenAssistant={openAssistant}
+        />
+      )}
+
+      {customerView === "assistant" && (
+      <>
       <div className="content-grid">
         <section className="assistant-panel" aria-labelledby="welcome-title">
           <div className="panel-copy">
@@ -443,11 +564,140 @@ export default function App() {
           />
         </section>
       </div>
-      <Cake3DStudio
-        ref={cakeStudioRef}
-        order={order}
-        onCustomizationChange={handleCustomizationChange}
-      />
+      <div className="cake-studio-anchor" ref={cakeStudioSectionRef}>
+        <Cake3DStudio
+          ref={cakeStudioRef}
+          order={studioOrder}
+          template={selectedTemplate}
+          initialCustomization={cakeCustomization}
+          onCustomizationChange={handleCustomizationChange}
+        />
+      </div>
+      <section className="recommendation-section" aria-labelledby="recommendations-title">
+        <div className="recommendation-heading">
+          <div>
+            <p className="eyebrow">A LITTLE HELP FROM AI</p>
+            <h2 id="recommendations-title">Recommended For You (AI)</h2>
+            <p>Choose a celebration, flavour, or budget to discover your next favorite cake.</p>
+          </div>
+        </div>
+        <form className="recommendation-filters" onSubmit={loadRecommendations}>
+          <label>
+            Occasion
+            <select value={recommendationOccasion} onChange={(event) => setRecommendationOccasion(event.target.value)}>
+              <option value="">Any occasion</option>
+              {["Birthday", "Anniversary", "Wedding", "Graduation", "Congratulations"].map((item) => <option key={item}>{item}</option>)}
+            </select>
+          </label>
+          <label>
+            Flavor
+            <select value={recommendationFlavor} onChange={(event) => setRecommendationFlavor(event.target.value)}>
+              <option value="">Any flavor</option>
+              {["Chocolate", "Red Velvet", "Vanilla", "Butterscotch", "Black Forest", "Strawberry", "Pineapple"].map((item) => <option key={item}>{item}</option>)}
+            </select>
+          </label>
+          <label>
+            Maximum budget
+            <select value={recommendationBudget} onChange={(event) => setRecommendationBudget(event.target.value)}>
+              <option value="">Any budget</option>
+              <option value="800">Up to ₹800</option>
+              <option value="1200">Up to ₹1,200</option>
+              <option value="2000">Up to ₹2,000</option>
+              <option value="3000">Up to ₹3,000</option>
+            </select>
+          </label>
+          <button className="button button-primary" type="submit" disabled={recommendationBusy}>
+            {recommendationBusy ? "Finding cakes…" : "Find my cakes"}
+          </button>
+        </form>
+        {recommendationError && <p className="recommendation-error" role="alert">{recommendationError}</p>}
+        {recommendations.length > 0 && (
+          <div className="recommendation-cards" aria-live="polite">
+            {recommendations.map((cake) => (
+              <article className="recommendation-card" key={cake.cake_id}>
+                <span className="recommendation-icon" aria-hidden="true">✦</span>
+                <p className="eyebrow">{cake.flavor} · {cake.occasion}</p>
+                <h3>{cake.cake_name}</h3>
+                <p>{cake.weight_kg} kg · Rated {cake.rating.toFixed(1)} / 5</p>
+                <strong>₹{Number(cake.price_inr).toLocaleString("en-IN")}</strong>
+                <small>AI match {Math.round(cake.similarity_score * 100)}%</small>
+              </article>
+            ))}
+          </div>
+        )}
+        {recommendations.length === 0 && !recommendationBusy && !recommendationError && (
+          <p className="recommendation-empty">Your AI-picked cakes will appear here.</p>
+        )}
+      </section>
+      </>
+      )}
+      {customerView === "designer" && (
+        <section className="atelier-designer" aria-labelledby="atelier-designer-title">
+          <nav className="atelier-breadcrumb atelier-designer-breadcrumb" aria-label="Designer navigation">
+            <button type="button" onClick={openGallery}>Gallery</button>
+            <span aria-hidden="true">/</span>
+            <strong>{selectedTemplate?.cakeName || "Custom design"}</strong>
+          </nav>
+          <header className="atelier-designer-header">
+            <div>
+              <p className="eyebrow">3D CAKE DESIGNER</p>
+              <h2 id="atelier-designer-title">{selectedTemplate?.cakeName || "Bespoke Cake"}</h2>
+            </div>
+            <button className="atelier-back-button" type="button" onClick={openGallery}>Back to gallery</button>
+          </header>
+          <div className="atelier-designer-layout">
+            <aside className="atelier-component-library">
+              <p className="atelier-panel-label">Component library</p>
+              {["Layers", "Cream & frosting", "Fillings", "Toppings", "Decorations", "Candles & toppers"].map((item) => (
+                <button
+                  type="button"
+                  className={activeLibraryOption === item ? "active" : ""}
+                  aria-pressed={activeLibraryOption === item}
+                  onClick={() => setActiveLibraryOption(item)}
+                  key={item}
+                >
+                  <span>{item}</span>
+                  <small>Available</small>
+                </button>
+              ))}
+            </aside>
+            <div className="cake-studio-anchor" ref={cakeStudioSectionRef}>
+              <Cake3DStudio
+                ref={cakeStudioRef}
+                order={studioOrder}
+                template={selectedTemplate}
+                activeLibraryOption={activeLibraryOption}
+                onCustomizationChange={handleCustomizationChange}
+              />
+            </div>
+            <aside className="atelier-designer-summary">
+              <p className="atelier-panel-label">Atelier summary</p>
+              <dl>
+                <div><dt>Template</dt><dd>{selectedTemplate?.cakeName || "Custom"}</dd></div>
+                <div><dt>Shape</dt><dd>{cakeCustomization.cake_shape}</dd></div>
+                <div><dt>Weight</dt><dd>{cakeCustomization.cake_weight || selectedTemplate?.defaultWeight || "1 kg"}</dd></div>
+                <div><dt>Flavour</dt><dd>{cakeCustomization.cake_flavour || selectedTemplate?.defaultFlavour || "Not selected"}</dd></div>
+                <div><dt>Layers</dt><dd>{cakeCustomization.cake_layers || 1}</dd></div>
+                <div><dt>Cream</dt><dd>{cakeCustomization.cake_cream || "Buttercream"}</dd></div>
+                <div><dt>Filling</dt><dd>{cakeCustomization.cake_filling || "None"}</dd></div>
+                <div><dt>Frosting</dt><dd>{cakeCustomization.cake_color}</dd></div>
+                <div><dt>Toppings</dt><dd>{cakeCustomization.cake_toppings?.length ? cakeCustomization.cake_toppings.join(", ") : "None"}</dd></div>
+                <div><dt>Decorations</dt><dd>{cakeCustomization.cake_decorations?.length ? cakeCustomization.cake_decorations.join(", ") : "Template default"}</dd></div>
+                <div><dt>Topper</dt><dd>{cakeCustomization.cake_topper === "Name topper" || cakeCustomization.cake_topper === "Custom text topper" ? `${cakeCustomization.cake_topper}${cakeCustomization.cake_topper_text ? `: ${cakeCustomization.cake_topper_text}` : ""}` : (cakeCustomization.cake_topper || "None")}</dd></div>
+                <div><dt>Estimated price</dt><dd>₹{Number(cakeCustomization.estimated_price || 0).toLocaleString("en-IN")}</dd></div>
+              </dl>
+              <button
+                className="atelier-primary-action atelier-continue"
+                type="button"
+                onClick={continueOrdering}
+              >
+                <span>Continue ordering</span>
+                <small>Use the AI Cake Assistant</small>
+              </button>
+            </aside>
+          </div>
+        </section>
+      )}
       <footer className="site-footer"><span>Thoughtfully baked by your local CakeAI bakery</span><span>No payment details requested</span></footer>
     </main>
   );

@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 from pymongo.collection import Collection
 from pymongo.errors import DuplicateKeyError
 
-from app.models import OrderCreate, OrderStatus
+from app.models import CakeCustomization, OrderCreate, OrderStatus
 from app.services.cake_studio import estimate_cake_price
 
 logger = logging.getLogger(__name__)
@@ -19,6 +19,7 @@ def create_order_record(
     estimated_price: int | None = None,
     cake_shape: str | None = None,
     cake_color: str | None = None,
+    cake_customization: CakeCustomization | None = None,
     cake_preview_requested: bool = False,
 ) -> tuple[dict, bool]:
     now = datetime.now(timezone.utc)
@@ -46,6 +47,11 @@ def create_order_record(
             logger.info("Customer cake price estimate differed from the server calculation.")
     if cake_color is not None:
         order["cake_color"] = cake_color
+    if cake_customization is not None:
+        order["cake_customization"] = cake_customization.model_dump(
+            mode="json",
+            exclude_none=True,
+        )
     if cake_shape is not None or cake_color is not None or cake_preview_requested:
         preview_status = (
             "pending"
