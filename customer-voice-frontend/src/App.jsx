@@ -1,8 +1,30 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Cake3DStudio from "../../cake-3d-studio/frontend/Cake3DStudio.jsx";
 import CakeTemplateGallery from "./CakeTemplateGallery.jsx";
+import { CAKE_TEMPLATES } from "./cakeTemplates.js";
 import { confirmOrder, createConversation, getRecommendations, sendMessage } from "./api.js";
 import { buildCakeCustomizationPayload, formatCakeCustomizationMessage } from "./cakeCustomization.js";
+
+const RECOMMENDATION_TEMPLATE_BY_FLAVOR = {
+  "Black Forest": "birthday-choco-confetti",
+  Pineapple: "special-sunshine-celebration",
+};
+const RECOMMENDATION_FALLBACK_IMAGE = "/atelier/hero.jpg";
+
+function getRecommendationImage(cake) {
+  return getRecommendationTemplate(cake)?.previewImage || RECOMMENDATION_FALLBACK_IMAGE;
+}
+
+function getRecommendationTemplate(cake) {
+  const occasionMatch = CAKE_TEMPLATES.find(
+    (template) => template.defaultFlavour === cake.flavor && template.category === cake.occasion,
+  );
+  const flavorMatch = CAKE_TEMPLATES.find((template) => template.defaultFlavour === cake.flavor);
+  const fallbackMatch = CAKE_TEMPLATES.find(
+    (template) => template.id === RECOMMENDATION_TEMPLATE_BY_FLAVOR[cake.flavor],
+  );
+  return occasionMatch || flavorMatch || fallbackMatch || null;
+}
 
 const ORDER_LABELS = [
   ["customer_name", "Name"],
@@ -131,6 +153,39 @@ export default function App() {
 
   const handleCustomizeTemplate = (template) => {
     setSelectedTemplate(template);
+    setCustomerView("designer");
+  };
+
+  const handleCustomizeRecommendation = (cake) => {
+    const template = getRecommendationTemplate(cake) || CAKE_TEMPLATES[0];
+    const selectedTemplateForCake = {
+      ...template,
+      recommendationCakeId: cake.cake_id,
+      recommendationCakeName: cake.cake_name,
+      defaultFlavour: cake.flavor,
+      defaultWeight: `${Number(cake.weight_kg).toLocaleString("en-IN")} kg`,
+    };
+    const defaults = selectedTemplateForCake.studioDefaults || {};
+    setCakeCustomization((current) => ({
+      ...current,
+      cake_shape: selectedTemplateForCake.defaultCakeShape,
+      cake_color: selectedTemplateForCake.defaultFrostingColor,
+      cake_weight: selectedTemplateForCake.defaultWeight,
+      cake_flavour: selectedTemplateForCake.defaultFlavour,
+      cake_layers: Number(cake.weight_kg) >= 2 ? 2 : 1,
+      cake_cream: defaults.cream || "Buttercream",
+      cake_filling: defaults.filling || "None",
+      cake_toppings: defaults.toppings || [],
+      cake_decorations: defaults.decorations || [],
+      cake_topper: defaults.topper || "None",
+      cake_topper_text: defaults.topperText || "",
+      cake_piping_style: defaults.pipingStyle || "Classic rope",
+      cake_template_id: selectedTemplateForCake.id,
+      cake_template_name: selectedTemplateForCake.cakeName,
+      cake_id: cake.cake_id,
+    }));
+    setSelectedTemplate(selectedTemplateForCake);
+    setActiveLibraryOption("Layers");
     setCustomerView("designer");
   };
 
@@ -403,7 +458,8 @@ export default function App() {
   const studioOrder = selectedTemplate
     ? {
       ...(order || {}),
-      cake_type: selectedTemplate.cakeName,
+      cake_id: selectedTemplate.recommendationCakeId || null,
+      cake_type: selectedTemplate.recommendationCakeName || selectedTemplate.cakeName,
       cake_flavour: selectedTemplate.defaultFlavour,
       cake_weight: selectedTemplate.defaultWeight,
       cake_design: Object.values(selectedTemplate.defaultDecorationSettings).join(", "),
@@ -614,13 +670,47 @@ export default function App() {
         {recommendations.length > 0 && (
           <div className="recommendation-cards" aria-live="polite">
             {recommendations.map((cake) => (
-              <article className="recommendation-card" key={cake.cake_id}>
-                <span className="recommendation-icon" aria-hidden="true">✦</span>
-                <p className="eyebrow">{cake.flavor} · {cake.occasion}</p>
-                <h3>{cake.cake_name}</h3>
-                <p>{cake.weight_kg} kg · Rated {cake.rating.toFixed(1)} / 5</p>
-                <strong>₹{Number(cake.price_inr).toLocaleString("en-IN")}</strong>
-                <small>AI match {Math.round(cake.similarity_score * 100)}%</small>
+              <article
+                aria-label={`Customize ${cake.cake_name}`}
+                className="recommendation-card"
+                key={cake.cake_id}
+                onClick={() => handleCustomizeRecommendation(cake)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter") {
+                    event.preventDefault();
+                    handleCustomizeRecommendation(cake);
+                  } else if (event.key === " ") {
+                    event.preventDefault();
+                  }
+                }}
+                onKeyUp={(event) => {
+                  if (event.key === " ") handleCustomizeRecommendation(cake);
+                }}
+                role="button"
+                tabIndex={0}
+              >
+                <div className="recommendation-image-wrap">
+                  <img
+                    alt={`${cake.cake_name} cake design`}
+                    className="recommendation-image"
+                    height="220"
+                    loading="lazy"
+                    src={getRecommendationImage(cake)}
+                    width="320"
+                  />
+                  <span className="recommendation-icon" aria-hidden="true">✦</span>
+                </div>
+                <div className="recommendation-card-content">
+                  <p className="eyebrow">{cake.flavor} · {cake.occasion}</p>
+                  <h3>{cake.cake_name}</h3>
+                  <p className="recommendation-details">
+                    {Number(cake.weight_kg).toLocaleString("en-IN")} kg · Rated {cake.rating.toFixed(1)} / 5
+                  </p>
+                  <div className="recommendation-card-footer">
+                    <strong>₹{Number(cake.price_inr).toLocaleString("en-IN")}</strong>
+                    <small>AI match {Math.round(cake.similarity_score * 100)}%</small>
+                  </div>
+                </div>
               </article>
             ))}
           </div>
@@ -636,12 +726,12 @@ export default function App() {
           <nav className="atelier-breadcrumb atelier-designer-breadcrumb" aria-label="Designer navigation">
             <button type="button" onClick={openGallery}>Gallery</button>
             <span aria-hidden="true">/</span>
-            <strong>{selectedTemplate?.cakeName || "Custom design"}</strong>
+            <strong>{selectedTemplate?.recommendationCakeName || selectedTemplate?.cakeName || "Custom design"}</strong>
           </nav>
           <header className="atelier-designer-header">
             <div>
               <p className="eyebrow">3D CAKE DESIGNER</p>
-              <h2 id="atelier-designer-title">{selectedTemplate?.cakeName || "Bespoke Cake"}</h2>
+              <h2 id="atelier-designer-title">{selectedTemplate?.recommendationCakeName || selectedTemplate?.cakeName || "Bespoke Cake"}</h2>
             </div>
             <button className="atelier-back-button" type="button" onClick={openGallery}>Back to gallery</button>
           </header>

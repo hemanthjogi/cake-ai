@@ -927,6 +927,7 @@ const Cake3DStudio = forwardRef(function Cake3DStudio(
       cake_topper_text: topperText,
       cake_inscription: message,
       cake_piping_style: pipingStyle,
+      cake_id: template?.recommendationCakeId || order?.cake_id || null,
       cake_template_id: template?.id || null,
       cake_template_name: template?.cakeName || null,
       cake_decoration_settings: template?.defaultDecorationSettings || null,
@@ -941,7 +942,7 @@ const Cake3DStudio = forwardRef(function Cake3DStudio(
         <div>
           <p className="cake3d-eyebrow">MAKE IT YOURS</p>
           <h2 id="cake3d-title">3D cake studio</h2>
-          <p>{template?.cakeName || order?.cake_type || "Your cake"}{flavor ? ` · ${flavor}` : ""}{weight ? ` · ${weight}` : ""}</p>
+          <p>{template?.recommendationCakeName || template?.cakeName || order?.cake_type || "Your cake"}{flavor ? ` · ${flavor}` : ""}{weight ? ` · ${weight}` : ""}</p>
         </div>
         <span className="cake3d-tier-toggle">{layerCount} {layerCount === 1 ? "layer" : "layers"}</span>
       </header>
@@ -970,7 +971,7 @@ const Cake3DStudio = forwardRef(function Cake3DStudio(
               <div className="cake3d-control-group">
                 <h3>Weight</h3>
                 <div className="cake3d-choice-row">
-                  {["1 kg", "1.5 kg", "2 kg", "3 kg"].map((item) => (
+                  {["0.5 kg", "1 kg", "1.5 kg", "2 kg", "3 kg"].map((item) => (
                     <button className={weight === item ? "selected" : ""} key={item} onClick={() => setWeightOverride(item)} type="button" aria-pressed={weight === item}>{item}</button>
                   ))}
                 </div>
@@ -991,7 +992,7 @@ const Cake3DStudio = forwardRef(function Cake3DStudio(
               <div className="cake3d-control-group">
                 <h3>Flavour</h3>
                 <div className="cake3d-choice-list">
-                  {["Chocolate", "Red Velvet", "Strawberry", "Butterscotch", "Vanilla"].map((item) => (
+                  {["Chocolate", "Red Velvet", "Strawberry", "Butterscotch", "Vanilla", "Black Forest", "Pineapple"].map((item) => (
                     <button className={flavor === item ? "selected" : ""} key={item} onClick={() => setFlavorOverride(item)} type="button" aria-pressed={flavor === item}>{item}</button>
                   ))}
                 </div>

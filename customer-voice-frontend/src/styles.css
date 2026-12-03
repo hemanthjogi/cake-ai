@@ -182,14 +182,20 @@ h1 { margin-bottom: 13px; color: #3d2c21; font-size: clamp(30px, 3.2vw, 43px); l
 .recommendation-filters select { width: 100%; height: 40px; padding: 0 10px; border: 1px solid #eae4dc; border-radius: 7px; background: #fffefa; color: var(--ink); font-size: 10px; }
 .recommendation-filters .button { min-height: 40px; }
 .recommendation-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.recommendation-card { position: relative; min-width: 0; padding: 16px; border: 1px solid #eee8df; border-radius: 9px; background: #fcfaf6; }
-.recommendation-icon { position: absolute; top: 13px; right: 14px; color: #c79759; }
-.recommendation-card .eyebrow { margin: 0 20px 6px 0; font-size: 8px; }
+.recommendation-card { min-width: 0; overflow: hidden; border: 1px solid #eee8df; border-radius: 12px; background: #fcfaf6; box-shadow: 0 5px 16px #72533a08; cursor: pointer; text-align: left; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+.recommendation-card:hover { transform: translateY(-3px); border-color: #dfcbb5; box-shadow: 0 12px 25px #72533a16; }
+.recommendation-card:focus-visible { outline: 3px solid #c79759; outline-offset: 3px; }
+.recommendation-image-wrap { position: relative; overflow: hidden; aspect-ratio: 16 / 10; background: #f1e8dd; }
+.recommendation-image { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+.recommendation-card:hover .recommendation-image { transform: scale(1.035); }
+.recommendation-icon { position: absolute; top: 12px; right: 12px; display: grid; width: 30px; height: 30px; place-items: center; border: 1px solid #fff9; border-radius: 50%; background: #fffefaed; color: #a5743f; }
+.recommendation-card-content { padding: 15px 16px 16px; }
+.recommendation-card .eyebrow { margin: 0 0 6px; font-size: 8px; }
 .recommendation-card h3 { margin: 0 0 7px; color: #49372b; font-family: "Playfair Display", serif; font-size: 16px; font-weight: 600; }
-.recommendation-card p:not(.eyebrow) { margin: 0 0 12px; color: #8c8075; font-size: 9px; }
-.recommendation-card > strong, .recommendation-card > small { display: block; }
-.recommendation-card > strong { color: #754c35; font-size: 13px; }
-.recommendation-card > small { margin-top: 5px; color: #8d8177; font-size: 8px; }
+.recommendation-card .recommendation-details { margin: 0 0 14px; color: #8c8075; font-size: 9px; }
+.recommendation-card-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.recommendation-card-footer strong { color: #754c35; font-size: 14px; }
+.recommendation-card-footer small { padding: 5px 8px; border: 1px solid #eadbc7; border-radius: 999px; background: #f7efe5; color: #89633f; font-size: 8px; font-weight: 700; }
 .recommendation-empty { margin: 0; color: #9a8d81; font-size: 10px; }
 .recommendation-error { margin: 0 0 12px; color: #9e4f37; font-size: 10px; }
 @keyframes pulse-ring { 0% { transform: scale(.92); opacity: .9; } 100% { transform: scale(1.13); opacity: 0; } }
@@ -203,6 +209,7 @@ h1 { margin-bottom: 13px; color: #3d2c21; font-size: clamp(30px, 3.2vw, 43px); l
   .conversation-panel { padding: 17px; }
   .template-gallery { padding: 19px; }
   .template-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .recommendation-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .atelier-designer-layout { grid-template-columns: 160px minmax(350px, 1fr); }
   .atelier-designer-summary { grid-column: 1 / -1; }
   .atelier-designer-summary dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 12px; }
