@@ -28,6 +28,11 @@ def create_order_record(
         {
             "total_price": None,
             "order_status": OrderStatus.NEW.value,
+            "payment_status": "pending",
+            "payment_method": None,
+            "payment_reference": None,
+            "payment_created_at": None,
+            "payment_completed_at": None,
             "telegram_notification_status": "not_sent",
             "telegram_chat_id": telegram_chat_id,
             "created_at": now,

@@ -2,7 +2,14 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Cake3DStudio from "../../cake-3d-studio/frontend/Cake3DStudio.jsx";
 import CakeTemplateGallery from "./CakeTemplateGallery.jsx";
 import { CAKE_TEMPLATES } from "./cakeTemplates.js";
-import { confirmOrder, createConversation, getRecommendations, sendMessage } from "./api.js";
+import {
+  confirmOrder,
+  createConversation,
+  createDemoPaymentAttempt,
+  getRecommendations,
+  sendMessage,
+  simulateDemoPayment,
+} from "./api.js";
 import { buildCakeCustomizationPayload, formatCakeCustomizationMessage } from "./cakeCustomization.js";
 
 const RECOMMENDATION_TEMPLATE_BY_FLAVOR = {
@@ -96,6 +103,105 @@ function OrderSummary({ order, onConfirm, busy, customization }) {
   );
 }
 
+const DEMO_QR_PATTERN = [
+  "11111001011",
+  "10001011001",
+  "10101001111",
+  "10001010100",
+  "11111010101",
+  "00000101010",
+  "11010111100",
+  "01101000111",
+  "10111101010",
+  "10010011101",
+  "11101100111",
+];
+
+function DemoPaymentPage({
+  orderId,
+  payment,
+  busy,
+  error,
+  onStartAttempt,
+  onSimulate,
+}) {
+  const paymentStatus = payment?.payment_status || "pending";
+  const statusLabel = { pending: "Pending", paid: "Paid", failed: "Failed" }[paymentStatus];
+  const amount = Number(payment?.amount);
+
+  return (
+    <section className="demo-payment-page" aria-labelledby="demo-payment-title">
+      <p className="eyebrow">UPI DEMO · DEMO ONLY</p>
+      <h1 id="demo-payment-title">Complete your demo payment</h1>
+      <p className="demo-payment-intro">
+        This is a free simulation for the CakeAI college project. No UPI app, bank, or real-money transfer is involved.
+      </p>
+      <div className="demo-payment-card">
+        <div className="demo-payment-heading">
+          <div>
+            <span>Payment method</span>
+            <strong>UPI Demo</strong>
+          </div>
+          <span className={`payment-badge payment-${paymentStatus}`}>{statusLabel}</span>
+        </div>
+        <div className="demo-payment-amount">
+          <span>Demo order amount</span>
+          <strong>{Number.isFinite(amount) ? `₹${amount.toLocaleString("en-IN")}` : "Calculating…"}</strong>
+        </div>
+        <div className="demo-qr-panel">
+          <span className="demo-only-label">DEMO ONLY</span>
+          <div className="demo-qr-pattern" aria-hidden="true">
+            {DEMO_QR_PATTERN.flatMap((row, rowIndex) =>
+              [...row].map((cell, columnIndex) => (
+                <span className={cell === "1" ? "filled" : ""} key={`${rowIndex}-${columnIndex}`} />
+              )),
+            )}
+          </div>
+          <strong>Illustrative screen only</strong>
+          <p>This pattern is not a scannable UPI QR code and cannot transfer money.</p>
+        </div>
+        {payment?.payment_reference && (
+          <p className="demo-payment-reference">Demo reference: <strong>{payment.payment_reference}</strong></p>
+        )}
+        {error && <p className="feedback error" role="alert">{error}</p>}
+        {paymentStatus === "paid" ? (
+          <div className="demo-receipt" role="status">
+            <p className="eyebrow">DEMO RECEIPT</p>
+            <h2>Simulated payment successful</h2>
+            <p>Order #{orderId} is marked paid in CakeAI. No money was collected.</p>
+            <span>Reference: {payment.payment_reference}</span>
+            <span>Amount: {Number.isFinite(amount) ? `₹${amount.toLocaleString("en-IN")}` : "—"}</span>
+          </div>
+        ) : paymentStatus === "failed" ? (
+          <div className="demo-payment-actions">
+            <p className="demo-payment-result" role="status">This demo attempt was marked failed. No money was transferred.</p>
+            <button className="button button-primary" type="button" onClick={onStartAttempt} disabled={busy}>
+              {busy ? "Starting…" : "Start another demo attempt"}
+            </button>
+          </div>
+        ) : payment ? (
+          <div className="demo-payment-actions">
+            <button className="button button-primary" type="button" onClick={() => onSimulate("success")} disabled={busy}>
+              {busy ? "Sending result…" : "Simulate Successful Payment"}
+            </button>
+            <button className="button button-secondary" type="button" onClick={() => onSimulate("failed")} disabled={busy}>
+              Simulate Failed Payment
+            </button>
+          </div>
+        ) : (
+          <div className="demo-payment-actions">
+            <p className="demo-payment-result">{busy ? "Preparing your demo attempt…" : "No active demo attempt."}</p>
+            <button className="button button-primary" type="button" onClick={onStartAttempt} disabled={busy}>
+              {busy ? "Starting…" : "Start demo payment"}
+            </button>
+          </div>
+        )}
+      </div>
+      <p className="demo-order-reference">Order reference: {orderId}</p>
+    </section>
+  );
+}
+
 export default function App() {
   const [conversationId, setConversationId] = useState("");
   const [active, setActive] = useState(false);
@@ -126,6 +232,10 @@ export default function App() {
   const [readyToConfirm, setReadyToConfirm] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+  const [paymentOrderId, setPaymentOrderId] = useState("");
+  const [paymentAttempt, setPaymentAttempt] = useState(null);
+  const [paymentBusy, setPaymentBusy] = useState(false);
+  const [paymentError, setPaymentError] = useState("");
   const [recommendationFlavor, setRecommendationFlavor] = useState("");
   const [recommendationOccasion, setRecommendationOccasion] = useState("");
   const [recommendationBudget, setRecommendationBudget] = useState("");
@@ -393,6 +503,39 @@ export default function App() {
     await handleSendMessage(message);
   };
 
+  const startDemoPaymentAttempt = async (orderId = paymentOrderId) => {
+    if (!conversationId || !orderId || paymentBusy) return;
+    setPaymentBusy(true);
+    setPaymentError("");
+    try {
+      const attempt = await createDemoPaymentAttempt(conversationId, orderId);
+      setPaymentAttempt(attempt);
+    } catch (attemptError) {
+      setPaymentError(attemptError.message);
+    } finally {
+      setPaymentBusy(false);
+    }
+  };
+
+  const handleDemoPaymentResult = async (outcome) => {
+    if (!paymentOrderId || !paymentAttempt?.payment_reference || paymentBusy) return;
+    setPaymentBusy(true);
+    setPaymentError("");
+    try {
+      const result = await simulateDemoPayment(
+        conversationId,
+        paymentOrderId,
+        paymentAttempt.payment_reference,
+        outcome,
+      );
+      setPaymentAttempt(result);
+    } catch (resultError) {
+      setPaymentError(resultError.message);
+    } finally {
+      setPaymentBusy(false);
+    }
+  };
+
   const continueOrdering = () => {
     setCustomerView("assistant");
     void handleSendMessage(formatCakeCustomizationMessage(cakeCustomization));
@@ -409,20 +552,25 @@ export default function App() {
       } catch {
         cakePreview = null;
       }
-      await confirmOrder(conversationId, {
+      const confirmedOrder = await confirmOrder(conversationId, {
         cake_shape: cakeCustomization.cake_shape,
         cake_color: cakeCustomization.cake_color,
         estimated_price: cakeCustomization.estimated_price,
         cake_preview_png: cakePreview,
         cake_customization: buildCakeCustomizationPayload(cakeCustomization, order),
       });
-      setSuccess("Your order is confirmed and has been sent to the bakery. The bakery will verify the price.");
+      setPaymentOrderId(confirmedOrder.id);
+      setPaymentAttempt(null);
+      setPaymentError("");
+      setCustomerView("payment");
+      setSuccess("Your order is confirmed. The payment screen is DEMO ONLY.");
       setReadyToConfirm(false);
       shouldListenRef.current = false;
       recognitionRef.current?.stop();
       window.speechSynthesis?.cancel();
       setSpeaking(false);
       setListening(false);
+      await startDemoPaymentAttempt(confirmedOrder.id);
     } catch (confirmError) {
       setError(confirmError.message);
     } finally {
@@ -787,6 +935,16 @@ export default function App() {
             </aside>
           </div>
         </section>
+      )}
+      {customerView === "payment" && (
+        <DemoPaymentPage
+          orderId={paymentOrderId}
+          payment={paymentAttempt}
+          busy={paymentBusy}
+          error={paymentError}
+          onStartAttempt={() => startDemoPaymentAttempt()}
+          onSimulate={handleDemoPaymentResult}
+        />
       )}
       <footer className="site-footer"><span>Thoughtfully baked by your local CakeAI bakery</span><span>No payment details requested</span></footer>
     </main>

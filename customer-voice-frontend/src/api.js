@@ -58,6 +58,23 @@ export function confirmOrder(conversationId, customization = {}) {
   });
 }
 
+export function createDemoPaymentAttempt(conversationId, orderId) {
+  return request(
+    `/api/customer-voice/conversations/${encodeURIComponent(conversationId)}/orders/${encodeURIComponent(orderId)}/payment-attempt`,
+    { method: "POST" },
+  );
+}
+
+export function simulateDemoPayment(conversationId, orderId, paymentReference, outcome) {
+  return request(
+    `/api/customer-voice/conversations/${encodeURIComponent(conversationId)}/orders/${encodeURIComponent(orderId)}/payment-result`,
+    {
+      method: "POST",
+      body: JSON.stringify({ payment_reference: paymentReference, outcome }),
+    },
+  );
+}
+
 export function getRecommendations(filters) {
   return request("/api/ml/recommend", {
     method: "POST",

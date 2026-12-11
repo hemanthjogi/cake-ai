@@ -7,12 +7,14 @@ CakeAI is a college mini project for collecting confirmed cake orders through th
 1. A Telegram user sends `/start` to the bot. When the customer website URL is configured, the welcome message links to the browser voice ordering site and also offers a separate **AI Chat Assistance** conversation in Telegram. The browser site can also be opened directly.
 2. The voice or Telegram assistant collects 13 order details: customer name and phone, cake type, flavour, weight and design, cake message, occasion, pickup or delivery, required date and time, delivery address (for delivery), and special instructions. It reads the completed order back before asking for confirmation.
 3. Only after explicit confirmation does the backend validate the order with Pydantic and save it to MongoDB. The owner dashboard reads those orders from the same database. Vapi can also submit a confirmed order through its authenticated API endpoint.
-4. The owner changes the order status to **Ready** in the dashboard. For a Telegram message to be sent, the customer must first be linked to the order: the owner creates an order-specific registration link, and the customer opens it in Telegram and presses **Start**. The backend then attempts the ready notification. Website ordering does not automatically register a Telegram account.
+4. After confirming a website order, the customer can use the **UPI Demo** screen to simulate success or failure. The backend calculates the demo amount, validates the conversation against the order, and stores the payment state. The screen and receipt are clearly labelled demo-only; no UPI QR code, payment provider, or money transfer is involved.
+5. The owner changes the order status to **Ready** in the dashboard. For a Telegram message to be sent, the customer must first be linked to the order: the owner creates an order-specific registration link, and the customer opens it in Telegram and presses **Start**. The backend then attempts the ready notification. Website ordering does not automatically register a Telegram account.
 
 ## What is included
 
 - FastAPI backend with validated order APIs, Swagger UI, MongoDB/PyMongo persistence, owner login, and Vapi webhook authentication.
 - A React/Vite owner dashboard with overview statistics, searchable orders, history, order details, and status actions.
+- A free, simulated UPI Demo flow for confirmed website orders, with backend-controlled `pending`, `paid`, and `failed` states and payment status in the owner dashboard. It does not process real payments.
 - A separate React/Vite customer voice website using browser speech APIs and a text fallback. The voice site and Telegram assistant share a server-side AI conversation service and the existing MongoDB `orders` collection.
 - An interactive Three.js cake studio with ten template-specific starting designs, rounded layered cake forms, buttercream and ganache finishes, selectable piping, toppings, decorations, and toppers. Customers can orbit and zoom the model; confirmed customer orders store the customization for owner review, without changing pricing rules.
 - Call-ID idempotency: a repeated submission for the same Vapi call is rejected with HTTP 409 instead of creating another order.
@@ -174,7 +176,7 @@ npm run dev -- --host 127.0.0.1 --port 5174
 
 Open [http://127.0.0.1:5174](http://127.0.0.1:5174). Vite does not set port 5174 in this project's configuration, so the explicit `--port` argument is needed to run it alongside the owner dashboard. The frontend only needs the public `VITE_API_BASE_URL` backend address. For a deployed website, set `VITE_API_BASE_URL` to the public HTTPS backend base URL at build time; if frontend and backend share an origin, configure the web server to proxy `/api` to the backend. Add the customer website origin to backend `CORS_ORIGINS` when the origins differ. Speech recognition requires browser support and microphone permission; HTTPS is required in production. When speech recognition is unavailable or permission is denied, customers can continue with the text input. Speech synthesis uses the browser.
 
-The AI assistant collects and reads back the order details. The customer must press **Confirm and send order** before the backend validates and stores the order. Customers can open and use this ordering page without owner registration or Telegram mobile-number registration. The Groq API key remains in `backend\.env`; prices stay pending for owner verification because this project has no configured pricing logic. Orders submitted from either customer surface appear in the existing owner dashboard. Telegram registration is a separate, optional step for order-ready messages.
+The AI assistant collects and reads back the order details. The customer must press **Confirm and send order** before the backend validates and stores the order. Customers can open and use this ordering page without owner registration or Telegram mobile-number registration. The Groq API key remains in `backend\.env`. For website orders, the existing server-side cake pricing rules calculate the amount used by the demo payment; this amount is a simulation only and is not a real-money charge. Orders submitted from either customer surface appear in the existing owner dashboard. Telegram registration is a separate, optional step for order-ready messages.
 
 ## 4. Vapi configuration
 
@@ -330,6 +332,8 @@ Owner endpoints require `Authorization: Bearer <owner-session-token>`. Obtain a 
 | `POST` | `/api/customer-voice/conversations` | Create an anonymous voice conversation session |
 | `POST` | `/api/customer-voice/conversations/{conversation_id}/messages` | Get a real AI response and validated order draft |
 | `POST` | `/api/customer-voice/conversations/{conversation_id}/orders` | Save the explicitly confirmed voice order idempotently |
+| `POST` | `/api/customer-voice/conversations/{conversation_id}/orders/{order_id}/payment-attempt` | Start or resume a website order's demo payment attempt |
+| `POST` | `/api/customer-voice/conversations/{conversation_id}/orders/{order_id}/payment-result` | Simulate success or failure for the active demo attempt |
 | `GET` | `/api/orders` | Owner list with search, repeated `order_status` filters, limit, and skip |
 | `GET` | `/api/orders/{order_id}` | Owner order details |
 | `PATCH` | `/api/orders/{order_id}/status` | Owner status update; transition to Ready attempts Telegram once |
@@ -342,7 +346,7 @@ Owner endpoints require `Authorization: Bearer <owner-session-token>`. Obtain a 
 | `GET` | `/api/ml/upcoming-reminders` | Owner-only two-day annual occasion reminder preview |
 | `POST` | `/api/ml/send-reminders` | Owner-only simulated reminder dispatch; sends no external messages |
 
-MongoDB creates a unique index on `call_id`. MongoDB ObjectIds are validated before lookup. Orders store no payment card data, passwords, OTPs, or call recordings. `total_price` remains unset because there is no configured verified menu; the backend never trusts the Vapi-supplied price. Conversation state is stored separately from orders and does not create a duplicate order collection.
+MongoDB creates unique indexes on `call_id` and active demo payment references. MongoDB ObjectIds are validated before lookup. Demo payment endpoints require the order ID to match the server-side conversation's call ID, and payment results must match the active reference and pending state. Orders store no payment card data, passwords, OTPs, or call recordings. The backend never trusts a frontend-supplied amount or the Vapi-supplied price. Conversation state is stored separately from orders and does not create a duplicate order collection.
 
 ## Tests and production notes
 
@@ -355,7 +359,7 @@ From `backend` with the development dependencies installed:
 
 The tests use an in-memory MongoDB mock and mocked Telegram API responses; no MongoDB service, Vapi call, bot token, or real customer notification is needed for them.
 
-Before deployment, use strong unique secrets, HTTPS, a managed MongoDB account with least-privilege credentials and network restrictions, restrictive CORS origins, and a protected secrets manager/environment. Keep Telegram credentials backend-only. Back up MongoDB and review backend/provider logs. This starter is not a payment system and does not store payment data.
+Before deployment, use strong unique secrets, HTTPS, a managed MongoDB account with least-privilege credentials and network restrictions, restrictive CORS origins, and a protected secrets manager/environment. Keep Telegram credentials backend-only. Back up MongoDB and review backend/provider logs. The UPI Demo feature is only a local simulation: it uses no payment gateway, API keys, KYC, or real-money transactions and must not be presented as a real payment system.
 
 ## Troubleshooting
 

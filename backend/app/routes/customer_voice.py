@@ -1,5 +1,8 @@
+import uuid
+from datetime import datetime, timezone
 from typing import Annotated
 
+from bson import ObjectId
 from fastapi import APIRouter, BackgroundTasks, Depends, Header, HTTPException, status
 from pymongo.collection import Collection
 
@@ -9,13 +12,13 @@ from app.database import (
     get_customers_collection,
     get_orders_collection,
 )
-from app.models import CustomerConversationMessage, CustomerOrderConfirmation
+from app.models import CustomerConversationMessage, CustomerOrderConfirmation, DemoPaymentResult
 from app.services.customer_assistant import (
     advance_conversation,
     confirm_conversation_order,
     create_voice_conversation,
 )
-from app.services.cake_studio import send_cake_preview_after_confirmation
+from app.services.cake_studio import estimate_cake_price, send_cake_preview_after_confirmation
 from app.services.telegram_voice_token import decode_telegram_voice_token
 
 router = APIRouter(prefix="/api/customer-voice", tags=["customer voice"])
@@ -110,3 +113,139 @@ def confirm_order(
         "duplicate": duplicate,
         "estimated_price": order.get("estimated_price"),
     }
+
+
+def _customer_payment_order(
+    order_id: str,
+    conversation_id: str,
+    conversations: Collection,
+    orders: Collection,
+) -> dict:
+    if not ObjectId.is_valid(order_id):
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Invalid order ID.")
+    conversation = conversations.find_one(
+        {"_id": conversation_id, "channel": "voice", "state": "ordered"}
+    )
+    if conversation is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Order not found.")
+    order = orders.find_one(
+        {"_id": ObjectId(order_id), "call_id": conversation.get("call_id")}
+    )
+    if order is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Order not found.")
+    return order
+
+
+def _payment_response(order: dict) -> dict:
+    result = {
+        "id": str(order["_id"]),
+        "payment_status": order.get("payment_status", "pending"),
+        "payment_method": order.get("payment_method"),
+        "payment_reference": order.get("payment_reference"),
+        "amount": order.get("total_price"),
+    }
+    for field in ("payment_created_at", "payment_completed_at"):
+        value = order.get(field)
+        result[field] = value.isoformat().replace("+00:00", "Z") if isinstance(value, datetime) else None
+    return result
+
+
+@router.post("/conversations/{conversation_id}/orders/{order_id}/payment-attempt")
+def create_demo_payment_attempt(
+    conversation_id: str,
+    order_id: str,
+    conversations: ConversationCollection,
+    orders: OrderCollection,
+) -> dict:
+    order = _customer_payment_order(order_id, conversation_id, conversations, orders)
+    payment_status = order.get("payment_status", "pending")
+    if payment_status == "paid":
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="This order is already paid.")
+    if payment_status == "pending" and order.get("payment_reference"):
+        return _payment_response(order)
+    if payment_status not in {"pending", "failed"}:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="The payment state is invalid.")
+
+    shape = order.get("cake_shape") or (order.get("cake_customization") or {}).get("cake_shape") or "round"
+    amount = estimate_cake_price(
+        order["cake_flavour"],
+        order["cake_weight"],
+        order["cake_design"],
+        shape,
+    )["total_price"]
+    reference = f"CAKEAI-DEMO-{uuid.uuid4().hex.upper()}"
+    now = datetime.now(timezone.utc)
+    update_filter = {"_id": order["_id"]}
+    for field in ("payment_status", "payment_reference"):
+        update_filter[field] = order[field] if field in order else {"$exists": False}
+    updated = orders.update_one(
+        update_filter,
+        {
+            "$set": {
+                "payment_status": "pending",
+                "payment_method": "upi_demo",
+                "payment_reference": reference,
+                "payment_created_at": now,
+                "payment_completed_at": None,
+                "total_price": amount,
+                "updated_at": now,
+            }
+        },
+    )
+    if updated.modified_count != 1:
+        current = orders.find_one({"_id": order["_id"]})
+        if current and current.get("payment_status") == "pending" and current.get("payment_reference"):
+            return _payment_response(current)
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Payment state changed; refresh and try again.",
+        )
+    saved = orders.find_one({"_id": order["_id"]})
+    if saved is None:
+        raise RuntimeError("The payment attempt could not be read back from MongoDB.")
+    return _payment_response(saved)
+
+
+@router.post("/conversations/{conversation_id}/orders/{order_id}/payment-result")
+def simulate_demo_payment_result(
+    conversation_id: str,
+    order_id: str,
+    result: DemoPaymentResult,
+    conversations: ConversationCollection,
+    orders: OrderCollection,
+) -> dict:
+    order = _customer_payment_order(order_id, conversation_id, conversations, orders)
+    if (
+        order.get("payment_status") != "pending"
+        or order.get("payment_reference") != result.payment_reference
+    ):
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="This payment attempt is no longer pending.",
+        )
+
+    now = datetime.now(timezone.utc)
+    new_status = "paid" if result.outcome == "success" else "failed"
+    updated = orders.update_one(
+        {
+            "_id": order["_id"],
+            "payment_status": "pending",
+            "payment_reference": result.payment_reference,
+        },
+        {
+            "$set": {
+                "payment_status": new_status,
+                "payment_completed_at": now,
+                "updated_at": now,
+            }
+        },
+    )
+    if updated.modified_count != 1:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="This payment attempt was already completed.",
+        )
+    saved = orders.find_one({"_id": order["_id"]})
+    if saved is None:
+        raise RuntimeError("The payment result could not be read back from MongoDB.")
+    return _payment_response(saved)

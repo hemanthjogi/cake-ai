@@ -109,6 +109,10 @@ td small { margin-top: 5px; color: #a3978c; font-size: 9px; }
 .status-ready { background: #e8f1ed; color: #50806d; }
 .status-completed { background: #edf0e7; color: #718050; }
 .status-cancelled { background: #f5eaea; color: #a75e5c; }
+.payment-badge { display: inline-flex; align-items: center; padding: 5px 8px; border-radius: 20px; font-size: 9px; font-weight: 600; }
+.payment-pending { background: #f5f0df; color: #9b803d; }
+.payment-paid { background: #e8f1ed; color: #50806d; }
+.payment-failed { background: #f5eaea; color: #a75e5c; }
 .row-arrow, .icon-button { display: grid; place-items: center; border: 0; background: transparent; color: #ae9f91; }
 .row-arrow { width: 28px; height: 28px; border-radius: 6px; }
 .row-arrow:hover { background: #f4eee6; color: #815d42; }

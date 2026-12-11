@@ -20,6 +20,12 @@ const STATUS_LABELS = {
   cancelled: "Cancelled",
 };
 
+const PAYMENT_STATUS_LABELS = {
+  paid: "Paid",
+  pending: "Pending",
+  failed: "Failed",
+};
+
 const STATUS_OPTIONS = ["preparing", "ready", "completed", "cancelled"];
 
 function CakeMark() {
@@ -120,6 +126,11 @@ function StatusBadge({ status }) {
   return <span className={`status-badge status-${status}`}>{STATUS_LABELS[status] || status}</span>;
 }
 
+function PaymentBadge({ status }) {
+  const paymentStatus = ["paid", "failed"].includes(status) ? status : "pending";
+  return <span className={`payment-badge payment-${paymentStatus}`}>{PAYMENT_STATUS_LABELS[paymentStatus]}</span>;
+}
+
 function StatCard({ label, value, note, accent }) {
   return (
     <article className={`stat-card ${accent || ""}`}>
@@ -147,7 +158,7 @@ function OrdersTable({ orders, loading, onSelect, isHistory }) {
     <div className="table-scroll">
       <table>
         <thead>
-          <tr><th>Customer</th><th>Cake</th><th>Due</th><th>Fulfilment</th><th>Status</th><th>Telegram</th><th><span className="sr-only">Details</span></th></tr>
+          <tr><th>Customer</th><th>Cake</th><th>Due</th><th>Fulfilment</th><th>Status</th><th>Payment</th><th>Telegram</th><th><span className="sr-only">Details</span></th></tr>
         </thead>
         <tbody>
           {orders.map((order) => (
@@ -157,6 +168,7 @@ function OrdersTable({ orders, loading, onSelect, isHistory }) {
               <td><strong>{formatDate(order.required_date)}</strong><small>{formatTime(order.required_time)}</small></td>
               <td><span className="fulfilment">{order.pickup_or_delivery === "pickup" ? "Pickup" : "Delivery"}</span></td>
               <td><StatusBadge status={order.order_status} /></td>
+              <td><PaymentBadge status={order.payment_status} /></td>
               <td><div className="telegram-cell"><span className={`telegram-registration ${order.telegram_registration_status || "not_registered"}`}>{order.telegram_registration_status === "registered" ? "Registered" : "Not registered"}</span><small>{order.telegram_notification_status || "not_sent"}</small></div></td>
               <td><button className="row-arrow" aria-label={`View ${order.customer_name}'s order`} onClick={(event) => { event.stopPropagation(); onSelect(order); }}><Icon name="arrow" /></button></td>
             </tr>
@@ -195,6 +207,8 @@ function OrderDetails({
     ["Special instructions", order.special_instructions || "None"],
     ["Call reference", order.call_id],
     ["Price", order.total_price == null ? "Pending owner verification" : formatPrice(order.total_price)],
+    ["Payment status", PAYMENT_STATUS_LABELS[order.payment_status] || "Pending"],
+    ...(order.payment_reference ? [["Demo payment reference", order.payment_reference]] : []),
     ["Estimated 3D price", order.estimated_price == null ? "Not provided" : formatPrice(order.estimated_price)],
     ...(customization
       ? [

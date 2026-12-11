@@ -84,6 +84,13 @@ class OrderStatusUpdate(BaseModel):
     order_status: OrderStatus
 
 
+class DemoPaymentResult(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    payment_reference: Annotated[str, Field(min_length=1, max_length=100)]
+    outcome: Literal["success", "failed"]
+
+
 class OwnerLogin(BaseModel):
     model_config = ConfigDict(extra="forbid")
 

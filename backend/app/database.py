@@ -27,6 +27,12 @@ def get_database() -> Database:
 def get_orders_collection() -> Collection:
     collection = get_database()["orders"]
     collection.create_index("call_id", unique=True, name="unique_call_id")
+    collection.create_index(
+        "payment_reference",
+        unique=True,
+        partialFilterExpression={"payment_reference": {"$type": "string"}},
+        name="unique_payment_reference",
+    )
     return collection
 
 
