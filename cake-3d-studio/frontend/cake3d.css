@@ -112,6 +112,69 @@
   font-weight: 700;
 }
 
+.cake3d-choice-row,
+.cake3d-choice-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.cake3d-choice-row button,
+.cake3d-choice-list button {
+  min-height: 32px;
+  border: 1px solid #e6ddd2;
+  border-radius: 7px;
+  background: #fffefa;
+  color: #786758;
+  padding: 6px 9px;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.cake3d-choice-row button.selected,
+.cake3d-choice-list button.selected {
+  border-color: #9d7256;
+  background: #f7f0e8;
+  color: #67482f;
+  box-shadow: 0 0 0 2px #9d72561a;
+}
+
+.cake3d-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cake3d-choice-grid button {
+  width: 100%;
+  text-align: left;
+}
+
+.cake3d-unavailable-note {
+  margin: 9px 0 0;
+  color: #9a725e;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.cake3d-text-input {
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+  color: #786758;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.cake3d-text-input input {
+  min-height: 36px;
+  border: 1px solid #e6ddd2;
+  border-radius: 7px;
+  background: #fffefa;
+  color: #594638;
+  padding: 8px 10px;
+  font-size: 10px;
+}
+
 .cake3d-shapes {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

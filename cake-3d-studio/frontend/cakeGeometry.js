@@ -61,14 +61,27 @@ export function createCakeFootprint(shape, size) {
 
 export function createCakeBodyGeometry(shape, size, height) {
   if (shape === "round") {
-    return new THREE.CylinderGeometry(size, size, height, 64, 1, false);
+    const bevel = Math.min(0.07, height * 0.12, size * 0.08);
+    const profile = [
+      new THREE.Vector2(size - bevel, 0),
+      new THREE.Vector2(size - bevel * 0.3, bevel * 0.12),
+      new THREE.Vector2(size - bevel * 0.08, bevel * 0.36),
+      new THREE.Vector2(size, bevel),
+      new THREE.Vector2(size, height - bevel),
+      new THREE.Vector2(size - bevel * 0.08, height - bevel * 0.36),
+      new THREE.Vector2(size - bevel * 0.3, height - bevel * 0.12),
+      new THREE.Vector2(size - bevel, height),
+    ];
+    const geometry = new THREE.LatheGeometry(profile, 96);
+    geometry.translate(0, -height / 2, 0);
+    return geometry;
   }
   const geometry = new THREE.ExtrudeGeometry(createCakeFootprint(shape, size), {
     depth: height,
     bevelEnabled: true,
-    bevelSegments: 3,
-    bevelSize: 0.035,
-    bevelThickness: 0.035,
+    bevelSegments: 5,
+    bevelSize: 0.05,
+    bevelThickness: 0.05,
     curveSegments: 20,
   });
   geometry.rotateX(-Math.PI / 2);

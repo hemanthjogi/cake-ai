@@ -6,7 +6,9 @@ CakeAI is an intelligent, full-stack voice- and chat-based ordering platform for
 
 - **Conversational order capture:** Groq LLMs extract a 13-field order (customer name and phone, cake type, flavour, weight, design, inscription, occasion, pickup or delivery, required date and time, delivery address, and special instructions). The backend validates assistant responses with strict Pydantic schemas; a delivery address is required only for delivery orders. Orders are stored only after explicit customer confirmation.
 - **Voice and text ordering:** The customer React app uses the browser's W3C Web Speech API where supported, with text input as a fallback.
-- **Interactive 3D Cake Studio:** Three.js/WebGL customizer with Round, Square, and Heart shapes, one- or two-tier cakes, frosting color swatches, and custom inscriptions mapped onto the cake surface. Customers can rotate the cake and review a PNG preview.
+- **Cake Atelier and template gallery:** Browse the signature cake collection by occasion, open a design in the 3D designer, or continue directly to the voice and chat assistant.
+- **Interactive 3D Cake Studio:** Three.js/WebGL customizer with ten starting templates, Round, Square, and Heart shapes, up to three layers, adjustable weight and flavour, frosting, fillings, toppings, decorations, piping, candles, toppers, and inscriptions. Customers can rotate the cake, review a live INR estimate, and send the full customization with their confirmed MongoDB order.
+- **Demo payment:** An explicitly non-scannable QR-style illustration accompanies simulated UPI payment outcomes. No bank or real-money transfer is involved.
 - **Live INR estimate:** A rule-based pricing engine estimates a base price from flavour and weight, with shape and custom-design add-ons. The estimate is shown for guidance; the bakery confirms final pricing.
 - **Telegram messaging:** The Telegram bot handles chat-based order conversations and can link a customer's chat to an order. The Bot API sends order-ready updates and `sendPhoto` cake previews with an order summary. The backend health endpoint reports Telegram notification and webhook configuration; the Owner Dashboard displays configuration alerts.
 - **Owner Dashboard:** A React dashboard backed by FastAPI and MongoDB for order tracking, customer registration status, notification results, and fulfillment status updates.
@@ -84,6 +86,13 @@ npm run dev -- --host 127.0.0.1 --port 5174
 ```
 
 Open `http://127.0.0.1:5174`. The 3D Studio is imported directly from `cake-3d-studio/frontend/`; it does not need a separate server or install step. The customer app uses `http://localhost:8000` as its development API by default. For a deployed frontend, set `VITE_API_BASE_URL` to the backend's public base URL at build time.
+
+Run the customer frontend tests and production build from `customer-voice-frontend`:
+
+```powershell
+npm test
+npm run build
+```
 
 ## Order and pricing notes
 

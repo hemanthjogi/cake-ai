@@ -52,7 +52,13 @@ def _serialize_order(order: dict) -> dict:
     result = dict(order)
     result["id"] = str(result.pop("_id"))
     result.pop("telegram_chat_id", None)
-    for field in ("created_at", "updated_at", "telegram_notification_sent_at"):
+    for field in (
+        "created_at",
+        "updated_at",
+        "telegram_notification_sent_at",
+        "payment_created_at",
+        "payment_completed_at",
+    ):
         value = result.get(field)
         if isinstance(value, datetime):
             result[field] = value.isoformat().replace("+00:00", "Z")

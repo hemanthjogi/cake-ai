@@ -61,6 +61,11 @@ def client(monkeypatch):
     registrations = db.telegram_registrations
     conversations = db.customer_conversations
     orders.create_index("call_id", unique=True)
+    orders.create_index(
+        "payment_reference",
+        unique=True,
+        partialFilterExpression={"payment_reference": {"$type": "string"}},
+    )
     customers.create_index("customer_phone", unique=True)
     customers.create_index("telegram_chat_id", unique=True, sparse=True)
     registrations.create_index("token_hash", unique=True)
@@ -153,6 +158,8 @@ def test_customer_voice_order_requires_confirmation_and_is_idempotent(client, mo
     assert saved_order["customer_phone"] == ORDER_BODY["customer_phone"]
     assert saved_order["cake_flavour"] == ORDER_BODY["cake_flavour"]
     assert saved_order["cake_weight"] == ORDER_BODY["cake_weight"]
+    assert saved_order["payment_status"] == "pending"
+    assert saved_order["payment_reference"] is None
     assert saved_order["required_date"] == ORDER_BODY["required_date"]
     assert saved_order["required_time"] == "15:30:00"
     assert saved_order["pickup_or_delivery"] == ORDER_BODY["pickup_or_delivery"]
@@ -160,6 +167,127 @@ def test_customer_voice_order_requires_confirmation_and_is_idempotent(client, mo
     assert dashboard_orders["total"] == 1
     assert dashboard_orders["items"][0]["id"] == confirmed.json()["id"]
     assert dashboard_orders["items"][0]["telegram_registration_status"] == "not_registered"
+
+
+def _create_customer_voice_order(client, db):
+    created = client.post("/api/customer-voice/conversations")
+    conversation_id = created.json()["conversation_id"]
+    fields = {
+        key: value
+        for key, value in ORDER_BODY.items()
+        if key not in {"total_price", "customer_confirmed", "call_id"}
+    }
+    fields["special_instructions"] = "None"
+    db.customer_conversations.update_one(
+        {"_id": conversation_id},
+        {"$set": {"state": "ready_to_confirm", "order_fields": fields}},
+    )
+    confirmed = client.post(
+        f"/api/customer-voice/conversations/{conversation_id}/confirm",
+        json={"customer_confirmed": True, "cake_shape": "round"},
+    )
+    assert confirmed.status_code == 200
+    return conversation_id, confirmed.json()["id"]
+
+
+def test_customer_voice_customization_is_validated_and_persisted(client, monkeypatch):
+    client, db = client
+    monkeypatch.setattr(customer_assistant, "_request_groq", lambda messages: _assistant_order_response())
+    created = client.post("/api/customer-voice/conversations")
+    conversation_id = created.json()["conversation_id"]
+    client.post(
+        f"/api/customer-voice/conversations/{conversation_id}/messages",
+        json={"message": "I want a cake for my birthday"},
+    )
+    customization = {
+        "cake_template_id": "kids-unicorn-dream",
+        "cake_template_name": "Unicorn Dream",
+        "cake_shape": "round",
+        "cake_layers": 2,
+        "cake_weight": "1.5 kg",
+        "cake_flavour": "Strawberry",
+        "cake_cream": "Whipped cream",
+        "cake_color": "#f4a6b8",
+        "cake_filling": "Strawberry",
+        "cake_toppings": ["Sprinkles"],
+        "cake_decorations": ["Stars"],
+        "cake_candles": "None",
+        "cake_topper": "Custom text topper",
+        "cake_topper_text": "Asha",
+        "cake_inscription": "Happy birthday!",
+        "cake_piping_style": "Shell border",
+    }
+    confirmed = client.post(
+        f"/api/customer-voice/conversations/{conversation_id}/confirm",
+        json={"customer_confirmed": True, "cake_customization": customization},
+    )
+    assert confirmed.status_code == 200
+    saved = db.orders.find_one({"_id": ObjectId(confirmed.json()["id"])})
+    assert saved["cake_customization"] == customization
+    assert saved["cake_shape"] == "round"
+    assert saved["cake_color"] == "#f4a6b8"
+    headers = owner_headers(client)
+    assert client.get(f"/api/orders/{confirmed.json()['id']}", headers=headers).json()["cake_customization"] == customization
+    assert client.get("/api/orders", headers=headers).json()["items"][0]["cake_customization"] == customization
+
+    invalid = client.post(
+        f"/api/customer-voice/conversations/{conversation_id}/confirm",
+        json={
+            "customer_confirmed": True,
+            "cake_customization": {"cake_shape": "triangle", "cake_color": "pink"},
+        },
+    )
+    assert invalid.status_code == 422
+    assert db.orders.count_documents({}) == 1
+
+
+def test_demo_payment_lifecycle_is_demo_only_and_server_priced(client):
+    client, db = client
+    conversation_id, order_id = _create_customer_voice_order(client, db)
+    payment_path = f"/api/customer-voice/conversations/{conversation_id}/orders/{order_id}"
+    attempt = client.post(f"{payment_path}/payment-attempt")
+    assert attempt.status_code == 200
+    assert attempt.json()["payment_status"] == "pending"
+    assert attempt.json()["payment_method"] == "upi_demo"
+    assert attempt.json()["amount"] == 700
+    assert attempt.json()["payment_reference"].startswith("CAKEAI-DEMO-")
+    repeated = client.post(f"{payment_path}/payment-attempt")
+    assert repeated.json()["payment_reference"] == attempt.json()["payment_reference"]
+
+    paid = client.post(
+        f"{payment_path}/payment-result",
+        json={"payment_reference": attempt.json()["payment_reference"], "outcome": "success"},
+    )
+    assert paid.status_code == 200
+    assert paid.json()["payment_status"] == "paid"
+    assert db.orders.find_one({"_id": ObjectId(order_id)})["total_price"] == 700
+    assert client.post(f"{payment_path}/payment-attempt").status_code == 409
+
+    duplicate = client.post(
+        f"{payment_path}/payment-result",
+        json={"payment_reference": attempt.json()["payment_reference"], "outcome": "success"},
+    )
+    assert duplicate.status_code == 409
+
+
+def test_demo_payment_retries_after_failure_and_rejects_stale_reference(client):
+    client, db = client
+    conversation_id, order_id = _create_customer_voice_order(client, db)
+    payment_path = f"/api/customer-voice/conversations/{conversation_id}/orders/{order_id}"
+    first = client.post(f"{payment_path}/payment-attempt").json()
+    failed = client.post(
+        f"{payment_path}/payment-result",
+        json={"payment_reference": first["payment_reference"], "outcome": "failed"},
+    )
+    assert failed.status_code == 200
+    second = client.post(f"{payment_path}/payment-attempt")
+    assert second.status_code == 200
+    assert second.json()["payment_reference"] != first["payment_reference"]
+    stale = client.post(
+        f"{payment_path}/payment-result",
+        json={"payment_reference": first["payment_reference"], "outcome": "success"},
+    )
+    assert stale.status_code == 409
 
 
 def test_customer_voice_order_links_chat_from_signed_telegram_token(client, monkeypatch):
